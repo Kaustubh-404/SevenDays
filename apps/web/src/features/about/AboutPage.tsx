@@ -337,6 +337,20 @@ export function AboutPage() {
             <p className="measure text-sm text-ink">{at("sound_line")}</p>
             <p className="measure text-sm text-ink">{at("textures_line")}</p>
             <p className="measure text-sm text-ink">{at("photos_line")}</p>
+            <p className="measure text-sm text-ink">
+              {at("candle_line")}{" "}
+              <a
+                className="ink-link"
+                href="https://commons.wikimedia.org/wiki/File:027_Lighting_And_Blowing_Of_A_Candle_(Slow_Motion)_Video_By_Giles_Laurent.webm"
+                rel="noopener noreferrer"
+              >
+                Source
+              </a>{" "}
+              ·{" "}
+              <a className="ink-link" href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener noreferrer">
+                CC BY-SA 4.0
+              </a>
+            </p>
             <p className="measure text-sm text-ink">{at("tape_line")}</p>
           </Sub>
           <Sub title={at("services_title")}>

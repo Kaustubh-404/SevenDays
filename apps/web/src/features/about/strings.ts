@@ -132,7 +132,9 @@ const en = {
   textures_line:
     "Paper, kraft and film-grain textures: ambientCG and Wikimedia Commons scans (CC0).",
   photos_line:
-    "Photos and objects are the team's own captures; grey slots mark the ones still on their way.",
+    "Photos and objects are the team's own captures, except the candle footage below; grey slots mark the ones still on their way.",
+  candle_line:
+    "Candle footage: \"027 Lighting And Blowing Of A Candle (Slow Motion)\" by Giles Laurent, Wikimedia Commons, CC BY-SA 4.0 (trimmed, cropped and cut out; the derived sprites and stills stay CC BY-SA 4.0).",
   disclosure_title: "Third-party disclosure",
 } as const;
 
@@ -270,7 +272,9 @@ const hinglish: Record<Key, string> = {
   textures_line:
     "Paper, kraft aur film-grain textures: ambientCG aur Wikimedia Commons ke scans (CC0).",
   photos_line:
-    "Photos aur cheezein team ne khud li hain; grey jagah woh hain jo abhi aa rahi hain.",
+    "Photos aur cheezein team ne khud li hain, neeche di gayi candle footage ko chhodkar; grey jagah woh hain jo abhi aa rahi hain.",
+  candle_line:
+    "Candle footage: \"027 Lighting And Blowing Of A Candle (Slow Motion)\" by Giles Laurent, Wikimedia Commons, CC BY-SA 4.0 (trim, crop aur cut-out kiya gaya; banaye gaye sprites aur stills bhi CC BY-SA 4.0 hain).",
   disclosure_title: "Third-party disclosure",
 };
 
@@ -398,7 +402,9 @@ const hi: Record<Key, string> = {
     "इसमें है: किसी तक पहुँचना, थोड़ी पुरानी यादें, मोमबत्ती की रोशनी और एक पहला मैसेज। कुछ बुरा नहीं होता। पक्का।",
   rated_note: "मज़ाक वाली रेटिंग, किसी रेटिंग बोर्ड की नहीं।",
   textures_line: "काग़ज़, क्राफ़्ट और फ़िल्म-ग्रेन टेक्सचर: ambientCG और Wikimedia Commons के स्कैन (CC0)।",
-  photos_line: "फ़ोटो और चीज़ें टीम ने ख़ुद ली हैं; ग्रे जगहें वे हैं जो अभी आ रही हैं।",
+  photos_line: "फ़ोटो और चीज़ें टीम ने ख़ुद ली हैं, नीचे दी गई मोमबत्ती की फ़ुटेज को छोड़कर; ग्रे जगहें वे हैं जो अभी आ रही हैं।",
+  candle_line:
+    "मोमबत्ती की फ़ुटेज: Giles Laurent का \"027 Lighting And Blowing Of A Candle (Slow Motion)\", Wikimedia Commons, CC BY-SA 4.0 (काटी, क्रॉप की और अलग की गई; उससे बने स्प्राइट और स्टिल भी CC BY-SA 4.0 हैं)।",
   disclosure_title: "थर्ड-पार्टी जानकारी",
 };
 

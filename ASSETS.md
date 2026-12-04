@@ -41,6 +41,7 @@ Re-run the processing scripts after a capture lands: `python3 scripts/assets/fon
 | tape-video | `apps/web/public/tape/tape-720x1280.{mp4,webm}`, `tape-loop-3s.mp4`, `tape-poster.jpg` | `scripts/make-tape.sh` (ffmpeg generators only) | Seven Days team | MIT (ours) | n/a | pure CRT signal since 2026-12-04: the drawn cassette and lantern glow were removed |
 | og-cards | `apps/web/public/og/og-{default,game,haunt,summon}.jpg`, dynamic `/t`, `/r` cards | `scripts/make-static-assets.tsx`, `lib/server/og-cards.ts` | Seven Days team | MIT (ours) | n/a | JPEG ≤ 200 KB; grey capture slots until V1/C1 land |
 | app-icons | `apps/web/public/icons/{icon-192,icon-512,maskable-512,monochrome-512,apple-touch-icon}.png` | `scripts/make-static-assets.tsx` | Seven Days team | MIT (ours) | n/a | typeset stand-in ("7" in Shantell Sans over the V1 slot) until V1 + S1 land |
+| cap-candle | `apps/web/public/capture/c1-sprite.webp` (C1, 24 frames), `c3-sprite.webp` (C3 blow-out), `c4-sprite.webp` (C4 lighting, with a gas lighter, not a match), `c5-{tall,lean,glow,cold}.{avif,webp}` | Wikimedia Commons, `File:027_Lighting_And_Blowing_Of_A_Candle_(Slow_Motion)_Video_By_Giles_Laurent.webm` (cut into C1/C3/C4/C5 by the team; not filmed by the team) | Giles Laurent | **CC BY-SA 4.0** (derived sprites and stills stay CC BY-SA 4.0) | n/a | trimmed, cropped to 9:16, scaled; then `scripts/assets/captures.py`: tight crop on the flame, feathered + luminance-keyed alpha (the warm bokeh background removed) |
 | demo-polaroids | `apps/web/public/demo/polaroids.json` | ours | Seven Days team | MIT | n/a | captions and alt text only; photos are P1-demo placeholders |
 
 ## Grey placeholders still waiting for a capture
@@ -49,8 +50,8 @@ Each is a flat neutral rectangle (`#2A2622` warm, `#1A1F28` cold) cut to the fin
 
 | Placeholder ID | Capture | Where it shows | Ratio |
 |---|---|---|---|
-| `C1` | C1 flame sprite (24 frames) | every `Candle` (Haunt rows, /r, game headers, the lift, OG /r) | 9:16 |
-| `C5-cold` | C5 cold-wick still | ghosting candles, /r before lighting | 9:16 |
+| ~~`C1`, `C5-*`~~ | **landed 4 Dec 23:20** (Giles Laurent footage, above) | every `Candle` in the app | — |
+| `C1` on OG `/r` | the OG card still draws a grey candle slot (next/og) | OG `/r` | 9:16 |
 | `V1` | V1 cassette photo (or the Dolgov12 render) | `Cassette` on /t, the curse flow, pass to 3, OG /t, app icons | 1.6:1 |
 | `R1-tv` | R1 crop or Poly Haven `television_02` render | `TV` bezel (where `bezel="placeholder"`) | 4:3 |
 | `R1`, `R2` | R1 / R2 room pair (one tripod position) | `/demo` laptop backdrop, phone crop; R1 → R2 swap at the lift | 3:2 |

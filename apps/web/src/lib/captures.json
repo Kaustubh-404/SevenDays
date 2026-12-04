@@ -1,14 +1,49 @@
 {
   "$comment": "Written by scripts/assets/captures.py when a SHOOT_LIST capture is processed. Keys are capture ids; values are the public files. Empty = still a grey placeholder.",
-  "C1": null,
+  "C1": {
+    "src": "/capture/c1-sprite.webp",
+    "frames": 24,
+    "w": 72,
+    "h": 128
+  },
   "C1-hero": null,
   "C2": null,
-  "C3": null,
-  "C4": null,
-  "C5-tall": null,
-  "C5-lean": null,
-  "C5-glow": null,
-  "C5-cold": null,
+  "C3": {
+    "src": "/capture/c3-sprite.webp",
+    "frames": 12,
+    "w": 72,
+    "h": 128
+  },
+  "C4": {
+    "src": "/capture/c4-sprite.webp",
+    "frames": 10,
+    "w": 72,
+    "h": 128
+  },
+  "C5-tall": {
+    "avif": "/capture/c5-tall.avif",
+    "webp": "/capture/c5-tall.webp",
+    "w": 180,
+    "h": 320
+  },
+  "C5-lean": {
+    "avif": "/capture/c5-lean.avif",
+    "webp": "/capture/c5-lean.webp",
+    "w": 180,
+    "h": 320
+  },
+  "C5-glow": {
+    "avif": "/capture/c5-glow.avif",
+    "webp": "/capture/c5-glow.webp",
+    "w": 180,
+    "h": 320
+  },
+  "C5-cold": {
+    "avif": "/capture/c5-cold.avif",
+    "webp": "/capture/c5-cold.webp",
+    "w": 180,
+    "h": 320
+  },
   "R1": null,
   "R2": null,
   "V1": null,

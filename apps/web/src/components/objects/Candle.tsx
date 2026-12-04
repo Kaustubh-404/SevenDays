@@ -1,7 +1,7 @@
 "use client";
 // Candle (docs/design/ui-brief.md §3): THE ONLY CANDLE. Used on the Haunt, game headers, /r, the Spread and the lift.
 //
-// - The flame is the filmed sprite C1 (24 frames, steps(), mix-blend-mode: screen) once it is captured; until then the
+// - The flame is the filmed sprite C1 (24 frames, steps(), a feathered alpha cut-out; credits in ASSETS.md); without it the
 //   capture slot is a grey placeholder cut to its 9:16 ratio (never a drawing).
 // - Height = flame / 100 (the sprite and its slot scale from the base). The band drives the light: lit = a steady
 //   full pool, flickering = a baked-noise WAAPI flicker, embers = a slow 0.5 Hz breathe, ghosting = a cold wick and
@@ -141,8 +141,9 @@ const STILL: Record<CandleBand, keyof typeof CAPTURES | null> = {
 };
 
 /**
- * The filmed candle. Lit and flickering candles play the C1 flame sprite (24 frames, `steps()`, screen-blended so
- * the black of the shot drops out); Calm and the low tier hold one frame. Embers and ghosting show their C5 still.
+ * The filmed candle. Lit and flickering candles play the C1 flame sprite (24 frames, `steps()`); the frames are
+ * tight cut-outs with a feathered, luminance-keyed alpha (scripts/assets/captures.py), so no rectangle or bokeh shows
+ * on any surface. Calm and the low tier hold one frame. Embers and ghosting show their C5 still.
  * Without a capture, the slot is the grey placeholder at the capture's 9:16 ratio.
  */
 function CandleArt({ band, height }: { band: CandleBand; height: number }) {
@@ -159,7 +160,6 @@ function CandleArt({ band, height }: { band: CandleBand; height: number }) {
           backgroundImage: `url(${sprite.src})`,
           backgroundSize: `${sprite.frames * 100}% 100%`,
           ["--frames" as string]: sprite.frames,
-          mixBlendMode: "screen",
         }}
       />
     );
@@ -168,7 +168,7 @@ function CandleArt({ band, height }: { band: CandleBand; height: number }) {
     return (
       <picture className="block" style={style}>
         <source srcSet={still.avif} type="image/avif" />
-        <img src={still.webp} alt="" className="h-full w-full object-contain" style={{ mixBlendMode: "screen" }} />
+        <img src={still.webp} alt="" className="h-full w-full object-contain" />
       </picture>
     );
   }

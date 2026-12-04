@@ -52,8 +52,17 @@ declares a Reserved Font Name. Retired on 2026-12-04: VT323, Special Elite, Cave
 - Paper, kraft, card and tape: ambientCG Paper003, Paper006, CardboardSet001, Tape005 (CC0 1.0).
 - Processed by `scripts/assets/textures.py` into `apps/web/public/{fx,paper}/`.
 
+## Candle footage
+- **"027 Lighting And Blowing Of A Candle (Slow Motion)" by Giles Laurent**, Wikimedia Commons,
+  https://commons.wikimedia.org/wiki/File:027_Lighting_And_Blowing_Of_A_Candle_(Slow_Motion)_Video_By_Giles_Laurent.webm,
+  licensed **CC BY-SA 4.0** (https://creativecommons.org/licenses/by-sa/4.0/). Changes: trimmed into the C1 (steady
+  flame), C3 (blow-out), C4 (lighting; a gas lighter, not a match) and C5 (four still states) cuts, cropped to 9:16,
+  scaled to 1080×1920; then cropped tight on the flame, given a feathered, luminance-keyed alpha and turned into
+  sprites and stills by `scripts/assets/captures.py`. The derived files in `apps/web/public/capture/` are shared under
+  the same licence, CC BY-SA 4.0. The team did not film this footage. Also credited on `/about`.
+
 ## Images
-- No photos yet: every photographed object (candles, cassette, TV, room pair, spines, string, costumes, the demo
+- Apart from the candle footage above, no photos yet: every other photographed object (candles, cassette, TV, room pair, spines, string, costumes, the demo
   Polaroids) is a grey placeholder until the team's captures land; the full list is in `ASSETS.md`.
 - OG cards (`public/og/`, dynamic `/t` and `/r` cards) and PWA icons (`public/icons/`) are flat typeset compositions
   made for this project (`scripts/make-static-assets.tsx`, `lib/server/og-cards.ts`). No photos, no faces, no brand
