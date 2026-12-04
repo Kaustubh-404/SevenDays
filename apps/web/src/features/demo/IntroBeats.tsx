@@ -9,7 +9,7 @@
 import { useEffect, useRef, useState } from "react";
 import { DEMO_MEMORY } from "@sd/copy";
 import { BLANK_LABEL_INPUT, BlankLabel, RentalSlip, StampBox, Sticker } from "@/components/objects";
-import { TapePlayer, type TapeCaption } from "@/components/tape";
+import { TapePlayer, type TapeCaption } from "@/components/tape/TapePlayer";
 import { Chip, PrimaryButton } from "@/components/shared";
 import { Icon } from "@/components/shared/Icon";
 import { H1_CAPTION_AT } from "@/lib/fx/timelines/h1";

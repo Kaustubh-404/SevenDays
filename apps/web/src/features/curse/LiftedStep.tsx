@@ -5,7 +5,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { GhostButton, PrimaryButton } from "@/components/shared";
-import { LiftSequence } from "@/components/tape";
+import { LiftSequence } from "@/components/tape/LiftSequence";
 import { useFeatureT, useT } from "@/lib/i18n";
 import { withNameFragment } from "@/lib/share";
 import { PassCandleRow } from "./PassCandleRow";

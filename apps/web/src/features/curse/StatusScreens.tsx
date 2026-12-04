@@ -5,7 +5,8 @@ import { RotateCcw, WifiOff } from "@/components/shared/icons";
 import Link from "next/link";
 import { PrimaryButton } from "@/components/shared";
 import { TV } from "@/components/objects";
-import { NoiseCanvas, Scanlines } from "@/components/tape";
+import { NoiseCanvas } from "@/components/tape/NoiseCanvas";
+import { Scanlines } from "@/components/tape/Scanlines";
 import { useFeatureT, useT } from "@/lib/i18n";
 import { CURSE_STRINGS } from "./strings";
 

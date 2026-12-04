@@ -3,7 +3,7 @@
 // the tab is hidden. Private topics need the user's JWT (setAuth).
 import type { RealtimeChannel } from "@supabase/supabase-js";
 import { SPREAD_TOPIC, roomTopic, userTopic } from "@sd/contracts";
-import { currentToken, supa } from "./supabase/client";
+import { currentToken, getSupa } from "./supabase/client";
 
 type Handler = (event: string, payload: Record<string, unknown>) => void;
 type Status = "live" | "down";
@@ -13,9 +13,9 @@ type Presence = { key: string; payload: Record<string, unknown>; onSync: (keys: 
 async function open(topic: string, isPrivate: boolean, onMsg: Handler, onStatus?: (s: Status) => void, presence?: Presence): Promise<RealtimeChannel> {
   if (isPrivate) {
     const t = await currentToken();
-    if (t) await supa().realtime.setAuth(t);
+    if (t) await (await getSupa()).realtime.setAuth(t);
   }
-  const ch = supa().channel(topic, {
+  const ch = (await getSupa()).channel(topic, {
     config: { private: isPrivate, ...(presence ? { presence: { key: presence.key } } : {}) },
   });
   ch.on("broadcast", { event: "*" }, (m) => onMsg(String(m.event), (m.payload ?? {}) as Record<string, unknown>));
@@ -53,7 +53,10 @@ export function subscribe(
     onChannel?.(ch);
   };
   const stop = () => {
-    if (ch) void supa().removeChannel(ch);
+    if (ch) {
+      const c = ch;
+      void getSupa().then((s) => s.removeChannel(c));
+    }
     ch = null;
     onChannel?.(null);
   };

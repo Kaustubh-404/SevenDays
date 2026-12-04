@@ -124,7 +124,9 @@ export function ClaimFlow() {
     router.replace(destination(saveAfter ? "/settings#save" : "/haunt"));
   };
 
-  if (loading || (me?.profile && !leaving)) {
+  // The form paints straight away (it is also the server HTML) instead of a "Loading…" line: a first-time visitor
+  // sees it at once, and someone who already has a Haunt is sent on by the effect above as soon as /api/me answers.
+  if (!loading && me?.profile && !leaving) {
     return (
       <p role="status" className="px-4 py-10 text-center text-base text-bone-dim">
         {ft("loading")}

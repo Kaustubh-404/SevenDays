@@ -4,7 +4,7 @@ import { useCallback, useState } from "react";
 import type { CandleState, ProfileDto, RelightResponse, UploadUrlResponse } from "@sd/contracts";
 import { relightMessage } from "@sd/copy";
 import { api, type ApiErr } from "@/lib/api";
-import { supa } from "@/lib/supabase/client";
+import { getSupa } from "@/lib/supabase/client";
 import { processImage, type ProcessedImage } from "@/lib/image";
 import { sound } from "@/lib/sound";
 import { whatsappUrl } from "@/lib/share";
@@ -95,7 +95,7 @@ export async function uploadAvatar(input: File | ProcessedImage): Promise<Avatar
     purpose: "avatar",
   });
   if (!u.ok) return { ok: false, reason: "api", err: u };
-  const { error } = await supa()
+  const { error } = await (await getSupa())
     .storage.from("polaroids")
     .uploadToSignedUrl(u.data.path, u.data.token, img.blob, {
       contentType: img.ext === "webp" ? "image/webp" : "image/jpeg",

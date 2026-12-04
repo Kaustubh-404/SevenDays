@@ -12,6 +12,7 @@
 //
 // Privacy: the ghost's name lives only in lib/ghosts; the draft request carries `{friend}` (shown on the receipt).
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { DEMO_GHOST_NAME, DEMO_MEMORY, cachedDemoOpeners } from "@sd/copy";
 import { buildDraftPayload, restoreOpener } from "@sd/privacy";
@@ -27,15 +28,28 @@ import { saveGhost } from "@/lib/ghosts";
 import { reportClientEvent, track } from "@/lib/analytics";
 import { useFeatureT } from "@/lib/i18n";
 import { ColdOpen, GhostBeat, RulesBeat } from "./IntroBeats";
-import { DraftsBeat, type DraftState } from "./DraftsBeat";
-import { SendBeat } from "./SendBeat";
-import { GameBeat } from "./GameBeat";
-import { SpreadBeat } from "./SpreadBeat";
-import { HauntPeek } from "./HauntPeek";
-import { EndCard } from "./EndCard";
+import type { DraftState } from "./DraftsBeat";
 import { liftDemoNode, resetDemoState, startDemoNode, type DemoNode } from "./session";
 import { Screener, useLaptop } from "./ui";
 import { demoStrings } from "./strings";
+
+// Later chapters load on demand (brief §7 performance): the cold open paints with only what it needs, and the rest
+// is fetched in the background right after the page loads (prefetchChapters), so no chapter waits on the network.
+const loadDrafts = () => import("./DraftsBeat");
+const loadSend = () => import("./SendBeat");
+const loadGame = () => import("./GameBeat");
+const loadSpread = () => import("./SpreadBeat");
+const loadPeek = () => import("./HauntPeek");
+const loadEnd = () => import("./EndCard");
+const DraftsBeat = dynamic(() => loadDrafts().then((m) => m.DraftsBeat));
+const SendBeat = dynamic(() => loadSend().then((m) => m.SendBeat));
+const GameBeat = dynamic(() => loadGame().then((m) => m.GameBeat));
+const SpreadBeat = dynamic(() => loadSpread().then((m) => m.SpreadBeat));
+const HauntPeek = dynamic(() => loadPeek().then((m) => m.HauntPeek));
+const EndCard = dynamic(() => loadEnd().then((m) => m.EndCard));
+function prefetchChapters() {
+  for (const load of [loadDrafts, loadSend, loadGame, loadSpread, loadPeek, loadEnd]) void load().catch(() => {});
+}
 
 export const BEATS = [
   "cold",
@@ -307,6 +321,13 @@ function MenuSheet({
 export function DemoView() {
   const ft = useFeatureT(demoStrings);
   const laptop = useLaptop();
+  // fetch the later chapters once the cold open has painted and the page has loaded
+  useEffect(() => {
+    const go = () => window.setTimeout(prefetchChapters, 400);
+    if (document.readyState === "complete") go();
+    else window.addEventListener("load", go, { once: true });
+    return () => window.removeEventListener("load", go);
+  }, []);
   const [beat, setBeat] = useState<Beat>("cold");
   const [name, setName] = useState(DEMO_GHOST_NAME);
   const [memory, setMemory] = useState(DEMO_MEMORY);

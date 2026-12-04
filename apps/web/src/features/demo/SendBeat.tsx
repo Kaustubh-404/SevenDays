@@ -6,7 +6,7 @@
 // The demo node lifts on the server (reached_out) via `onSent`.
 import { useEffect, useRef, useState } from "react";
 import { RentalSlip, StampBox } from "@/components/objects";
-import { LiftSequence } from "@/components/tape";
+import { LiftSequence } from "@/components/tape/LiftSequence";
 import { PrimaryButton } from "@/components/shared";
 import { Icon, type IconName } from "@/components/shared/Icon";
 import { useT, useFeatureT } from "@/lib/i18n";

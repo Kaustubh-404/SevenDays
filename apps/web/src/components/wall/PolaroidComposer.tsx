@@ -8,7 +8,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { Camera, ImagePlus, Lock, RotateCcw, ShieldCheck } from "@/components/shared/icons";
 import { CAPTION_MAX, URL_RE, type BondListItem, type PolaroidDto, type UploadUrlResponse } from "@sd/contracts";
 import { api, newId, type ApiErr } from "@/lib/api";
-import { supa } from "@/lib/supabase/client";
+import { getSupa } from "@/lib/supabase/client";
 import { ImageError, processImage, type ProcessedImage } from "@/lib/image";
 import { sound } from "@/lib/sound";
 import { serverNow } from "@/lib/clock";
@@ -150,7 +150,7 @@ export function PolaroidComposer({ bonds, onPosted }: PolaroidComposerProps) {
         return setPostError(messageFor(u, "url", photo.bytes));
       }
       try {
-        const { error } = await supa()
+        const { error } = await (await getSupa())
           .storage.from("polaroids")
           .uploadToSignedUrl(u.data.path, u.data.token, photo.blob, { contentType: photo.blob.type });
         if (error) throw error;

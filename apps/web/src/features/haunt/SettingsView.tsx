@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useId, useState } from "react";
 import { Ban, KeyRound, Mail, ShieldCheck, Trash2 } from "@/components/shared/icons";
 import { api } from "@/lib/api";
-import { currentToken, signOutLocal, supa } from "@/lib/supabase/client";
+import { currentToken, getSupa, signOutLocal } from "@/lib/supabase/client";
 import { clearAllLocal } from "@/lib/ghosts";
 import { refreshMe, useMe } from "@/lib/hooks/useMe";
 import { useT, useFeatureT } from "@/lib/i18n";
@@ -144,7 +144,7 @@ export function SettingsView() {
     setSaveBusy("email");
     setSaveMsg(null);
     // identity linking keeps the same user id: nothing moves, nothing is lost (FR-PROF-010)
-    const { error } = await supa().auth.updateUser(
+    const { error } = await (await getSupa()).auth.updateUser(
       { email: e },
       { emailRedirectTo: `${window.location.origin}/settings#save` },
     );
@@ -159,7 +159,7 @@ export function SettingsView() {
   const linkGoogle = async () => {
     setSaveBusy("google");
     setSaveMsg(null);
-    const { error } = await supa().auth.linkIdentity({
+    const { error } = await (await getSupa()).auth.linkIdentity({
       provider: "google",
       options: { redirectTo: `${window.location.origin}/settings#save` },
     });

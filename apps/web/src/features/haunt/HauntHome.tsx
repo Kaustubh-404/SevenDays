@@ -21,7 +21,7 @@ import {
 import { ARCADE_TILES } from "@sd/games";
 import { CANDLE_LINE } from "@sd/copy";
 import { api, type ApiResult } from "@/lib/api";
-import { currentToken, supa } from "@/lib/supabase/client";
+import { currentToken, getSupa } from "@/lib/supabase/client";
 import { cacheHaunt, cachedHaunt } from "@/lib/ghosts";
 import { refreshMe, useMe } from "@/lib/hooks/useMe";
 import { subscribe } from "@/lib/realtime";
@@ -210,8 +210,8 @@ export function HauntHome() {
     if (!handle || !online) return;
     let off: (() => void) | null = null;
     let alive = true;
-    void supa()
-      .auth.getUser()
+    void getSupa()
+      .then((s) => s.auth.getUser())
       .then(({ data }) => {
         if (!alive || !data.user) return;
         off = subscribe("user", data.user.id, (event) => {
