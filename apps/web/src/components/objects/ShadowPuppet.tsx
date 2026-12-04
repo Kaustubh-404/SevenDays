@@ -12,12 +12,13 @@ import type { CostumeId } from "@sd/contracts";
 import { type CandleBand, clampFlame } from "./Candle";
 import { currentTier } from "@/lib/tier";
 import { Placeholder } from "./Placeholder";
+import { CAPTURES } from "@/lib/captures";
 
 /**
  * S4 silhouette captures per costume (`/costumes/<costumeId>.svg`). Empty until the scans land (P3 fills it); a
  * costume without an entry renders its Placeholder. Shared with CostumeAvatar.
  */
-export const COSTUME_ART: Partial<Record<CostumeId, string>> = {};
+export const COSTUME_ART: Partial<Record<CostumeId, string>> = CAPTURES.S4;
 
 /** Pure: how the shadow looks at a flame value (0–100). Linear between the two ends; out-of-range values clamp. */
 export function puppetLook(flame: number): { blur: number; opacity: number } {

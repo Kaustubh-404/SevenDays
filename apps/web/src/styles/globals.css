@@ -681,6 +681,22 @@
     font-size: max(1em, var(--type-hand));
   }
 
+  /* The filmed flame (C1): a horizontal strip of --frames frames stepped at 24 fps. One still frame in Calm and on
+     the low tier. */
+  .candle-sprite {
+    background-repeat: no-repeat;
+    background-position: 0 0;
+    animation: sd-flame calc(var(--frames, 24) / 24 * 1s) steps(calc(var(--frames, 24) - 1)) infinite;
+  }
+  :where([data-tier="low"], [data-tier="calm"]) .candle-sprite {
+    animation: none;
+  }
+  @keyframes sd-flame {
+    to {
+      background-position: 100% 0;
+    }
+  }
+
   /* Grey placeholder (brief §0.1): a capture that hasn't landed yet. Never a drawing. */
   /* The nearest world decides (--placeholder is mixed by --temp), so nested worlds get the right grey. */
   .placeholder-slot {

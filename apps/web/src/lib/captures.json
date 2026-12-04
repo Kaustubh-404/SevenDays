@@ -1,0 +1,16 @@
+{
+  "$comment": "Written by scripts/assets/captures.py when a SHOOT_LIST capture is processed. Keys are capture ids; values are the public files. Empty = still a grey placeholder.",
+  "C1": null,
+  "C1-hero": null,
+  "C2": null,
+  "C3": null,
+  "C4": null,
+  "C5-tall": null,
+  "C5-lean": null,
+  "C5-glow": null,
+  "C5-cold": null,
+  "R1": null,
+  "R2": null,
+  "V1": null,
+  "S4": {}
+}

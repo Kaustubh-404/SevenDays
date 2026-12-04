@@ -12,6 +12,7 @@
 // The old decorative SVG cassette in components/tape/Cassette.tsx stays for LiftSequence until it is retired.
 import { useEffect, useRef, type ReactNode } from "react";
 import { Placeholder } from "./Placeholder";
+import { CAPTURES } from "@/lib/captures";
 
 export type CassetteState = "out" | "half" | "in";
 
@@ -86,7 +87,14 @@ export function Cassette({ label, subLabel, struck = false, writeIn, state = "ou
       className={`relative transition-transform duration-[180ms] ease-out calm:transition-none ${SIZE[size]} ${className ?? ""}`}
       style={{ transform: `translateY(${CASSETTE_TRAVEL[state]}px)` }}
     >
-      {bare ? null : <Placeholder id="V1" ratio={1.6} className="w-full shadow-object" />}
+      {bare ? null : CAPTURES.V1 ? (
+        <picture className="block w-full">
+          <source srcSet={CAPTURES.V1.avif} type="image/avif" />
+          <img src={CAPTURES.V1.webp} alt="" className="block w-full drop-shadow-[0_14px_14px_rgb(0_0_0/0.6)]" style={{ aspectRatio: "1.6" }} decoding="async" />
+        </picture>
+      ) : (
+        <Placeholder id="V1" ratio={1.6} className="w-full shadow-object" />
+      )}
       {/* the label sticker: real paper, real text */}
       <div
         className={

@@ -14,6 +14,7 @@ import { CANDLE_LABEL } from "@sd/copy";
 import { useT } from "@/lib/i18n";
 import { currentTier } from "@/lib/tier";
 import { Placeholder } from "./Placeholder";
+import { CAPTURES } from "@/lib/captures";
 
 export type CandleBand = CandleState;
 
@@ -119,13 +120,9 @@ export function Candle({ flame, band, name, size = "md", showLabel = false, deco
               : "radial-gradient(closest-side, color-mix(in oklab, var(--flame-core) 55%, transparent), color-mix(in oklab, var(--lantern) 18%, transparent) 50%, transparent)",
         }}
       />
-      {/* the capture slot (C1 sprite + C5 body); height follows the flame */}
+      {/* the capture slot (C1 sprite, or the C5 still for the band); height follows the flame */}
       <span aria-hidden="true" className="relative flex items-end" style={{ height: h }}>
-        <Placeholder
-          id={band === "ghosting" ? "C5-cold" : "C1"}
-          ratio={9 / 16}
-          style={{ height: h * (0.45 + 0.55 * look.height), transition: "height 600ms var(--motion-ease-out)" }}
-        />
+        <CandleArt band={band} height={h * (0.45 + 0.55 * look.height)} />
       </span>
       {showLabel ? (
         <span aria-hidden="true" className="relative mt-1 font-hand text-hand leading-none text-bone">
@@ -134,4 +131,46 @@ export function Candle({ flame, band, name, size = "md", showLabel = false, deco
       ) : null}
     </span>
   );
+}
+
+const STILL: Record<CandleBand, keyof typeof CAPTURES | null> = {
+  lit: "C5-tall",
+  flickering: "C5-lean",
+  embers: "C5-glow",
+  ghosting: "C5-cold",
+};
+
+/**
+ * The filmed candle. Lit and flickering candles play the C1 flame sprite (24 frames, `steps()`, screen-blended so
+ * the black of the shot drops out); Calm and the low tier hold one frame. Embers and ghosting show their C5 still.
+ * Without a capture, the slot is the grey placeholder at the capture's 9:16 ratio.
+ */
+function CandleArt({ band, height }: { band: CandleBand; height: number }) {
+  const sprite = CAPTURES.C1;
+  const stillKey = STILL[band];
+  const still = stillKey ? (CAPTURES[stillKey] as { webp: string; avif: string } | null) : null;
+  const style = { height, width: (height * 9) / 16, transition: "height 600ms var(--motion-ease-out), width 600ms var(--motion-ease-out)" };
+  if ((band === "lit" || band === "flickering") && sprite) {
+    return (
+      <span
+        className="candle-sprite block"
+        style={{
+          ...style,
+          backgroundImage: `url(${sprite.src})`,
+          backgroundSize: `${sprite.frames * 100}% 100%`,
+          ["--frames" as string]: sprite.frames,
+          mixBlendMode: "screen",
+        }}
+      />
+    );
+  }
+  if (still) {
+    return (
+      <picture className="block" style={style}>
+        <source srcSet={still.avif} type="image/avif" />
+        <img src={still.webp} alt="" className="h-full w-full object-contain" style={{ mixBlendMode: "screen" }} />
+      </picture>
+    );
+  }
+  return <Placeholder id={band === "ghosting" ? "C5-cold" : "C1"} ratio={9 / 16} style={{ height, transition: style.transition }} />;
 }

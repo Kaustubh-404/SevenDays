@@ -17,6 +17,7 @@ import { DEMO_GHOST_NAME, DEMO_MEMORY, cachedDemoOpeners } from "@sd/copy";
 import { buildDraftPayload, restoreOpener } from "@sd/privacy";
 import type { DraftResponse } from "@sd/contracts";
 import { Placeholder, Sleeve, SleevePanel } from "@/components/objects";
+import { CAPTURES } from "@/lib/captures";
 import { CalmToggle, GhostButton, PrimaryButton, Sheet, SoundToggle } from "@/components/shared";
 import { Icon } from "@/components/shared/Icon";
 import { BehindTheTape } from "@/components/about/BehindTheTape";
@@ -105,7 +106,25 @@ function Room({ warm, dark }: { warm: boolean; dark: boolean }) {
       className="absolute left-1/2 top-1/2 w-[max(100%,150dvh)] -translate-x-1/2 -translate-y-1/2 transition-opacity duration-[400ms] ease-out calm:duration-300"
       style={{ opacity: on ? 1 : 0 }}
     >
-      <Placeholder id={id} ratio={3 / 2} className="w-full" style={{ backgroundColor: color }} />
+      {CAPTURES[id as "R1" | "R2"] ? (
+        <picture className="block w-full">
+          <source
+            type="image/avif"
+            srcSet={`${CAPTURES[id as "R1" | "R2"]!.small?.avif ?? CAPTURES[id as "R1" | "R2"]!.avif} 900w, ${CAPTURES[id as "R1" | "R2"]!.avif} 1600w`}
+            sizes="(min-width: 1024px) 60vw, 150dvh"
+          />
+          <img
+            src={CAPTURES[id as "R1" | "R2"]!.webp}
+            alt=""
+            className="block w-full"
+            style={{ aspectRatio: "3 / 2", objectFit: "cover" }}
+            decoding="async"
+            fetchPriority={on ? "high" : "low"}
+          />
+        </picture>
+      ) : (
+        <Placeholder id={id} ratio={3 / 2} className="w-full" style={{ backgroundColor: color }} />
+      )}
     </span>
   );
   return (
