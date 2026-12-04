@@ -1,0 +1,83 @@
+# Playwright E2E against every successful Vercel deployment (preview or production) (§16.4, §18.3). Owner: C.
+# Projects (defined in the Playwright config): "Pixel 7" (Chromium), "iPhone 14" (WebKit), "Desktop Chrome".
+# Covers the core loop, the privacy canary, crawler safety, the 60-second demo path, a game vs the Demo Ghost
+# and the wall upload (preview database).
+name: e2e
+
+on:
+  deployment_status:
+  workflow_dispatch:
+    inputs:
+      base_url:
+        description: "URL to test (a Vercel preview or production URL)"
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: e2e-${{ github.event.deployment.sha || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  playwright:
+    if: github.event_name == 'workflow_dispatch' || github.event.deployment_status.state == 'success'
+    name: e2e (${{ matrix.project }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        project: ["Pixel 7", "iPhone 14", "Desktop Chrome"]
+    env:
+      PLAYWRIGHT_BASE_URL: ${{ github.event.inputs.base_url || github.event.deployment_status.environment_url || github.event.deployment_status.target_url }}
+      # Lets Playwright through Vercel Deployment Protection on previews (send it as x-vercel-protection-bypass).
+      VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
+      # e2e/fixtures.ts makes its own anonymous players and checks rows with the service-role client, so it needs the
+      # Supabase project behind the deployment under test (the preview database, never production data).
+      NEXT_PUBLIC_SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      # The suite creates ~25 root curses from this runner's IP (root:ip allows 20/h). Set RATE_LIMIT_SCALE=10 in the
+      # Vercel *Preview* environment (never Production; the app ignores it there): docs/spec-decisions.md #53.
+      CI: "true"
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.deployment.sha || github.sha }}
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Install the browser for this project
+        run: |
+          case "${{ matrix.project }}" in
+            "iPhone 14") pnpm exec playwright install --with-deps webkit ;;
+            *) pnpm exec playwright install --with-deps chromium ;;
+          esac
+
+      - name: Target
+        run: |
+          test -n "$PLAYWRIGHT_BASE_URL" || { echo "::error::No deployment URL in the event"; exit 1; }
+          echo "Testing $PLAYWRIGHT_BASE_URL with project '${{ matrix.project }}'"
+
+      - name: Playwright
+        run: pnpm e2e --project="${{ matrix.project }}"
+
+      - name: Upload the report
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: playwright-report-${{ strategy.job-index }}
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore
+          retention-days: 14

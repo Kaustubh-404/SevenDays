@@ -1,0 +1,5 @@
+{
+  "$comment": "G9 ui-bans ratchet (scripts/guards/ui-bans.mjs). Hits that existed when the UI overhaul started. Shrink it with --update-baseline as phases remove them; the overhaul is done when it is empty and --strict passes. Never grow it by hand.",
+  "total": 0,
+  "files": {}
+}

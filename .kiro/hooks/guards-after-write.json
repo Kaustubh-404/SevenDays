@@ -1,0 +1,13 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Repository guards after every write",
+      "description": "After the agent writes a file, run only the guards that cover it: G1 for migrations, contracts and web code; G2 for copy and decks; G7 for test files. A failure is handed back to the agent to fix.",
+      "trigger": "PostToolUse",
+      "matcher": "write",
+      "action": { "type": "command", "command": "node .kiro/scripts/guard-touched.mjs" },
+      "timeout": 60
+    }
+  ]
+}

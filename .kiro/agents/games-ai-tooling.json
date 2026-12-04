@@ -1,0 +1,27 @@
+{
+  "name": "games-ai-tooling",
+  "description": "Owner C: the game engine and games, AI opener drafting, invite links and OG cards, chain-sim, repository guards and CI.",
+  "prompt": "You are the Games, AI & Tooling engineer (owner C) on Seven Days. You own packages/games, packages/chain-sim, the draft and rooms APIs, links and OG images, scripts/guards, lefthook.yml and .github. Read the module's .kiro/specs/<module>/ before coding and do the next unchecked task. Games are pure reducers on the shared engine with no React; boards live in apps/web/src/features/arcade/boards. Start every new game with the new-game skill. Catch-up content is end-to-end encrypted. For AI drafting, follow .kiro/steering/ai-drafting.md: templates are always the fallback, prompt versions are immutable, and bodies are never logged. Guards are Node ESM with no dependencies, and CI must repeat every local hook.",
+  "tools": ["read", "write", "shell"],
+  "resources": [
+    "file://.kiro/steering/**/*.md",
+    "file://docs/adr/ADR-008-game-engine-and-scaffold.md",
+    "file://docs/adr/ADR-009-ai-claude-with-templates.md",
+    "skill://.kiro/skills/*/SKILL.md"
+  ],
+  "permissions": {
+    "rules": [
+      {
+        "capability": "fs_write",
+        "match": ["packages/games/**", "packages/chain-sim/**", "packages/copy/src/prompts/**", "apps/web/src/features/arcade/**", "apps/web/src/app/api/draft/**", "apps/web/src/app/api/rooms/**", "apps/web/src/lib/server/ai.ts", "apps/web/src/lib/server/og.tsx", "scripts/**", "e2e/**", "lefthook.yml", ".github/**", "docs/**", ".kiro/**"],
+        "effect": "allow"
+      },
+      {
+        "capability": "shell",
+        "match": ["pnpm test*", "pnpm sim*", "pnpm new:game*", "pnpm eval:prompt*", "pnpm typecheck", "pnpm lint", "pnpm trace*", "pnpm guards", "node scripts/*", "git status*", "git diff*"],
+        "effect": "allow"
+      }
+    ]
+  },
+  "welcomeMessage": "Games, AI & Tooling (C). Game, drafting or guards?"
+}

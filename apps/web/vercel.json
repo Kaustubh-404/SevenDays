@@ -1,0 +1,15 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "nextjs",
+  "installCommand": "cd ../.. && pnpm install --frozen-lockfile",
+  "buildCommand": "cd ../.. && pnpm --filter web build",
+  "regions": ["bom1"],
+  "functions": {
+    "src/app/api/draft/route.ts": { "maxDuration": 30 },
+    "src/app/api/cron/sweep/route.ts": { "maxDuration": 60 }
+  },
+  "crons": [{ "path": "/api/health", "schedule": "0 3 * * *" }],
+  "headers": [
+    { "source": "/sw.js", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }
+  ]
+}

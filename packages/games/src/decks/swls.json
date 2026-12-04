@@ -1,0 +1,530 @@
+[
+  {
+    "id": "swls.places.01",
+    "game": "since_we_last_spoke",
+    "group": "places",
+    "locale": "in",
+    "text": {
+      "en": "A city I moved to for work",
+      "hinglish": "Ek sheher jahan kaam ke liye shift kiya",
+      "hi": "एक शहर जहाँ काम के लिए शिफ़्ट किया"
+    }
+  },
+  {
+    "id": "swls.places.02",
+    "game": "since_we_last_spoke",
+    "group": "places",
+    "locale": "us",
+    "text": {
+      "en": "A state I lived in",
+      "hinglish": "Ek state jahan kuch time bitaya",
+      "hi": "एक राज्य जहाँ कुछ समय बिताया"
+    }
+  },
+  {
+    "id": "swls.places.03",
+    "game": "since_we_last_spoke",
+    "group": "places",
+    "locale": "in",
+    "text": {
+      "en": "A trek I actually finished",
+      "hinglish": "Ek trek jo sach mein poora kiya",
+      "hi": "एक ट्रेक जो सच में पूरा किया"
+    }
+  },
+  {
+    "id": "swls.places.04",
+    "game": "since_we_last_spoke",
+    "group": "places",
+    "locale": "us",
+    "text": {
+      "en": "A road trip I took",
+      "hinglish": "Ek road trip jo maine kiya",
+      "hi": "एक रोड ट्रिप जो मैंने की"
+    }
+  },
+  {
+    "id": "swls.places.05",
+    "game": "since_we_last_spoke",
+    "group": "places",
+    "locale": "both",
+    "text": {
+      "en": "A place I keep going back to",
+      "hinglish": "Ek jagah jahan baar-baar jaana hota hai",
+      "hi": "एक जगह जहाँ बार-बार जाना होता है"
+    }
+  },
+  {
+    "id": "swls.places.06",
+    "game": "since_we_last_spoke",
+    "group": "places",
+    "locale": "both",
+    "text": {
+      "en": "Somewhere I got properly lost",
+      "hinglish": "Ek jagah jahan bilkul raasta bhatak gaye",
+      "hi": "एक जगह जहाँ पूरी तरह रास्ता भटक गए"
+    }
+  },
+  {
+    "id": "swls.places.07",
+    "game": "since_we_last_spoke",
+    "group": "places",
+    "locale": "in",
+    "text": {
+      "en": "A hill station I finally visited",
+      "hinglish": "Ek hill station jo finally dekh liya",
+      "hi": "एक हिल स्टेशन जो आख़िरकार देख लिया"
+    }
+  },
+  {
+    "id": "swls.places.08",
+    "game": "since_we_last_spoke",
+    "group": "places",
+    "locale": "us",
+    "text": {
+      "en": "A national park I hiked",
+      "hinglish": "Ek national park jahan hike kiya",
+      "hi": "एक नेशनल पार्क जहाँ हाइक किया"
+    }
+  },
+  {
+    "id": "swls.work.01",
+    "game": "since_we_last_spoke",
+    "group": "work",
+    "locale": "in",
+    "text": {
+      "en": "An exam I cleared (or didn't)",
+      "hinglish": "Ek exam jo clear kiya (ya nahi kiya)",
+      "hi": "एक परीक्षा जो पास की (या नहीं की)"
+    }
+  },
+  {
+    "id": "swls.work.02",
+    "game": "since_we_last_spoke",
+    "group": "work",
+    "locale": "both",
+    "text": {
+      "en": "My job title now, honestly",
+      "hinglish": "Ab meri job title, sach bataun toh",
+      "hi": "अब मेरा जॉब टाइटल, सच कहूँ तो"
+    }
+  },
+  {
+    "id": "swls.work.03",
+    "game": "since_we_last_spoke",
+    "group": "work",
+    "locale": "us",
+    "text": {
+      "en": "A job I quit",
+      "hinglish": "Ek job jo chhod di",
+      "hi": "एक नौकरी जो छोड़ दी"
+    }
+  },
+  {
+    "id": "swls.work.04",
+    "game": "since_we_last_spoke",
+    "group": "work",
+    "locale": "in",
+    "text": {
+      "en": "A course I signed up for",
+      "hinglish": "Ek course jismein naam likhwaya",
+      "hi": "एक कोर्स जिसमें नाम लिखवाया"
+    }
+  },
+  {
+    "id": "swls.work.05",
+    "game": "since_we_last_spoke",
+    "group": "work",
+    "locale": "us",
+    "text": {
+      "en": "A side hustle I started",
+      "hinglish": "Ek side hustle jo shuru kiya",
+      "hi": "एक साइड काम जो शुरू किया"
+    }
+  },
+  {
+    "id": "swls.work.06",
+    "game": "since_we_last_spoke",
+    "group": "work",
+    "locale": "both",
+    "text": {
+      "en": "The strangest meeting I sat through",
+      "hinglish": "Sabse ajeeb meeting jo jhelni padi",
+      "hi": "सबसे अजीब मीटिंग जो झेलनी पड़ी"
+    }
+  },
+  {
+    "id": "swls.work.07",
+    "game": "since_we_last_spoke",
+    "group": "work",
+    "locale": "in",
+    "text": {
+      "en": "My work-from-home setup, honestly",
+      "hinglish": "Mera work-from-home setup, sach mein",
+      "hi": "मेरा वर्क-फ़्रॉम-होम सेटअप, सच में"
+    }
+  },
+  {
+    "id": "swls.work.08",
+    "game": "since_we_last_spoke",
+    "group": "work",
+    "locale": "us",
+    "text": {
+      "en": "A boss I still think about",
+      "hinglish": "Ek boss jo ab bhi yaad aata hai",
+      "hi": "एक बॉस जो अब भी याद आता है"
+    }
+  },
+  {
+    "id": "swls.skills.01",
+    "game": "since_we_last_spoke",
+    "group": "skills",
+    "locale": "in",
+    "text": {
+      "en": "A dish I can now cook (dal counts)",
+      "hinglish": "Ek dish jo ab banana aata hai (dal bhi chalegi)",
+      "hi": "एक डिश जो अब बनानी आती है (दाल भी चलेगी)"
+    }
+  },
+  {
+    "id": "swls.skills.02",
+    "game": "since_we_last_spoke",
+    "group": "skills",
+    "locale": "both",
+    "text": {
+      "en": "A language I'm learning",
+      "hinglish": "Ek language jo abhi seekh rahe hain",
+      "hi": "एक भाषा जो अभी सीख रहे हैं"
+    }
+  },
+  {
+    "id": "swls.skills.03",
+    "game": "since_we_last_spoke",
+    "group": "skills",
+    "locale": "us",
+    "text": {
+      "en": "Something I can fix now",
+      "hinglish": "Kuch jo ab khud theek kar lete hain",
+      "hi": "कुछ जो अब ख़ुद ठीक कर लेते हैं"
+    }
+  },
+  {
+    "id": "swls.skills.04",
+    "game": "since_we_last_spoke",
+    "group": "skills",
+    "locale": "both",
+    "text": {
+      "en": "An instrument I picked up",
+      "hinglish": "Ek instrument jo bajana shuru kiya",
+      "hi": "एक वाद्य जो बजाना शुरू किया"
+    }
+  },
+  {
+    "id": "swls.skills.05",
+    "game": "since_we_last_spoke",
+    "group": "skills",
+    "locale": "in",
+    "text": {
+      "en": "A dance step I finally nailed",
+      "hinglish": "Ek dance step jo finally aa gaya",
+      "hi": "एक डांस स्टेप जो आख़िरकार आ गया"
+    }
+  },
+  {
+    "id": "swls.skills.06",
+    "game": "since_we_last_spoke",
+    "group": "skills",
+    "locale": "us",
+    "text": {
+      "en": "A sport I actually play now",
+      "hinglish": "Ek sport jo ab sach mein khelte hain",
+      "hi": "एक खेल जो अब सच में खेलते हैं"
+    }
+  },
+  {
+    "id": "swls.skills.07",
+    "game": "since_we_last_spoke",
+    "group": "skills",
+    "locale": "both",
+    "text": {
+      "en": "An app I'm oddly good at",
+      "hinglish": "Ek app jismein ajeeb tarah se expert hain",
+      "hi": "एक ऐप जिसमें अजीब तरह से माहिर हैं"
+    }
+  },
+  {
+    "id": "swls.skills.08",
+    "game": "since_we_last_spoke",
+    "group": "skills",
+    "locale": "in",
+    "text": {
+      "en": "Something I can make from scratch",
+      "hinglish": "Kuch jo ab shuru se khud bana lete hain",
+      "hi": "कुछ जो अब शुरू से ख़ुद बना लेते हैं"
+    }
+  },
+  {
+    "id": "swls.people.01",
+    "game": "since_we_last_spoke",
+    "group": "people",
+    "locale": "in",
+    "text": {
+      "en": "A wedding I danced at",
+      "hinglish": "Ek shaadi jahan jam ke naache",
+      "hi": "एक शादी जहाँ जमकर नाचे"
+    }
+  },
+  {
+    "id": "swls.people.02",
+    "game": "since_we_last_spoke",
+    "group": "people",
+    "locale": "both",
+    "text": {
+      "en": "Someone famous I met",
+      "hinglish": "Koi famous jisse mile",
+      "hi": "कोई मशहूर इंसान जिससे मिले"
+    }
+  },
+  {
+    "id": "swls.people.03",
+    "game": "since_we_last_spoke",
+    "group": "people",
+    "locale": "us",
+    "text": {
+      "en": "A roommate story I still tell",
+      "hinglish": "Roommate ki ek kahani jo ab bhi sunate hain",
+      "hi": "रूममेट का एक क़िस्सा जो अब भी सुनाते हैं"
+    }
+  },
+  {
+    "id": "swls.people.04",
+    "game": "since_we_last_spoke",
+    "group": "people",
+    "locale": "both",
+    "text": {
+      "en": "A friend I made somewhere unexpected",
+      "hinglish": "Ek dost jo bilkul unexpected jagah mila",
+      "hi": "एक दोस्त जो बिल्कुल अनोखी जगह मिला"
+    }
+  },
+  {
+    "id": "swls.people.05",
+    "game": "since_we_last_spoke",
+    "group": "people",
+    "locale": "in",
+    "text": {
+      "en": "A relative who surprised me",
+      "hinglish": "Ek rishtedaar jisne surprise kar diya",
+      "hi": "एक रिश्तेदार जिसने हैरान कर दिया"
+    }
+  },
+  {
+    "id": "swls.people.06",
+    "game": "since_we_last_spoke",
+    "group": "people",
+    "locale": "us",
+    "text": {
+      "en": "A neighbor I got to know",
+      "hinglish": "Ek padosi jisse dosti ho gayi",
+      "hi": "एक पड़ोसी जिससे दोस्ती हो गई"
+    }
+  },
+  {
+    "id": "swls.people.07",
+    "game": "since_we_last_spoke",
+    "group": "people",
+    "locale": "both",
+    "text": {
+      "en": "Someone who taught me something",
+      "hinglish": "Koi jisne kuch naya sikhaya",
+      "hi": "कोई जिसने कुछ नया सिखाया"
+    }
+  },
+  {
+    "id": "swls.people.08",
+    "game": "since_we_last_spoke",
+    "group": "people",
+    "locale": "both",
+    "text": {
+      "en": "A party I didn't want to leave",
+      "hinglish": "Ek party jahan se jaane ka mann nahi tha",
+      "hi": "एक पार्टी जहाँ से जाने का मन नहीं था"
+    }
+  },
+  {
+    "id": "swls.pets.01",
+    "game": "since_we_last_spoke",
+    "group": "pets",
+    "locale": "both",
+    "text": {
+      "en": "A pet I adopted",
+      "hinglish": "Ek pet jo adopt kiya",
+      "hi": "एक पालतू जो गोद लिया"
+    }
+  },
+  {
+    "id": "swls.pets.02",
+    "game": "since_we_last_spoke",
+    "group": "pets",
+    "locale": "in",
+    "text": {
+      "en": "A gadget I regret buying",
+      "hinglish": "Ek gadget jo khareed ke pachhtaye",
+      "hi": "एक गैजेट जिसे ख़रीदकर पछताए"
+    }
+  },
+  {
+    "id": "swls.pets.03",
+    "game": "since_we_last_spoke",
+    "group": "pets",
+    "locale": "us",
+    "text": {
+      "en": "A plant I kept alive (mostly)",
+      "hinglish": "Ek paudha jo zinda rakha (zyaadatar)",
+      "hi": "एक पौधा जो ज़िंदा रखा (ज़्यादातर)"
+    }
+  },
+  {
+    "id": "swls.pets.04",
+    "game": "since_we_last_spoke",
+    "group": "pets",
+    "locale": "both",
+    "text": {
+      "en": "Something I collect now",
+      "hinglish": "Kuch jo ab collect karte hain",
+      "hi": "कुछ जो अब इकट्ठा करते हैं"
+    }
+  },
+  {
+    "id": "swls.pets.05",
+    "game": "since_we_last_spoke",
+    "group": "pets",
+    "locale": "in",
+    "text": {
+      "en": "A ride I bought (scooter counts)",
+      "hinglish": "Ek gaadi jo khareedi (scooty bhi chalegi)",
+      "hi": "एक गाड़ी जो ख़रीदी (स्कूटी भी चलेगी)"
+    }
+  },
+  {
+    "id": "swls.pets.06",
+    "game": "since_we_last_spoke",
+    "group": "pets",
+    "locale": "us",
+    "text": {
+      "en": "A thrift store find I love",
+      "hinglish": "Thrift store ki ek cheez jo bahut pasand hai",
+      "hi": "थ्रिफ़्ट स्टोर की एक चीज़ जो बहुत पसंद है"
+    }
+  },
+  {
+    "id": "swls.pets.07",
+    "game": "since_we_last_spoke",
+    "group": "pets",
+    "locale": "both",
+    "text": {
+      "en": "Something I own that's very me",
+      "hinglish": "Ek cheez jo bilkul mere jaisi hai",
+      "hi": "एक चीज़ जो बिल्कुल मेरे जैसी है"
+    }
+  },
+  {
+    "id": "swls.pets.08",
+    "game": "since_we_last_spoke",
+    "group": "pets",
+    "locale": "in",
+    "text": {
+      "en": "A stray that adopted me instead",
+      "hinglish": "Ek gali ka dost jisne mujhe adopt kar liya",
+      "hi": "एक गली का दोस्त जिसने मुझे अपना लिया"
+    }
+  },
+  {
+    "id": "swls.firsts.01",
+    "game": "since_we_last_spoke",
+    "group": "firsts",
+    "locale": "in",
+    "text": {
+      "en": "My first salary went on…",
+      "hinglish": "Pehli salary kahan gayi…",
+      "hi": "पहली सैलरी कहाँ गई…"
+    }
+  },
+  {
+    "id": "swls.firsts.02",
+    "game": "since_we_last_spoke",
+    "group": "firsts",
+    "locale": "us",
+    "text": {
+      "en": "My first apartment",
+      "hinglish": "Mera pehla apartment",
+      "hi": "मेरा पहला अपार्टमेंट"
+    }
+  },
+  {
+    "id": "swls.firsts.03",
+    "game": "since_we_last_spoke",
+    "group": "firsts",
+    "locale": "both",
+    "text": {
+      "en": "My first time on a plane",
+      "hinglish": "Pehli baar plane mein",
+      "hi": "पहली बार हवाई जहाज़ में"
+    }
+  },
+  {
+    "id": "swls.firsts.04",
+    "game": "since_we_last_spoke",
+    "group": "firsts",
+    "locale": "both",
+    "text": {
+      "en": "The first thing I cooked for others",
+      "hinglish": "Pehli cheez jo doosron ke liye banayi",
+      "hi": "पहली चीज़ जो दूसरों के लिए बनाई"
+    }
+  },
+  {
+    "id": "swls.firsts.05",
+    "game": "since_we_last_spoke",
+    "group": "firsts",
+    "locale": "in",
+    "text": {
+      "en": "My first solo trip",
+      "hinglish": "Mera pehla solo trip",
+      "hi": "मेरी पहली अकेली यात्रा"
+    }
+  },
+  {
+    "id": "swls.firsts.06",
+    "game": "since_we_last_spoke",
+    "group": "firsts",
+    "locale": "us",
+    "text": {
+      "en": "My first car",
+      "hinglish": "Meri pehli car",
+      "hi": "मेरी पहली कार"
+    }
+  },
+  {
+    "id": "swls.firsts.07",
+    "game": "since_we_last_spoke",
+    "group": "firsts",
+    "locale": "both",
+    "text": {
+      "en": "The first concert I went to",
+      "hinglish": "Pehla concert jismein gaye",
+      "hi": "पहला कॉन्सर्ट जिसमें गए"
+    }
+  },
+  {
+    "id": "swls.firsts.08",
+    "game": "since_we_last_spoke",
+    "group": "firsts",
+    "locale": "in",
+    "text": {
+      "en": "My first time living away from home",
+      "hinglish": "Pehli baar ghar se door rehna",
+      "hi": "पहली बार घर से दूर रहना"
+    }
+  }
+]

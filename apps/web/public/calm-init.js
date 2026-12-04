@@ -1,0 +1,2 @@
+// Generated from src/lib/prefs.ts CALM_INIT_SCRIPT (kept in sync by calm-init.test.ts).
+(function(){try{var d=document.documentElement,s=null;try{s=localStorage.getItem("sd.pref.calm")}catch(e){}var r=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);var on=s==="on"||(s!=="off"&&r);if(on)d.classList.add("calm");d.setAttribute("data-calm",on?"on":"off");var t=null;try{t=localStorage.getItem("sd.fxTier")}catch(e){}d.setAttribute("data-tier",on?"calm":t==="high"||t==="low"?t:"mid")}catch(e){}})();

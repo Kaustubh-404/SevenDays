@@ -1,0 +1,22 @@
+{
+  "$comment": "Guard G1 static scan (privacy-scan.mjs). contractFields: field names in packages/contracts that look like personal data but are allowed, with the reason. A new entry needs A's review (CODEOWNERS) and must not carry a ghost's identity, a phone number or a contact.",
+  "contractFields": {
+    "displayName": "The user's OWN display name in The Haunt (§15.3 profiles.display_name)",
+    "display_name": "Same as displayName (snake_case wire key)",
+    "previousHandle": "The user's own previous handle (§15.3)",
+    "ghostReplied": "Enum reply status of the sender's own node (unknown/yes/not_yet/no); no identity",
+    "ghostVerified": "Boolean: a remembered link was verified (L1); no identity",
+    "ghostLinks": "The sender's own remembered-link records (token state only); no identity",
+    "ghostLinksUsed": "Count of remembered links used (max 3)",
+    "ghostLinksDisabled": "Boolean: link creation paused after unwanted-contact reports (FR-GHOST-008)",
+    "ghost_links_disabled": "Error code (FR-GHOST-008)",
+    "ghostsJoined": "Public aggregate counter (§7.4)",
+    "ghosts_joined": "Public aggregate counter (§7.4)",
+    "ghostResponse": "Enum response on a remembered link (none/heart/joined/not_now)",
+    "bedsheet_ghost": "Costume preset id (§17.10)"
+  },
+  "contractFieldPatterns": {
+    "^ghostLink(Id|Token|Url|State|Status|Expires(At)?|Response)?$": "Remembered-link record fields; no ghost identity",
+    "^ghost_link(_id|_token|_state|_status)?$": "Remembered-link record fields (snake_case); no ghost identity"
+  }
+}

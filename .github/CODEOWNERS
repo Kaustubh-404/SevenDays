@@ -1,0 +1,123 @@
+# CODEOWNERS: module → owner (§19.1, §19.5). The last matching line wins, so general rules come first.
+#
+# REPLACE THE PLACEHOLDER TEAMS BEFORE THE FIRST PULL REQUEST:
+#   @sd-team/dev-a  → Dev A "Curse & Chain" (backend, data, social data, deploys)
+#   @sd-team/dev-b  → Dev B "Haunted UI" (front end, design system, screens)
+#   @sd-team/dev-c  → Dev C "Games, AI & Tooling" (games, AI drafting, links/OG, guards, CI, chain-sim)
+# Use real GitHub handles or real teams in your organisation. CI (ci.yml) fails while GitHub reports errors here.
+#
+# Rules: one teammate approves every PR; the owner of a touched module MUST approve cross-owner changes.
+# Any new key in packages/contracts, any GET route that writes, and any RLS policy with `using (true)`
+# (except on stats) needs an explicit comment from A.
+
+# Default: any teammate may review.
+*                                           @sd-team/dev-a @sd-team/dev-b @sd-team/dev-c
+
+# ---- Shared files (A) ---------------------------------------------------------------------------------------
+/package.json                               @sd-team/dev-a
+/pnpm-lock.yaml                             @sd-team/dev-a
+/pnpm-workspace.yaml                        @sd-team/dev-a
+/tsconfig.base.json                         @sd-team/dev-a
+/LICENSE                                    @sd-team/dev-a
+/.env.example                               @sd-team/dev-a @sd-team/dev-c
+/packages/contracts/                        @sd-team/dev-a
+/supabase/                                  @sd-team/dev-a
+/scripts/seed-*.ts                          @sd-team/dev-a
+/scripts/capture-evidence.ts                @sd-team/dev-a
+/evidence/                                  @sd-team/dev-a
+
+# ---- Modules owned by A -----------------------------------------------------------------------------------------
+# curse-chain-core, impact-counters
+/packages/chain-core/                       @sd-team/dev-a
+/apps/web/src/lib/server/                   @sd-team/dev-a
+/apps/web/src/lib/offline-queue.ts          @sd-team/dev-a
+# privacy-guard, safety-consent
+/packages/privacy/                          @sd-team/dev-a
+/apps/web/src/lib/api.ts                    @sd-team/dev-a
+/apps/web/src/lib/ghosts/                   @sd-team/dev-a
+/apps/web/src/lib/crypto/                   @sd-team/dev-a @sd-team/dev-c
+# haunt-profiles-bonds (data), candles, whispers-inbox, memory-wall (data), summons (data)
+/packages/haunt-core/                       @sd-team/dev-a
+
+# ---- Modules owned by B -------------------------------------------------------------------------------------------
+# tape-and-countdown, all screens, design system, copy
+/packages/copy/                             @sd-team/dev-b
+/apps/web/src/styles/                       @sd-team/dev-b
+/apps/web/src/components/                   @sd-team/dev-b
+/apps/web/src/features/                     @sd-team/dev-b
+/apps/web/src/app/                          @sd-team/dev-b
+/apps/web/src/lib/image/                    @sd-team/dev-b
+/apps/web/src/lib/sound/                    @sd-team/dev-b
+/apps/web/public/                           @sd-team/dev-b
+# demo-mode: B (UI) + A (data)
+/apps/web/src/app/demo/                     @sd-team/dev-b @sd-team/dev-a
+/apps/web/src/features/demo/                @sd-team/dev-b @sd-team/dev-a
+
+# ---- API routes (A); listed after B's /apps/web/src/app/ so they win (the last match wins) -------------------------
+/apps/web/src/app/api/                      @sd-team/dev-a
+
+# ---- Modules owned by C -----------------------------------------------------------------------------------------------
+# game-engine and every game; boards live in features/arcade (docs/spec-decisions.md #13), UI reviewed by B
+/packages/games/                            @sd-team/dev-c
+/apps/web/src/features/arcade/              @sd-team/dev-c @sd-team/dev-b
+/apps/web/src/app/arcade/                   @sd-team/dev-c @sd-team/dev-b
+/apps/web/src/app/g/                        @sd-team/dev-c @sd-team/dev-b
+/apps/web/src/app/api/rooms/                @sd-team/dev-c @sd-team/dev-a
+# ai-opener-drafting
+/apps/web/src/app/api/draft/                @sd-team/dev-c
+/packages/copy/src/prompts/                 @sd-team/dev-c @sd-team/dev-b
+/packages/copy/src/templates.ts             @sd-team/dev-c @sd-team/dev-b
+# invite-links-og (pages and OG images), share builders
+/apps/web/src/app/t/                        @sd-team/dev-c @sd-team/dev-b
+/apps/web/src/app/r/                        @sd-team/dev-c @sd-team/dev-b
+/apps/web/src/lib/share/                    @sd-team/dev-c
+/apps/web/public/og/                        @sd-team/dev-c
+# chain-map: C (UI) + A (data); chain-sim and /lab
+/apps/web/src/features/spread/              @sd-team/dev-c @sd-team/dev-a
+/apps/web/src/app/spread/                   @sd-team/dev-c @sd-team/dev-a
+/apps/web/src/app/lab/                      @sd-team/dev-c
+/packages/chain-sim/                        @sd-team/dev-c
+# Tooling: guards, hooks, CI, keep-alive, E2E
+/scripts/guards/                            @sd-team/dev-c
+/scripts/guards/column-allowlist.json       @sd-team/dev-c @sd-team/dev-a
+/scripts/guards/privacy-allowlist.json      @sd-team/dev-c @sd-team/dev-a
+/scripts/new-game.mjs                       @sd-team/dev-c
+/lefthook.yml                               @sd-team/dev-c
+/eslint.config.mjs                          @sd-team/dev-c
+/vitest.config.ts                           @sd-team/dev-c
+/vitest.*.ts                                @sd-team/dev-c
+/.github/                                   @sd-team/dev-c
+/railway/                                   @sd-team/dev-c
+/e2e/                                       @sd-team/dev-c
+/docs/requirements.json                     @sd-team/dev-c
+/docs/TRACE.md                              @sd-team/dev-c
+/docs/og-snapshots/                         @sd-team/dev-c
+
+# ---- Guidelines and module docs follow their owners (§19.2) --------------------------------------------------------
+/docs/guidelines/product.md                 @sd-team/dev-a
+/docs/guidelines/tech.md                    @sd-team/dev-a
+/docs/guidelines/privacy.md                 @sd-team/dev-a
+/docs/guidelines/voice-and-culture.md       @sd-team/dev-b
+/docs/guidelines/design-system.md           @sd-team/dev-b
+/docs/guidelines/accessibility.md           @sd-team/dev-b
+/docs/guidelines/demo-path.md               @sd-team/dev-b
+/docs/guidelines/testing.md                 @sd-team/dev-c
+/docs/guidelines/ai-prompt-policy.md        @sd-team/dev-c
+/docs/modules/curse-chain-core.md           @sd-team/dev-a
+/docs/modules/privacy-guard.md              @sd-team/dev-a
+/docs/modules/safety-consent.md             @sd-team/dev-a
+/docs/modules/impact-counters.md            @sd-team/dev-a
+/docs/modules/haunt-profiles-bonds.md       @sd-team/dev-a @sd-team/dev-b
+/docs/modules/candles.md                    @sd-team/dev-a
+/docs/modules/whispers-inbox.md             @sd-team/dev-a
+/docs/modules/memory-wall.md                @sd-team/dev-a @sd-team/dev-b
+/docs/modules/summons.md                    @sd-team/dev-a @sd-team/dev-b
+/docs/modules/tape-and-countdown.md         @sd-team/dev-b
+/docs/modules/demo-mode.md                  @sd-team/dev-b @sd-team/dev-a
+/docs/modules/invite-links-og.md            @sd-team/dev-c
+/docs/modules/ai-opener-drafting.md         @sd-team/dev-c
+/docs/modules/chain-map.md                  @sd-team/dev-c @sd-team/dev-a
+/docs/modules/chain-sim.md                  @sd-team/dev-c
+/docs/modules/game-*.md                     @sd-team/dev-c
+/docs/runbooks/                             @sd-team/dev-a
+/docs/adr/                                  @sd-team/dev-a @sd-team/dev-b @sd-team/dev-c

@@ -1,0 +1,203 @@
+# CI gates for every pull request and every push to main (§16.4, §18.6, §19.3). Owner: C.
+# Order: install → typecheck → lint → unit → fast properties → trace check → build → client-bundle secret check
+#        → OG snapshots → secrets scan. Guards G1/G2 run first because they are the cheapest.
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  NODE_VERSION: "24"
+  FC_TIER: fast
+  NEXT_TELEMETRY_DISABLED: "1"
+  DRAFT_MODE: mock
+
+jobs:
+  checks:
+    name: typecheck, lint, tests, guards, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0 # gitleaks scans the PR's commits; props-gate diffs against origin/main
+
+      - uses: pnpm/action-setup@v4 # version from package.json "packageManager"
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: CODEOWNERS is valid and LICENSE is present
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test -f LICENSE || { echo "::error::LICENSE (MIT) is missing"; exit 1; }
+          test -f .github/CODEOWNERS || { echo "::error::.github/CODEOWNERS is missing"; exit 1; }
+          errors=$(gh api "repos/${{ github.repository }}/codeowners/errors" --jq '.errors | length' 2>/dev/null || echo "unknown")
+          if [ "$errors" = "unknown" ]; then echo "::warning::Could not read CODEOWNERS errors from the API"; exit 0; fi
+          if [ "$errors" != "0" ]; then
+            gh api "repos/${{ github.repository }}/codeowners/errors" --jq '.errors[] | "::error file=.github/CODEOWNERS,line=\(.line)::\(.message)"'
+            echo "Replace the @sd-team/* placeholders with real handles (see the header of .github/CODEOWNERS)."
+            exit 1
+          fi
+
+      - name: G1 migration PII check
+        run: node scripts/guards/migration-pii-check.mjs
+
+      - name: G1 privacy scan
+        run: node scripts/guards/privacy-scan.mjs --ci
+
+      - name: Upload the privacy scan report
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: privacy-scan-report
+          path: docs/guards/privacy-scan-report.md
+          if-no-files-found: ignore
+
+      - name: G2 copy lint
+        run: node scripts/guards/copy-lint.mjs
+
+      - name: G9 UI bans (docs/design/ui-brief.md §8, ratchet against scripts/guards/ui-bans-baseline.json)
+        run: node scripts/guards/ui-bans.mjs
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Unit tests
+        run: pnpm test --passWithNoTests --reporter=default --reporter=json --outputFile.json=test-results/vitest.json
+
+      - name: G3/G4 fast property tier
+        run: pnpm test:props --passWithNoTests
+
+      - name: Contract tests (schema level; the route-level half runs in the integration job, against the app)
+        run: pnpm test:contracts packages/contracts
+
+      - name: G7 traceability check
+        run: pnpm trace:check
+
+      - name: Canary values for the bundle check
+        # Random, never committed: if either value shows up in the client bundle, a server secret is being inlined.
+        run: |
+          echo "SUPABASE_SERVICE_ROLE_KEY=sb_secret_$(openssl rand -hex 20)" >> "$GITHUB_ENV"
+          echo "ANTHROPIC_API_KEY=sk-ant-$(openssl rand -hex 24)" >> "$GITHUB_ENV"
+
+      - name: Build
+        env:
+          NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000' }}
+          NEXT_PUBLIC_SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL || 'http://127.0.0.1:54321' }}
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_ANON_KEY || 'ci-public-anon-placeholder' }}
+          NEXT_PUBLIC_FLAGS: ""
+        run: pnpm build
+
+      - name: Client bundle holds no server secret (service-role key, sb_secret_, sk-ant-)
+        run: |
+          test -d apps/web/.next/static || { echo "::error::apps/web/.next/static not found after the build"; exit 1; }
+          node scripts/guards/secrets-scan.mjs --dir apps/web/.next/static --bundle
+          for v in "$SUPABASE_SERVICE_ROLE_KEY" "$ANTHROPIC_API_KEY"; do
+            if grep -rqF -- "$v" apps/web/.next/static; then
+              echo "::error::A server-only secret was inlined into the client bundle (apps/web/.next/static)."
+              exit 1
+            fi
+          done
+          echo "No server secret in apps/web/.next/static."
+
+      - name: G6 OG snapshots (static cards; tape cards when fixture tokens are configured)
+        env:
+          OG_BASE_URL: http://localhost:3000
+          OG_FIXTURE_TOKENS: ${{ secrets.OG_FIXTURE_TOKENS }}
+          NEXT_PUBLIC_SITE_URL: http://localhost:3000
+          NEXT_PUBLIC_SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL || 'http://127.0.0.1:54321' }}
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_ANON_KEY || 'ci-public-anon-placeholder' }}
+        run: |
+          pnpm --filter web start > "$RUNNER_TEMP/next-start.log" 2>&1 &
+          server=$!
+          for i in $(seq 1 30); do curl -fsS -o /dev/null http://localhost:3000/ && break; sleep 2; done
+          trap 'kill $server 2>/dev/null || true' EXIT
+          node scripts/guards/og-snapshots.mjs
+
+      - name: G8 secrets scan (gitleaks)
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GITLEAKS_LICENSE: ${{ secrets.GITLEAKS_LICENSE }} # only needed for organisation-owned repositories
+
+      - name: G8 secrets scan (zero-dependency fallback)
+        run: node scripts/guards/secrets-scan.mjs
+
+  integration:
+    name: integration (local Supabase)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 3.5.0 # keep in step with the `supabase` devDependency in package.json
+
+      - name: Start Supabase (Postgres, Auth, Realtime, Storage, REST only)
+        run: supabase start -x studio,imgproxy,edge-runtime,logflare,vector,mailpit,postgres-meta,supavisor
+
+      - name: Apply migrations and seed
+        run: supabase db reset
+
+      - name: Write apps/web/.env.local from the local stack
+        # Local Supabase keys are the CLI's public development defaults, not secrets.
+        run: |
+          eval "$(supabase status -o env)"
+          {
+            echo "NEXT_PUBLIC_SITE_URL=http://localhost:3000"
+            echo "NEXT_PUBLIC_SUPABASE_URL=${API_URL}"
+            echo "NEXT_PUBLIC_SUPABASE_ANON_KEY=${ANON_KEY:-$PUBLISHABLE_KEY}"
+            echo "SUPABASE_SERVICE_ROLE_KEY=${SERVICE_ROLE_KEY:-$SECRET_KEY}"
+            echo "DRAFT_MODE=mock"
+            echo "CRON_SECRET=$(openssl rand -base64 32 | tr '+/' '-_' | tr -d '=')"
+            echo "LINK_TOKEN_SECRET=$(openssl rand -base64 32 | tr '+/' '-_' | tr -d '=')"
+            # 128-bit demo invite token (22 base64url chars); /api/curse/demo creates the invite row on first use
+            echo "DEMO_INVITE_TOKEN=$(openssl rand -base64 16 | tr '+/' '-_' | tr -d '=')"
+          } > apps/web/.env.local
+
+      - name: Build and start the app (the integration and route contract tests call /api over HTTP)
+        run: |
+          pnpm build
+          nohup pnpm --filter web start > "$RUNNER_TEMP/next-start.log" 2>&1 &
+          for i in $(seq 1 45); do curl -fsS -o /dev/null http://localhost:3000/api/health && exit 0; sleep 2; done
+          echo "::error::the app did not answer /api/health"; cat "$RUNNER_TEMP/next-start.log"; exit 1
+
+      - name: Integration tests (RLS, triggers, claim RPC, storage policies)
+        run: pnpm test:integration --passWithNoTests
+
+      - name: Contract tests (every /api route rejects unknown keys; responses parse with their schemas)
+        run: pnpm test:contracts
+
+      - name: Stop Supabase
+        if: always()
+        run: supabase stop --no-backup

@@ -1,0 +1,26 @@
+// The object kit (docs/design/ui-brief.md §3). Content sits on these, or in a LightPool on the void.
+export { Candle, candleLook, candleName, BAND_WORD, type CandleBand, type CandleProps } from "./Candle";
+export { Cassette, BlankLabel, BLANK_LABEL_INPUT } from "./Cassette";
+export { CostumeAvatar, costumeAlt } from "./CostumeAvatar";
+export { Envelope } from "./Envelope";
+export { GameBox } from "./GameBox";
+export { JCard } from "./JCard";
+export { LightPool } from "./LightPool";
+export { MessageSlip, splitFriend, FRIEND_TOKEN } from "./MessageSlip";
+export { Odometer } from "./Odometer";
+export { Placeholder } from "./Placeholder";
+export { Polaroid } from "./Polaroid";
+export { Poster } from "./Poster";
+export { Receipt, receiptLines, BLANK } from "./Receipt";
+export { Reel } from "./Reel";
+export { RentalSlip } from "./RentalSlip";
+export { ShadowPuppet, puppetLook, COSTUME_ART } from "./ShadowPuppet";
+export { Sleeve, SleevePanel } from "./Sleeve";
+export { SlideSwitch, ToggleSwitch } from "./SlideSwitch";
+export { Spine } from "./Spine";
+export { Stamp, StampBox } from "./Stamp";
+export { Sticker } from "./Sticker";
+export { StringLine } from "./StringLine";
+export { TicketStub } from "./TicketStub";
+export { TV, POWER_OFF_MS } from "./TV";
+export { VCRPanel } from "./VCRPanel";

@@ -1,0 +1,796 @@
+/*
+ * Seven Days — global stylesheet (Tailwind v4).
+ * Tokens: ./tokens.css (spec §17.5). Effects: §17.6. Motion: §17.8. Accessibility: §17.9.
+ *
+ * Calm mode: `<html class="calm" data-calm="on">` is set by lib/prefs.ts. Without JS (or before the
+ * preference script runs) `prefers-reduced-motion: reduce` counts as calm unless the user explicitly
+ * switched calm off (`data-calm="off"`). Use the `calm:` variant in components (e.g. `calm:hidden`).
+ */
+@import "tailwindcss";
+@import "./tokens.css";
+
+/* Fonts: next/font/local in ./fonts.ts (subset by scripts/assets/fonts.py; licences in public/fonts/LICENSES). */
+
+/* ── Variants ─────────────────────────────────────────────────────────────────────────────────── */
+@custom-variant calm {
+  &:where(.calm, .calm *) {
+    @slot;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &:where(html:not([data-calm="off"]), html:not([data-calm="off"]) *) {
+      @slot;
+    }
+  }
+}
+
+/* Device tiers (lib/tier.ts sets <html data-tier>; calm-init.js copies the cached tier before first paint). */
+@custom-variant tier-high (&:where([data-tier="high"], [data-tier="high"] *));
+@custom-variant tier-mid (&:where([data-tier="mid"], [data-tier="mid"] *));
+@custom-variant tier-low (&:where([data-tier="low"], [data-tier="low"] *));
+/* Worlds (components/shell/World.tsx sets data-world on the page wrapper). */
+@custom-variant cold (&:where([data-world="cold"] *, [data-world="twilight"] *));
+@custom-variant warm (&:where([data-world="warm"] *));
+/* Hover only where it's real. */
+@custom-variant hover-fine {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      @slot;
+    }
+  }
+}
+
+/* ── Theme: map tokens to utilities ───────────────────────────────────────────────────────────── */
+@theme inline {
+  /* Only token colours exist as utilities (bg-void, text-bone, bg-paper, text-ink …). */
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-black: #000;
+  --color-void: var(--void);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-cold-void: var(--cold-void);
+  --color-cold-surface: var(--cold-surface);
+  --color-warm-void: var(--warm-void);
+  --color-warm-surface: var(--warm-surface);
+  --color-crt-glow: var(--crt-glow);
+  --color-osd: var(--osd);
+  --color-flame-core: var(--flame-core);
+  --color-lantern: var(--lantern);
+  --color-lantern-press: var(--lantern-press);
+  --color-ember: var(--ember);
+  --color-wick: var(--wick);
+  --color-bone: var(--bone);
+  --color-bone-dim: var(--bone-dim);
+  --color-paper: var(--paper);
+  --color-paper-shade: var(--paper-shade);
+  --color-kraft: var(--kraft);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-stamp-red: var(--stamp-red);
+  --color-stamp-blue: var(--stamp-blue);
+  --color-phosphor: var(--phosphor);
+  --color-rec: var(--rec);
+  --color-focus-dark: var(--focus-dark);
+  --color-focus-paper: var(--focus-paper);
+  --color-placeholder-warm: var(--placeholder-warm);
+  --color-placeholder-cold: var(--placeholder-cold);
+  --color-develop-field: var(--develop-field);
+  --color-vcr-blue: var(--vcr-blue);
+  --color-candle-lit: var(--candle-lit);
+  --color-candle-flicker: var(--candle-flicker);
+  --color-candle-embers: var(--candle-embers);
+  --color-candle-ghost: var(--candle-ghost);
+  --color-scrim: var(--scrim);
+
+  --font-sans: var(--font-body-stack);
+  --font-body: var(--font-body-stack);
+  --font-deva: var(--font-deva-stack);
+  --font-osd: var(--font-osd-stack);
+  --font-clock: var(--font-clock-stack);
+  --font-sign: var(--font-sign-stack);
+  --font-hand: var(--font-hand-stack);
+  --font-hand-deva: var(--font-hand-deva-stack);
+  --font-spine: var(--font-body-stack);
+
+  --text-*: initial;
+  --text-xs: var(--type-xs);
+  --text-xs--line-height: var(--type-xs-lh);
+  --text-sm: var(--type-sm);
+  --text-sm--line-height: var(--type-sm-lh);
+  --text-base: var(--type-base);
+  --text-base--line-height: var(--type-base-lh);
+  --text-lg: var(--type-lg);
+  --text-lg--line-height: var(--type-lg-lh);
+  --text-xl: var(--type-xl);
+  --text-xl--line-height: var(--type-xl-lh);
+  --text-2xl: var(--type-2xl);
+  --text-2xl--line-height: var(--type-2xl-lh);
+  --text-3xl: var(--type-3xl);
+  --text-3xl--line-height: var(--type-3xl-lh);
+  --text-osd: var(--type-osd);
+  --text-osd--line-height: var(--type-osd-lh);
+  --text-display: var(--type-display);
+  --text-display--line-height: var(--type-display-lh);
+  --text-display-lg: var(--type-display-lg);
+  --text-display-lg--line-height: var(--type-display-lg-lh);
+  --text-hand: var(--type-hand);
+  --text-hand--line-height: var(--type-hand-lh);
+
+  --radius-*: initial;
+  --radius-paper: var(--rounded-paper);
+  --radius-photo: var(--rounded-photo);
+  --radius-key: var(--rounded-key);
+  --radius-screen: var(--rounded-screen);
+  --radius-label: var(--rounded-label);
+  --radius-sheet: var(--rounded-sheet);
+  --radius-pill: var(--rounded-pill);
+
+  --shadow-*: initial;
+  --shadow-polaroid: var(--elev-polaroid);
+  --shadow-object: var(--shadow-object);
+
+  --spacing-gutter: var(--gutter);
+  --spacing-gutter-laptop: var(--gutter-laptop);
+  --spacing-tap: var(--tap-min);
+  --container-measure: var(--measure);
+
+  --ease-out: var(--motion-ease-out);
+  --ease-in: var(--motion-ease-in);
+  --ease-move: var(--motion-ease-in-out);
+}
+
+@theme {
+  /* Flickering: 2 Hz, ±4% scale jitter (irregular beats inside a 2 s cycle). */
+  --animate-flicker: sd-flicker 2s ease-in-out infinite;
+  /* Embers: dim glow pulse at 0.5 Hz. */
+  --animate-embers: sd-embers 2s ease-in-out infinite;
+  /* Ghosting: faint ±2 px drift over 6 s. */
+  --animate-drift: sd-drift 6s ease-in-out infinite;
+  /* Tracking band: one sweep every 5 s (sweep takes 1.5 s, then rests off-screen). */
+  --animate-band: sd-band 5s linear infinite;
+  --animate-band-fast: sd-band 1.6s linear 1 both;
+  /* Lantern ignite: 2 s glow bloom. */
+  --animate-ignite: sd-ignite 2s cubic-bezier(0.22, 1, 0.36, 1) both;
+  /* Polaroid develop (H5, spec decision #60): 3 s from the blue-grey field, sepia(.6) saturate(.4) contrast(.8) → none. */
+  --animate-develop: sd-develop 3s ease-out both;
+  /* Re-materialise after Ghosting: 900 ms. */
+  --animate-rematerialise: sd-rematerialise 0.9s ease-out both;
+  /* Sheets and dialogs (UI budget 150–250 ms). */
+  --animate-sheet-in: sd-sheet-in 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-sheet-out: sd-sheet-out 180ms ease-in both;
+  --animate-dialog-in: sd-dialog-in 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-dialog-out: sd-fade-out 150ms ease-in both;
+  --animate-fade-in: sd-fade-in 200ms ease-out both;
+  --animate-fade-out: sd-fade-out 150ms ease-in both;
+
+  @keyframes sd-sheet-in {
+    from {
+      transform: translateY(100%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+  @keyframes sd-sheet-out {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(100%);
+    }
+  }
+  /* Positioning uses Tailwind's `translate` property, so this keyframe only touches `transform`. */
+  @keyframes sd-dialog-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes sd-fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes sd-fade-out {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+
+  @keyframes sd-flicker {
+    0%,
+    100% {
+      transform: scale(1);
+    }
+    12% {
+      transform: scale(1.03, 1.02);
+    }
+    25% {
+      transform: scale(0.98, 0.97);
+    }
+    37% {
+      transform: scale(1.02, 1.04);
+    }
+    50% {
+      transform: scale(0.99, 0.96);
+    }
+    62% {
+      transform: scale(1.01, 1.03);
+    }
+    75% {
+      transform: scale(0.97, 0.98);
+    }
+    87% {
+      transform: scale(1.02, 1.035);
+    }
+  }
+  @keyframes sd-embers {
+    0%,
+    100% {
+      opacity: 0.72;
+      filter: drop-shadow(0 0 1px currentColor);
+    }
+    50% {
+      opacity: 1;
+      filter: drop-shadow(0 0 5px currentColor);
+    }
+  }
+  @keyframes sd-drift {
+    0%,
+    100% {
+      transform: translate(0, 0);
+    }
+    25% {
+      transform: translate(2px, -1px);
+    }
+    50% {
+      transform: translate(0, -2px);
+    }
+    75% {
+      transform: translate(-2px, -1px);
+    }
+  }
+  @keyframes sd-band {
+    0% {
+      transform: translateY(-110%);
+    }
+    30%,
+    100% {
+      transform: translateY(840%);
+    }
+  }
+  @keyframes sd-ignite {
+    0% {
+      opacity: 0;
+      transform: scale(0.6);
+      filter: blur(6px);
+    }
+    40% {
+      opacity: 0.7;
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1);
+      filter: blur(0);
+    }
+  }
+  @keyframes sd-develop {
+    from {
+      opacity: 0;
+      filter: sepia(0.6) saturate(0.4) contrast(0.8);
+    }
+    to {
+      opacity: 1;
+      filter: none;
+    }
+  }
+  @keyframes sd-rematerialise {
+    from {
+      opacity: 0.45;
+      filter: blur(2px);
+      box-shadow: 0 0 0 0 transparent;
+    }
+    55% {
+      box-shadow: 0 0 0 2px color-mix(in oklab, var(--lantern) 35%, transparent);
+    }
+    to {
+      opacity: 1;
+      filter: blur(0);
+      box-shadow: 0 0 0 0 transparent;
+    }
+  }
+}
+
+/* ── Base ──────────────────────────────────────────────────────────────────────────────────────── */
+@layer base {
+  html {
+    background-color: var(--cold-void);
+    color: var(--bone);
+    font-family: var(--font-body-stack);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    scrollbar-width: thin;
+    scrollbar-color: var(--bone-dim) transparent;
+    accent-color: var(--lantern);
+    caret-color: var(--lantern);
+  }
+  html:has([data-world="warm"]) {
+    background-color: var(--warm-void);
+  }
+  body {
+    min-height: 100dvh;
+    font-size: var(--type-base);
+    line-height: var(--type-base-lh);
+    font-stretch: 100%;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  h1,
+  h2,
+  h3 {
+    font-weight: 700;
+    font-stretch: 87.5%;
+    text-wrap: balance;
+  }
+  p,
+  li {
+    text-wrap: pretty;
+  }
+  .tabular,
+  time,
+  [data-numeric] {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Focus: 2 px ring + 2 px offset in the world's colours; dark ring on paper and on lantern keys. */
+  :focus-visible {
+    outline: var(--focus-width) solid var(--focus-dark);
+    outline-offset: var(--focus-offset);
+  }
+  :where(.on-paper, .key-lantern, [data-surface="paper"]) :focus-visible,
+  :where(.on-paper, .key-lantern, [data-surface="paper"]):focus-visible {
+    outline-color: var(--focus-paper);
+  }
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  a {
+    color: inherit;
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    text-decoration-color: color-mix(in oklab, currentColor 55%, transparent);
+  }
+  ::selection {
+    background-color: color-mix(in oklab, var(--lantern) 35%, transparent);
+    color: inherit;
+  }
+
+  /* Devanagari: Anek Devanagari with line-height 1.6 wherever lang="hi"; handwriting switches to Kalam. */
+  :lang(hi) {
+    font-family: var(--font-deva-stack);
+    line-height: var(--type-deva-leading);
+  }
+  :lang(hi) .font-hand,
+  .font-hand:lang(hi) {
+    font-family: var(--font-hand-deva-stack);
+  }
+
+  /* Minimum tap targets (44×44). Zero-specificity so components can still size themselves. */
+  :where(
+      button,
+      [role="button"],
+      [role="tab"],
+      [role="radio"],
+      [role="switch"],
+      [role="menuitem"],
+      [role="option"],
+      summary,
+      select,
+      input:not([type="checkbox"], [type="radio"], [type="hidden"], [type="range"])
+    ):not(:where([data-sonner-toaster] *)) {
+    min-height: var(--tap-min);
+  }
+  :where(button, [role="button"], [role="switch"]):not(:where([data-sonner-toaster] *)) {
+    min-width: var(--tap-min);
+  }
+  :where(input[type="checkbox"], input[type="radio"]) {
+    accent-color: var(--lantern);
+    width: 20px;
+    height: 20px;
+  }
+  /* Fields are written on, not boxed: a ruled underline on a slightly lifted surface. */
+  :where(input, textarea, select) {
+    background-color: var(--surface-2);
+    color: var(--bone);
+    border: 0;
+    border-bottom: 2px solid color-mix(in oklab, var(--bone-dim) 70%, transparent);
+    border-radius: var(--rounded-paper) var(--rounded-paper) 0 0;
+  }
+  :where(.on-paper, [data-surface="paper"]) :where(input, textarea, select) {
+    background-color: color-mix(in oklab, var(--paper) 80%, white);
+    color: var(--ink);
+    border-bottom-color: var(--ink-soft);
+  }
+  ::placeholder {
+    color: var(--bone-dim);
+    opacity: 1;
+  }
+  :where(.on-paper, [data-surface="paper"]) ::placeholder {
+    color: var(--ink-soft);
+  }
+
+  /* Global calm kill-switch: every `animate-*` utility stops under Calm tape / reduced motion.
+     Animations use `both` fills, so the element rests in its final state. */
+  html.calm [class*="animate-"],
+  html.calm [data-fx-anim] {
+    animation: none !important;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html:not([data-calm="off"]) [class*="animate-"],
+    html:not([data-calm="off"]) [data-fx-anim] {
+      animation: none !important;
+    }
+    html:not([data-calm="off"]) {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* ── Components ───────────────────────────────────────────────────────────────────────────────── */
+@layer components {
+  .skip-link {
+    position: absolute;
+    left: var(--space-2);
+    top: var(--space-2);
+    z-index: 100;
+    transform: translateY(-200%);
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--rounded-key);
+    background: var(--lantern);
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .skip-link:focus-visible {
+    transform: none;
+  }
+
+  /* ── Paper (brief §3): real DOM text on a scanned texture, square corners, contact shadow ───────────── */
+  .paper,
+  .paper-card,
+  .paper-kraft,
+  .receipt {
+    position: relative;
+    color: var(--ink);
+    border-radius: var(--rounded-paper);
+    background-color: var(--paper);
+    background-image: url("/paper/paper-label.webp");
+    background-size: 256px 256px;
+    background-blend-mode: multiply;
+    box-shadow: var(--shadow-object);
+  }
+  .paper-card {
+    background-image: url("/paper/paper-card.webp");
+  }
+  .paper-kraft {
+    background-color: var(--kraft);
+    background-image: url("/paper/paper-kraft.webp");
+    background-size: 192px 192px;
+  }
+  .receipt {
+    background-color: color-mix(in oklab, var(--paper) 70%, white);
+    border-radius: 0;
+    font-variant-numeric: tabular-nums;
+  }
+  .paper,
+  .paper-card,
+  .paper-kraft,
+  .receipt,
+  .on-paper {
+    --focus-ring: var(--focus-paper);
+  }
+  .on-paper {
+    color: var(--ink);
+  }
+  /* Ruled lines (index cards, rental slips): drawn as ink on the paper, behind the text. */
+  .ruled {
+    background-image:
+      repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 27px,
+        color-mix(in oklab, var(--stamp-blue) 22%, transparent) 27px,
+        color-mix(in oklab, var(--stamp-blue) 22%, transparent) 28px
+      ),
+      url("/paper/paper-card.webp");
+    background-size:
+      100% 28px,
+      256px 256px;
+  }
+
+  /* ── VCR keys (brief §3 Buttons) ─────────────────────────────────────────────────────────────────── */
+  .key {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: 48px;
+    min-width: var(--tap-min);
+    padding: 0 var(--space-6);
+    border-radius: var(--rounded-key);
+    font-weight: 600;
+    font-size: var(--type-base);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    user-select: none;
+    transition:
+      transform 120ms var(--motion-ease-out),
+      background-color 120ms var(--motion-ease-out);
+  }
+  .key:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+  .key:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+  .key-lantern {
+    background-color: var(--lantern);
+    color: var(--ink);
+    box-shadow:
+      inset 0 1px 0 color-mix(in oklab, var(--flame-core) 80%, white),
+      0 2px 0 color-mix(in oklab, var(--lantern) 45%, black),
+      0 10px 20px -12px rgb(0 0 0 / 0.8);
+  }
+  .key-lantern:active:not(:disabled) {
+    background-color: var(--lantern-press);
+    box-shadow:
+      inset 0 1px 0 color-mix(in oklab, var(--flame-core) 40%, transparent),
+      0 1px 0 color-mix(in oklab, var(--lantern) 45%, black);
+  }
+  .key-ghost {
+    background-color: color-mix(in oklab, var(--surface) 80%, black);
+    color: var(--bone);
+    box-shadow:
+      inset 0 1px 0 color-mix(in oklab, var(--bone) 14%, transparent),
+      0 2px 0 rgb(0 0 0 / 0.6);
+  }
+  .key-ghost:active:not(:disabled) {
+    background-color: color-mix(in oklab, var(--surface) 60%, black);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .key-lantern:hover:not(:disabled) {
+      background-color: color-mix(in oklab, var(--lantern) 92%, var(--flame-core));
+    }
+    .key-ghost:hover:not(:disabled) {
+      background-color: color-mix(in oklab, var(--surface) 70%, var(--bone) 6%);
+    }
+  }
+
+  /* Ink link on paper / quiet text link on the void. */
+  .ink-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-min);
+    text-decoration-line: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+    text-decoration-color: color-mix(in oklab, currentColor 60%, transparent);
+  }
+
+  /* ── Light (brief §2.3): pools replace containers in the warm world ─────────────────────────────── */
+  .light-pool {
+    position: relative;
+    isolation: isolate;
+  }
+  .light-pool::before {
+    content: "";
+    position: absolute;
+    inset: calc(var(--pool-spread, 48px) * -1);
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(
+      closest-side,
+      color-mix(in oklab, var(--pool) calc(20% * var(--pool-i, 1)), transparent),
+      color-mix(in oklab, var(--lantern) calc(8% * var(--pool-i, 1) * var(--temp)), transparent) 55%,
+      transparent
+    );
+  }
+
+  /* Grain: the Kodak scan on flat voids only (warm world), never over photos. */
+  /* The texture layers sit behind the content (z-index −1 inside the world's own stacking context), so they
+     texture the void but never dim text or paper. */
+  .grain-void,
+  .crt-room {
+    position: relative;
+    isolation: isolate;
+  }
+  .grain-void::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: url("/fx/grain.webp");
+    background-size: 256px 256px;
+    opacity: var(--grain-alpha);
+    mix-blend-mode: overlay;
+  }
+  /* Scanlines + vignette: one static fixed layer, cold world only. */
+  .crt-room::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      radial-gradient(ellipse at center, transparent 55%, rgb(0 0 0 / 0.55) 100%),
+      repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent calc(var(--vhs-scanline-period) - 1px),
+        rgb(237 230 214 / var(--vhs-scanline-alpha)) calc(var(--vhs-scanline-period) - 1px),
+        rgb(237 230 214 / var(--vhs-scanline-alpha)) var(--vhs-scanline-period)
+      );
+  }
+
+  /* OSD face: Sixtyfour's SCAN axis is the curse left (0–55); calm = clean. */
+  .font-osd {
+    font-variation-settings:
+      "SCAN" var(--curse-left),
+      "BLED" 24;
+    text-transform: uppercase;
+  }
+  :where(html.calm) .font-osd {
+    font-variation-settings:
+      "SCAN" 0,
+      "BLED" 0;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :where(html:not([data-calm="off"])) .font-osd {
+      font-variation-settings:
+        "SCAN" 0,
+        "BLED" 0;
+    }
+  }
+  .font-clock {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
+  }
+  .font-spine {
+    font-stretch: 75%;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .font-hand {
+    font-size: max(1em, var(--type-hand));
+  }
+
+  /* Grey placeholder (brief §0.1): a capture that hasn't landed yet. Never a drawing. */
+  /* The nearest world decides (--placeholder is mixed by --temp), so nested worlds get the right grey. */
+  .placeholder-slot {
+    background-color: var(--placeholder);
+  }
+
+  /* Polaroid frame: bone paper, 2 px radius, caption in handwriting, contact shadow. */
+  .polaroid {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--paper);
+    background-image: url("/paper/paper-card.webp");
+    background-size: 256px 256px;
+    background-blend-mode: multiply;
+    color: var(--ink);
+    padding: 10px 10px 0;
+    border-radius: var(--rounded-photo);
+    box-shadow: var(--shadow-object);
+  }
+  .polaroid:not(:has(.polaroid-caption)) {
+    padding-bottom: 36px;
+  }
+  .polaroid > img,
+  .polaroid > picture,
+  .polaroid > .polaroid-photo {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    background: var(--placeholder-warm);
+  }
+  .polaroid-caption {
+    min-height: 36px;
+    padding: 4px 2px 6px;
+    font-family: var(--font-hand-stack);
+    font-size: 20px;
+    line-height: 26px;
+    color: var(--ink);
+    overflow-wrap: anywhere;
+  }
+}
+
+/* ── Utilities ────────────────────────────────────────────────────────────────────────────────── */
+@utility tap {
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
+}
+
+@utility measure {
+  max-width: var(--measure);
+}
+
+/* Scanlines: repeating gradient at a 3 px period, 6% opacity. Kept (static) in calm mode. */
+@utility bg-scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent calc(var(--vhs-scanline-period) - 1px),
+    rgb(237 230 214 / var(--vhs-scanline-alpha)) calc(var(--vhs-scanline-period) - 1px),
+    rgb(237 230 214 / var(--vhs-scanline-alpha)) var(--vhs-scanline-period)
+  );
+}
+@utility scanlines {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent calc(var(--vhs-scanline-period) - 1px),
+      rgb(237 230 214 / var(--vhs-scanline-alpha)) calc(var(--vhs-scanline-period) - 1px),
+      rgb(237 230 214 / var(--vhs-scanline-alpha)) var(--vhs-scanline-period)
+    );
+  }
+}
+
+/* Vignette: radial darkening at the edges. Kept in calm mode. */
+@utility bg-vignette {
+  background-image: radial-gradient(ellipse at center, transparent 55%, rgb(0 0 0 / 0.55) 100%);
+}
+@utility vignette {
+  position: relative;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: radial-gradient(ellipse at center, transparent 55%, rgb(0 0 0 / 0.55) 100%);
+  }
+}
+
+/* Chromatic aberration on OSD text only: a static two-colour split (cyan / bone), never red. Off in calm mode. */
+@utility chroma {
+  text-shadow:
+    -1px 0 rgb(159 195 255 / 0.45),
+    1px 0 rgb(90 200 250 / 0.5);
+  :where(html.calm) & {
+    text-shadow: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :where(html:not([data-calm="off"])) & {
+      text-shadow: none;
+    }
+  }
+}
+
+/* Pixelated upscaling for the 160×90 noise canvas. */
+@utility pixelated {
+  image-rendering: pixelated;
+}

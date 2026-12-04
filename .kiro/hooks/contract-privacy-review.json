@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Privacy review of contract changes",
+      "description": "When a file in packages/contracts is saved, ask the agent to review the change against the privacy rules before moving on.",
+      "trigger": "PostFileSave",
+      "matcher": "packages/contracts/src/.*\\.ts$",
+      "action": {
+        "type": "agent",
+        "prompt": "A file in packages/contracts was just saved. Review the change against .kiro/steering/privacy.md: (1) no new field can carry a ghost's name, a phone number, a contact or free text about a person; (2) every new object schema is strict (unknown keys rejected); (3) the change is additive, so existing clients still parse; (4) any new field that looks like personal data is in spec §15.3 and on the guard allowlist. Run `node scripts/guards/privacy-scan.mjs`. Report problems in one short list, or reply 'contracts: privacy OK'. A new key in packages/contracts also needs an explicit review comment from owner A: remind the user."
+      }
+    }
+  ]
+}

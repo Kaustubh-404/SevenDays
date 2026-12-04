@@ -1,0 +1,69 @@
+# Nightly deep property tier (G4, §18.1, §19.5): FC_TIER=deep (20,000 runs per property) at 03:00 IST.
+# On failure it opens an issue with the tail of the log, which holds fast-check's shrunk counterexample and the
+# seed/path to replay it. Procedure: docs/pbt/README.md. Owner: C.
+name: deep-props
+
+on:
+  schedule:
+    - cron: "30 21 * * *" # 21:30 UTC = 03:00 IST
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  deep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Deep property tier
+        id: deep
+        env:
+          FC_TIER: deep
+        run: |
+          set -o pipefail
+          pnpm test:props --passWithNoTests 2>&1 | tee "$RUNNER_TEMP/deep-props.log"
+
+      - name: Open an issue with the counterexample
+        if: failure() && steps.deep.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          log="$RUNNER_TEMP/deep-props.log"
+          body="$RUNNER_TEMP/issue.md"
+          {
+            echo "The nightly deep property run (\`FC_TIER=deep\`, 20,000 runs) failed on \`${GITHUB_SHA::7}\`."
+            echo
+            echo "Run: $RUN_URL"
+            echo
+            echo "Next steps (docs/pbt/README.md): record \`docs/pbt/<date>-<P-ID>.md\`, replay with"
+            echo "\`FC_SEED=… FC_PATH=… pnpm test:props <file>\`, add a regression example, then fix the code."
+            echo "Never weaken the property to make it pass."
+            echo
+            echo "### Counterexample lines"
+            echo '```'
+            grep -E -i -A4 'counterexample|seed|path:|property failed|shrunk' "$log" | tail -n 80 || true
+            echo '```'
+            echo
+            echo "### Log tail"
+            echo '```'
+            tail -n 120 "$log"
+            echo '```'
+          } > "$body"
+          title="Nightly deep properties failed ($(date -u +%F))"
+          gh issue create --title "$title" --body-file "$body" --label pbt \
+            || gh issue create --title "$title" --body-file "$body"

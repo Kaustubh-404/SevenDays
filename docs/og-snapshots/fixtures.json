@@ -1,0 +1,71 @@
+{
+  "$comment": "Guard G6 (scripts/guards/og-snapshots.mjs). Baselines are stored next to this file as <id>.png|jpg (the cards are JPEG since the UI overhaul, ≤ 200 KB, ui-brief §6). Tokens: OG_FIXTURE_TOKENS=\"$(pnpm -s og:fixtures)\" mints fresh throwaway links on the local stack. The tape card is English-only by spec (§13.7), so fixtures vary the tape counter, the opt-in city line and the ghost card (docs/spec-decisions.md #52). Never use a real person's token or name here.",
+  "width": 1200,
+  "height": 630,
+  "maxBytes": 204800,
+  "maxPixelDiff": 0.02,
+  "userAgent": "WhatsApp/2.23.20 A",
+  "forbiddenText": [
+    "Zq Canary Ghostname",
+    "zz-canary",
+    "99999 12345"
+  ],
+  "cards": [
+    {
+      "id": "tape-depth0",
+      "kind": "tape",
+      "path": "/t/{token}/opengraph-image",
+      "token": ""
+    },
+    {
+      "id": "tape-depth1",
+      "kind": "tape",
+      "path": "/t/{token}/opengraph-image",
+      "token": ""
+    },
+    {
+      "id": "tape-depth5",
+      "kind": "tape",
+      "path": "/t/{token}/opengraph-image",
+      "token": ""
+    },
+    {
+      "id": "tape-depth12",
+      "kind": "tape",
+      "path": "/t/{token}/opengraph-image",
+      "token": ""
+    },
+    {
+      "id": "tape-depth5-city",
+      "kind": "tape",
+      "path": "/t/{token}/opengraph-image",
+      "token": ""
+    },
+    {
+      "id": "ghost-card",
+      "kind": "ghost",
+      "path": "/r/{token}/opengraph-image",
+      "token": ""
+    },
+    {
+      "id": "static-og-default",
+      "kind": "static",
+      "path": "/og/og-default.jpg"
+    },
+    {
+      "id": "static-og-game",
+      "kind": "static",
+      "path": "/og/og-game.jpg"
+    },
+    {
+      "id": "static-og-haunt",
+      "kind": "static",
+      "path": "/og/og-haunt.jpg"
+    },
+    {
+      "id": "static-og-summon",
+      "kind": "static",
+      "path": "/og/og-summon.jpg"
+    }
+  ]
+}

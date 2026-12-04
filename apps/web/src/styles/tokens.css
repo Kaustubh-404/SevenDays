@@ -1,0 +1,168 @@
+/*
+ * "Tape & Lantern: the night the lights went out" design tokens (docs/design/ui-brief.md §2).
+ * Single source of truth: globals.css maps these onto Tailwind utilities with `@theme inline`.
+ * Non-colour tokens use their own prefixes (--type-*, --rounded-*, --motion-*, --vhs-*) so they never
+ * collide with Tailwind's theme namespaces (--text-*, --radius-*, --ease-*, --tracking-*).
+ *
+ * Two worlds on one dial: `--temp` (0 = cold curse world, 1 = warm kindness world) mixes the void and the
+ * surface. It is set per route by <World> (components/shell/World.tsx, table in lib/world.ts).
+ * Contrast is property-tested for every --temp (styles/contrast.prop.test.ts, UIP-02).
+ */
+:root {
+  color-scheme: dark;
+  --temp: 0;
+
+  /* ── Colour: the cold world ─────────────────────────────── */
+  --cold-void: #06080d; /* curse-world background */
+  --cold-surface: #0e131c; /* TV bezel, VCR panel */
+  --crt-glow: #9fc3ff; /* cold light pools, ≤ 18% alpha */
+  --osd: #5ac8fa; /* VCR on-screen display text and transport icons only */
+
+  /* ── Colour: the warm world ─────────────────────────────── */
+  --warm-void: #110c09; /* kindness-world background */
+  --warm-surface: #1c1410; /* shelf wood, the area under candle pools */
+  --flame-core: #ffe7b0; /* brightest part of light pools */
+  --lantern: #ffb347; /* primary actions, flame light, "reached out" */
+  --ember: #e8743b; /* embers band, warnings */
+  --wick: #7a7588; /* ghosting band (cold wick) */
+
+  /* ── Colour: text on dark ───────────────────────────────── */
+  --bone: #ede6d6; /* primary text on dark */
+  --bone-dim: #b8af9e; /* secondary text on dark (≥ 4.5:1 on both voids) */
+
+  /* ── Colour: paper and ink ──────────────────────────────── */
+  --paper: #ede3cf; /* label, slip, index-card base under the scanned texture */
+  --paper-shade: #d9ccb0; /* paper edges, folds */
+  --kraft: #b98f5e; /* game boxes, sleeves */
+  --ink: #1a1410; /* text on paper */
+  --ink-soft: #4a3f35; /* secondary text on paper */
+  --stamp-red: #b4282c; /* stamp ink on paper only; never a flash or a large area */
+  --stamp-blue: #24479a; /* second stamp ink, date stamps */
+
+  /* ── Colour: signals ────────────────────────────────────── */
+  --phosphor: #7cffb2; /* replies only */
+  --rec: #ff3b5c; /* the REC dot only */
+  --focus-dark: #ede6d6; /* 2 px ring + 2 px offset on dark */
+  --focus-paper: #1a1410; /* 2 px ring + 2 px offset on paper and on lantern keys */
+
+  /* ── Derived (never introduce new hues) ──────────────────
+     --void / --surface / --pool are recomputed wherever --temp is set (see the rule at the end of this file). */
+  --lantern-press: color-mix(in oklab, var(--lantern) 82%, var(--ink));
+  --scrim: rgb(6 8 13 / 0.78);
+  --shadow-object: 0 1px 0 rgb(0 0 0 / 0.55), 0 14px 28px -10px rgb(0 0 0 / 0.75);
+  --placeholder-warm: #2a2622;
+  --placeholder-cold: #1a1f28;
+  --develop-field: #9aa3a8; /* H5: the blue-grey field an instant print develops from */
+  --vcr-blue: #1b2c86; /* the VCR's blue "NO SIGNAL" screen (offline state only; never on /r) */
+
+  /* Candle bands (§3 Candle): band colours for the flame light, never the only signal. */
+  --candle-lit: var(--flame-core);
+  --candle-flicker: var(--lantern);
+  --candle-embers: var(--ember);
+  --candle-ghost: var(--wick);
+
+  /* ── Typography (faces are next/font/local variables from styles/fonts.ts) ── */
+  --font-body-stack: var(--font-anek), var(--font-anek-deva), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-deva-stack: var(--font-anek-deva), var(--font-anek), system-ui, sans-serif;
+  --font-osd-stack: var(--font-sixtyfour), ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-clock-stack: var(--font-dseg7), ui-monospace, monospace;
+  --font-sign-stack: var(--font-yatra), var(--font-yatra-deva), var(--font-anek), serif;
+  --font-hand-stack: var(--font-shantell), var(--font-kalam), "Segoe Print", "Bradley Hand", cursive;
+  --font-hand-deva-stack: var(--font-kalam), var(--font-shantell), cursive;
+
+  /* step: size / line-height (px) — brief §2.2 */
+  --type-xs: 12px; /* fine print, never smaller */
+  --type-xs-lh: 16px;
+  --type-sm: 14px; /* secondary */
+  --type-sm-lh: 20px;
+  --type-base: 16px; /* body minimum on phones */
+  --type-base-lh: 24px;
+  --type-lg: 18px;
+  --type-lg-lh: 28px;
+  --type-xl: 24px; /* headings (Anek 700, wdth 87.5) */
+  --type-xl-lh: 28px;
+  --type-2xl: 32px;
+  --type-2xl-lh: 36px;
+  --type-3xl: 40px; /* hero headings */
+  --type-3xl-lh: 44px;
+  --type-osd: 16px; /* Sixtyfour OSD 14–20 px (it runs wide) */
+  --type-osd-lh: 24px;
+  --type-display: 40px; /* signage / display, phone */
+  --type-display-lh: 44px;
+  --type-display-lg: 56px; /* signage / display, ≥ 768px */
+  --type-display-lg-lh: 60px;
+  --type-hand: 20px; /* handwriting minimum */
+  --type-hand-lh: 26px;
+  --type-deva-leading: 1.6;
+  --measure: 68ch; /* never stretch body text wider */
+  --curse-left: 55; /* Sixtyfour SCAN axis (0–55): how much curse is left */
+
+  /* ── Spacing (4px base) ─────────────────────────────────── */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --gutter: 16px; /* phone */
+  --gutter-laptop: 32px;
+  --card-pad: 16px;
+  --card-pad-lg: 24px;
+  --tap-min: 44px; /* every tap target ≥ 44×44 */
+
+  /* ── Radii: real paper is square ────────────────────────── */
+  --rounded-paper: 3px; /* slips, labels, cards, receipts */
+  --rounded-photo: 2px; /* Polaroids */
+  --rounded-key: 6px; /* VCR keys */
+  --rounded-screen: 18px; /* the TV screen */
+  --rounded-sheet: 10px; /* sheets: a drawer, not a pill */
+  --rounded-label: var(--rounded-paper);
+  --rounded-pill: 999px; /* SlideSwitch only */
+
+  /* ── Depth: contact shadows on physical objects only ───── */
+  --elev-polaroid: var(--shadow-object);
+
+  /* ── Focus ──────────────────────────────────────────────── */
+  --focus-width: 2px;
+  --focus-offset: 2px;
+
+  /* ── Motion (brief §4, §5) ──────────────────────────────── */
+  --dur-ui: 200ms; /* UI ≤ 250 ms */
+  --dur-screen: 380ms; /* screens 300–450 ms */
+  --dur-rewind: 380ms;
+  --dur-calm-fade: 200ms;
+  --dur-relight: 1300ms; /* H4 */
+  --dur-develop: 3000ms; /* H5 */
+  --dur-ghost-fade: 1200ms;
+  --dur-lift: 2400ms; /* H2 */
+  --dur-ignite: 2000ms; /* H3 */
+  --motion-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --motion-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --motion-ease-in: cubic-bezier(0.55, 0, 1, 0.45);
+
+  /* ── VHS effects (cold world only) ──────────────────────── */
+  --vhs-scanline-period: 3px;
+  --vhs-scanline-alpha: 0.06;
+  --vhs-band-height: 12%;
+  --vhs-band-sweep: 5s;
+  --vhs-head-switch-height: 4%;
+  --grain-alpha: 0.06; /* warm voids, 5–8% */
+}
+
+/* World mixing: custom properties resolve where they are declared, so the derived colours are redeclared on every
+   element that sets its own --temp (components/shell/World.tsx renders data-world). */
+@property --temp {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+:root,
+[data-world] {
+  --void: color-mix(in oklab, var(--cold-void), var(--warm-void) calc(var(--temp) * 100%));
+  --surface: color-mix(in oklab, var(--cold-surface), var(--warm-surface) calc(var(--temp) * 100%));
+  --surface-2: color-mix(in oklab, var(--surface) 88%, var(--bone));
+  --pool: color-mix(in oklab, var(--crt-glow), var(--flame-core) calc(var(--temp) * 100%));
+  --placeholder: color-mix(in oklab, var(--placeholder-cold), var(--placeholder-warm) calc(var(--temp) * 100%));
+}

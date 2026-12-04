@@ -1,0 +1,12 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Traceability check when the agent stops",
+      "description": "When the agent finishes a turn, run guard G7: every test's // Validates: header must cite IDs that exist in docs/requirements.json.",
+      "trigger": "Stop",
+      "action": { "type": "command", "command": "node scripts/guards/trace.mjs --check" },
+      "timeout": 60
+    }
+  ]
+}

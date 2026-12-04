@@ -1,0 +1,20 @@
+# gitleaks configuration (guard G8, §19.3). The default rules plus Supabase secret keys.
+# scripts/guards/secrets-scan.mjs is the zero-dependency fallback used by the pre-commit hook.
+title = "Seven Days"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "supabase-secret-key"
+description = "Supabase secret API key (sb_secret_...)"
+regex = '''sb_secret_[A-Za-z0-9_-]{16,}'''
+keywords = ["sb_secret_"]
+
+[allowlist]
+description = "Lockfile hashes, empty placeholders and binary snapshots"
+paths = [
+  '''(^|/)pnpm-lock\.yaml$''',
+  '''(^|/)\.env\.example$''',
+  '''^docs/og-snapshots/.*\.(png|jpg)$''',
+]

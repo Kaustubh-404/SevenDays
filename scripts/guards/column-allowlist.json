@@ -1,0 +1,171 @@
+{
+  "$comment": "Guard G1 (migration-pii-check.mjs). Every text-like (text, varchar, char, citext) or json/jsonb column in supabase/migrations must be listed in textColumns. A column whose NAME looks like personal data must also be listed in piiNameAllowlist (or have a type that cannot hold a name or number). Add a row to spec §15.3 (with a reason) BEFORE adding a column here. Owner of this file: C; any change needs A's review (CODEOWNERS).",
+  "textColumns": {
+    "players.city": {
+      "source": "§15.3, §12.2",
+      "why": "Opt-in coarse city for The Spread (k >= 3)"
+    },
+    "players.country": {
+      "source": "§15.3, §12.2",
+      "why": "Opt-in ISO country code (char(2))"
+    },
+    "players.tz": {
+      "source": "§15.3, §12.2",
+      "why": "IANA timezone for reminder times"
+    },
+    "nodes.city": {
+      "source": "§12.2",
+      "why": "Copied from the player at creation only if they opted in"
+    },
+    "events.result": {
+      "source": "§15.3, §12.2",
+      "why": "First response of a clientEventId, for idempotent replays; cleared after 7 days"
+    },
+    "events.meta": {
+      "source": "§12.2, FR-PRIV-005",
+      "why": "Whitelisted enum/boolean keys only (channel, lang, game_kind, step, found)"
+    },
+    "rate_limits.key": {
+      "source": "§15.3, §12.2",
+      "why": "Salted hash of IP or player id, plus the route name"
+    },
+    "profiles.handle": {
+      "source": "§15.3, §12.3",
+      "why": "The user's own @handle"
+    },
+    "profiles.previous_handle": {
+      "source": "§15.3, §12.3",
+      "why": "Old handle held for 30 days"
+    },
+    "profiles.display_name": {
+      "source": "§15.3, §12.3",
+      "why": "The user's own display name"
+    },
+    "profiles.epitaph": {
+      "source": "§15.3, §12.3",
+      "why": "The user's own one-line bio (<= 80)"
+    },
+    "profiles.costume_id": {
+      "source": "§15.3, §12.3",
+      "why": "One of 12 preset costume ids (check constraint)"
+    },
+    "profiles.avatar_path": {
+      "source": "§15.3, §12.3",
+      "why": "Storage path of the user's own photo avatar"
+    },
+    "profiles.tz": {
+      "source": "§15.3, §12.3",
+      "why": "IANA timezone for summon times"
+    },
+    "bonds.ended_reason": {
+      "source": "§12.3",
+      "why": "Enum-like reason (check constraint: ended, blocked, declined, expired)"
+    },
+    "bond_events.source_id": {
+      "source": "§12.3, §8.6",
+      "why": "Idempotency key built from ids and a UTC date"
+    },
+    "reports.note": {
+      "source": "§15.3, §12.3",
+      "why": "Optional reporter note (<= 280), team only, 90-day retention"
+    },
+    "whispers.payload": {
+      "source": "§12.3, docs/spec-decisions.md #7",
+      "why": "Whitelisted keys only, no text"
+    },
+    "whispers.dedupe_bucket": {
+      "source": "FR-WHISPER-002, P-BOND-g",
+      "why": "Dedupe key (time bucket / subject), no personal data"
+    },
+    "polaroids.storage_path": {
+      "source": "§12.4",
+      "why": "Object path '{player_id}/{uuid}.{ext}'"
+    },
+    "polaroids.caption": {
+      "source": "§15.3, §12.4",
+      "why": "The author's own caption (<= 280)"
+    },
+    "polaroids.alt": {
+      "source": "docs/spec-decisions.md #8",
+      "why": "The author's own alt text for their photo (<= 200)"
+    },
+    "polaroids.hidden_reason": {
+      "source": "§12.4",
+      "why": "Machine reason such as 'auto:3_reports' or 'admin:<reason>'"
+    },
+    "summons.creator_tz": {
+      "source": "§15.3, §12.5",
+      "why": "Creator's IANA timezone"
+    },
+    "summons.title": {
+      "source": "§15.3, §12.5",
+      "why": "The user's own plan title (<= 60)"
+    },
+    "rooms.state": {
+      "source": "§15.3, §12.6",
+      "why": "Engine state; ciphertext only for catch-up games"
+    },
+    "room_moves.payload": {
+      "source": "§15.3, §12.6",
+      "why": "Plaintext quick-game moves or E2E ciphertext envelopes"
+    },
+    "stats_drift_log.diff": {
+      "source": "§16.3 step 6 (stats-reconcile), migration 0009",
+      "why": "Counter-by-counter drift between stats and the recompute; aggregate integers only"
+    }
+  },
+  "piiNameAllowlist": {
+    "profiles.display_name": {
+      "source": "§15.3, §15.4",
+      "why": "The user's OWN name in The Haunt; the only name column allowed"
+    },
+    "profiles.epitaph": {
+      "source": "§19.3 G1",
+      "why": "Explicitly allowlisted by G1"
+    },
+    "reports.note": {
+      "source": "§15.3",
+      "why": "Moderation note, team only"
+    },
+    "polaroids.caption": {
+      "source": "§15.3",
+      "why": "Author's own caption"
+    },
+    "polaroids.alt": {
+      "source": "docs/spec-decisions.md #8",
+      "why": "Author's own alt text"
+    },
+    "summons.title": {
+      "source": "§15.3",
+      "why": "Author's own plan title"
+    },
+    "nodes.ghost_replied": {
+      "source": "§12.2",
+      "why": "Enum reply status (unknown/yes/not_yet/no); no identity"
+    },
+    "nodes.ghost_verified_at": {
+      "source": "§12.2",
+      "why": "Timestamp of the first verification; no identity"
+    },
+    "stats.ghosts_joined": {
+      "source": "§12.2, §7.4",
+      "why": "Public aggregate counter (int); no identity"
+    }
+  },
+  "safeTypes": {
+    "$comment": "Types that cannot hold a name, phone number or free text. A column with a PII-looking name but one of these types (or an enum type created in the migrations) is reported as info, not a failure.",
+    "types": [
+      "boolean",
+      "bool",
+      "timestamptz",
+      "timestamp",
+      "date",
+      "time",
+      "timetz",
+      "interval",
+      "uuid",
+      "smallint",
+      "int2"
+    ]
+  }
+}

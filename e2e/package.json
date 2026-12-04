@@ -1,0 +1,6 @@
+{
+  "name": "@sd/e2e",
+  "private": true,
+  "type": "module",
+  "dependencies": { "@playwright/test": "1.65.2", "@axe-core/playwright": "4.14.1", "@sd/contracts": "workspace:*" }
+}

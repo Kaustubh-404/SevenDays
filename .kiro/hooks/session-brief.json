@@ -1,0 +1,12 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Session brief",
+      "description": "On session start, tell the agent which branch and module it is on, which spec to work from, and what is uncommitted.",
+      "trigger": "SessionStart",
+      "action": { "type": "command", "command": "node .kiro/scripts/session-brief.mjs" },
+      "timeout": 10
+    }
+  ]
+}

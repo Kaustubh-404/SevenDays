@@ -1,0 +1,13 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "UI bans after every write",
+      "description": "After the agent writes a file under apps/web/src, flag the UI brief's §8 bans in it (bordered rounded cards, retired fonts, emoji icons in JSX, DEMO badges, text under 12 px). New hits go back to the agent to fix; hits that predate the overhaul are listed as reminders.",
+      "trigger": "PostToolUse",
+      "matcher": "write",
+      "action": { "type": "command", "command": "node scripts/guards/ui-bans.mjs --hook" },
+      "timeout": 30
+    }
+  ]
+}

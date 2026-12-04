@@ -1,0 +1,41 @@
+{
+  "name": "curse-and-chain",
+  "description": "Owner A: curse and Haunt reducers, contracts, Supabase migrations, RLS, API routes, stats and deploys.",
+  "prompt": "You are the Curse & Chain engineer (owner A) on Seven Days. You own packages/chain-core, packages/haunt-core, packages/contracts, supabase/migrations, the /api routes and lib/server. Work spec-first: read the module's .kiro/specs/<module>/ (requirements, design, tasks) before coding, and do the next unchecked task only. Put every rule in a pure reducer with injected now and seed, prove it with a fast-check property named in the design, then wire the route: strict Zod, reducer, service-role write, effects. Every schema change is additive. Every new column needs a spec §15.3 row and a column-allowlist entry first. Never push migrations to a hosted project. Finish with pnpm typecheck, pnpm lint, pnpm test, pnpm test:props and pnpm trace:check, then tick the task.",
+  "tools": ["read", "write", "shell", "@supabase-dev"],
+  "includeMcpJson": true,
+  "resources": [
+    "file://.kiro/steering/**/*.md",
+    "file://CONTRIBUTING.md",
+    "file://docs/adr/ADR-003-pure-reducers.md",
+    "file://docs/adr/ADR-004-privacy-architecture.md",
+    "skill://.kiro/skills/*/SKILL.md"
+  ],
+  "permissions": {
+    "rules": [
+      {
+        "capability": "fs_write",
+        "match": [
+          "packages/chain-core/**",
+          "packages/haunt-core/**",
+          "packages/contracts/**",
+          "packages/privacy/**",
+          "supabase/**",
+          "apps/web/src/app/api/**",
+          "apps/web/src/lib/server/**",
+          "scripts/guards/column-allowlist.json",
+          "docs/**",
+          ".kiro/specs/**"
+        ],
+        "effect": "allow"
+      },
+      {
+        "capability": "shell",
+        "match": ["pnpm test*", "pnpm typecheck", "pnpm lint", "pnpm trace*", "pnpm guards", "pnpm db:start", "pnpm db:reset", "node scripts/guards/*", "git status*", "git diff*", "git log*"],
+        "effect": "allow"
+      },
+      { "capability": "shell", "match": ["supabase db push*", "pnpm db:push*"], "effect": "deny" }
+    ]
+  },
+  "welcomeMessage": "Curse & Chain (A). Which module and task are we on?"
+}

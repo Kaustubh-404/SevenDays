@@ -1,0 +1,411 @@
+[
+  {
+    "id": "coffin.win.01",
+    "game": "coffin_drop",
+    "group": "win",
+    "locale": "both",
+    "text": {
+      "en": "{name} rises from the grave. Show-off.",
+      "hinglish": "{name} kabr se uth aaye. Show-off.",
+      "hi": "{name} क़ब्र से उठ आए। शो-ऑफ़।"
+    }
+  },
+  {
+    "id": "coffin.win.02",
+    "game": "coffin_drop",
+    "group": "win",
+    "locale": "in",
+    "text": {
+      "en": "{name} wins. Chai's on the loser.",
+      "hinglish": "{name} jeet gaye. Chai haarne waale ki taraf se.",
+      "hi": "{name} जीत गए। चाय हारने वाले की तरफ़ से।"
+    }
+  },
+  {
+    "id": "coffin.win.03",
+    "game": "coffin_drop",
+    "group": "win",
+    "locale": "us",
+    "text": {
+      "en": "{name} wins. Loser buys the coffee.",
+      "hinglish": "{name} jeet gaye. Coffee haarne waala pilayega.",
+      "hi": "{name} जीत गए। कॉफ़ी हारने वाला पिलाएगा।"
+    }
+  },
+  {
+    "id": "coffin.win.04",
+    "game": "coffin_drop",
+    "group": "win",
+    "locale": "both",
+    "text": {
+      "en": "Four in a row. {name} haunts the leaderboard.",
+      "hinglish": "Chaar ek line mein. Leaderboard pe {name} ka raaj.",
+      "hi": "चार एक लाइन में। लीडरबोर्ड पर {name} का राज।"
+    }
+  },
+  {
+    "id": "coffin.win.05",
+    "game": "coffin_drop",
+    "group": "win",
+    "locale": "in",
+    "text": {
+      "en": "{name} wins. Samosa party pending.",
+      "hinglish": "{name} jeet gaye. Samosa party pakki.",
+      "hi": "{name} जीत गए। समोसा पार्टी पक्की।"
+    }
+  },
+  {
+    "id": "coffin.win.06",
+    "game": "coffin_drop",
+    "group": "win",
+    "locale": "us",
+    "text": {
+      "en": "{name} wins. Bragging rights until Halloween.",
+      "hinglish": "{name} jeet gaye. Halloween tak shekhi maarne ka haq.",
+      "hi": "{name} जीत गए। हैलोवीन तक शेखी बघारने का हक़।"
+    }
+  },
+  {
+    "id": "coffin.draw.01",
+    "game": "coffin_drop",
+    "group": "draw",
+    "locale": "both",
+    "text": {
+      "en": "The graveyard is full. Everyone rests.",
+      "hinglish": "Graveyard bhar gaya. Sab aaram karo.",
+      "hi": "क़ब्रिस्तान भर गया। सब आराम करो।"
+    }
+  },
+  {
+    "id": "coffin.draw.02",
+    "game": "coffin_drop",
+    "group": "draw",
+    "locale": "in",
+    "text": {
+      "en": "Draw. Nobody rises, nobody buys the chai.",
+      "hinglish": "Draw. Na koi jeeta, na koi chai pilayega.",
+      "hi": "बराबरी। न कोई जीता, न कोई चाय पिलाएगा।"
+    }
+  },
+  {
+    "id": "coffin.draw.03",
+    "game": "coffin_drop",
+    "group": "draw",
+    "locale": "us",
+    "text": {
+      "en": "A tie. The ghosts call it even.",
+      "hinglish": "Tie. Ghosts kehte hain hisaab barabar.",
+      "hi": "टाई। घोस्ट कहते हैं हिसाब बराबर।"
+    }
+  },
+  {
+    "id": "coffin.taunt.01",
+    "game": "coffin_drop",
+    "group": "taunt",
+    "locale": "both",
+    "text": {
+      "en": "Bold column choice.",
+      "hinglish": "Bold column choice, yaar.",
+      "hi": "बड़ा हिम्मती कॉलम चुना।"
+    }
+  },
+  {
+    "id": "coffin.taunt.02",
+    "game": "coffin_drop",
+    "group": "taunt",
+    "locale": "both",
+    "text": {
+      "en": "The ghosts are watching.",
+      "hinglish": "Ghosts dekh rahe hain.",
+      "hi": "घोस्ट देख रहे हैं।"
+    }
+  },
+  {
+    "id": "coffin.taunt.03",
+    "game": "coffin_drop",
+    "group": "taunt",
+    "locale": "in",
+    "text": {
+      "en": "Arre, think before you drop.",
+      "hinglish": "Arre, drop karne se pehle socho.",
+      "hi": "अरे, गिराने से पहले सोचो।"
+    }
+  },
+  {
+    "id": "coffin.taunt.04",
+    "game": "coffin_drop",
+    "group": "taunt",
+    "locale": "us",
+    "text": {
+      "en": "Interesting strategy. Wrong, but interesting.",
+      "hinglish": "Interesting strategy. Galat, par interesting.",
+      "hi": "दिलचस्प चाल। ग़लत, पर दिलचस्प।"
+    }
+  },
+  {
+    "id": "coffin.taunt.05",
+    "game": "coffin_drop",
+    "group": "taunt",
+    "locale": "both",
+    "text": {
+      "en": "The pumpkins are judging that move.",
+      "hinglish": "Pumpkins is move ko judge kar rahe hain.",
+      "hi": "कद्दू इस चाल को परख रहे हैं।"
+    }
+  },
+  {
+    "id": "coffin.taunt.06",
+    "game": "coffin_drop",
+    "group": "taunt",
+    "locale": "in",
+    "text": {
+      "en": "That confident? Okay, let's see.",
+      "hinglish": "Itna confident? Chalo, dekhte hain.",
+      "hi": "इतना भरोसा? चलो, देखते हैं।"
+    }
+  },
+  {
+    "id": "coffin.taunt.07",
+    "game": "coffin_drop",
+    "group": "taunt",
+    "locale": "us",
+    "text": {
+      "en": "Spooky move. Not scary, just spooky.",
+      "hinglish": "Spooky move. Darawna nahi, bas spooky.",
+      "hi": "भुतहा चाल। डरावनी नहीं, बस भुतहा।"
+    }
+  },
+  {
+    "id": "coffin.taunt.08",
+    "game": "coffin_drop",
+    "group": "taunt",
+    "locale": "both",
+    "text": {
+      "en": "Somewhere, a bat just facepalmed.",
+      "hinglish": "Kahin ek chamgaadad ne abhi facepalm kiya.",
+      "hi": "कहीं एक चमगादड़ ने अभी माथा पीट लिया।"
+    }
+  },
+  {
+    "id": "coffin.rematch.01",
+    "game": "coffin_drop",
+    "group": "rematch",
+    "locale": "both",
+    "text": {
+      "en": "Best of three? The graveyard has time.",
+      "hinglish": "Best of three? Graveyard ke paas time hi time hai.",
+      "hi": "तीन में से दो? क़ब्रिस्तान के पास वक़्त ही वक़्त है।"
+    }
+  },
+  {
+    "id": "coffin.rematch.02",
+    "game": "coffin_drop",
+    "group": "rematch",
+    "locale": "both",
+    "text": {
+      "en": "Rematch? The other side drops first this time.",
+      "hinglish": "Rematch? Is baar doosri side pehle drop karegi.",
+      "hi": "रीमैच? इस बार दूसरी तरफ़ पहले गिराएगी।"
+    }
+  },
+  {
+    "id": "coffin.rematch.03",
+    "game": "coffin_drop",
+    "group": "rematch",
+    "locale": "us",
+    "text": {
+      "en": "Run it back. The pumpkins demand it.",
+      "hinglish": "Phir se? Pumpkins ki demand hai.",
+      "hi": "फिर से? कद्दुओं की माँग है।"
+    }
+  },
+  {
+    "id": "coffin.bot.01",
+    "game": "coffin_drop",
+    "group": "bot",
+    "locale": "both",
+    "text": {
+      "en": "Kavya yawns and drops a ghost.",
+      "hinglish": "Kavya ubaasi leti hai aur ek ghost drop karti hai.",
+      "hi": "काव्या जम्हाई लेती है और एक घोस्ट गिराती है।"
+    },
+    "tags": [
+      "sleepy"
+    ]
+  },
+  {
+    "id": "coffin.bot.02",
+    "game": "coffin_drop",
+    "group": "bot",
+    "locale": "both",
+    "text": {
+      "en": "Kavya blocked you. Kavya is not that sleepy.",
+      "hinglish": "Kavya ne block kar diya. Kavya itni bhi neend mein nahi hai.",
+      "hi": "काव्या ने रोक दिया। काव्या इतनी भी नींद में नहीं है।"
+    },
+    "tags": [
+      "block"
+    ]
+  },
+  {
+    "id": "coffin.bot.03",
+    "game": "coffin_drop",
+    "group": "bot",
+    "locale": "both",
+    "text": {
+      "en": "Kavya picked a column with her eyes closed.",
+      "hinglish": "Kavya ne aankhein band karke column chuna.",
+      "hi": "काव्या ने आँखें बंद करके कॉलम चुना।"
+    },
+    "tags": [
+      "sleepy"
+    ]
+  },
+  {
+    "id": "coffin.bot.04",
+    "game": "coffin_drop",
+    "group": "bot",
+    "locale": "both",
+    "text": {
+      "en": "Nice try. Kavya saw that line coming.",
+      "hinglish": "Nice try. Kavya ne woh line pehle hi dekh li.",
+      "hi": "अच्छी कोशिश। काव्या ने वो लाइन पहले ही देख ली।"
+    },
+    "tags": [
+      "block"
+    ]
+  },
+  {
+    "id": "coffin.bot.05",
+    "game": "coffin_drop",
+    "group": "bot",
+    "locale": "both",
+    "text": {
+      "en": "Kavya rises from the grave. She'd still like a rematch.",
+      "hinglish": "Kavya kabr se uth aayi. Phir bhi rematch chahiye.",
+      "hi": "काव्या क़ब्र से उठ आई। फिर भी रीमैच चाहिए।"
+    },
+    "tags": [
+      "win"
+    ]
+  },
+  {
+    "id": "coffin.bot.06",
+    "game": "coffin_drop",
+    "group": "bot",
+    "locale": "both",
+    "text": {
+      "en": "Kavya wins. She promises to be sleepier next time.",
+      "hinglish": "Kavya jeet gayi. Agli baar zyada neend mein khelne ka promise.",
+      "hi": "काव्या जीत गई। अगली बार और नींद में खेलने का वादा।"
+    },
+    "tags": [
+      "win"
+    ]
+  },
+  {
+    "id": "coffin.bot.07",
+    "game": "coffin_drop",
+    "group": "bot",
+    "locale": "both",
+    "text": {
+      "en": "Kavya is thinking. Ghosts think slowly.",
+      "hinglish": "Kavya soch rahi hai. Ghosts dheere sochte hain.",
+      "hi": "काव्या सोच रही है। घोस्ट धीरे सोचते हैं।"
+    },
+    "tags": [
+      "think"
+    ]
+  },
+  {
+    "id": "coffin.bot.08",
+    "game": "coffin_drop",
+    "group": "bot",
+    "locale": "both",
+    "text": {
+      "en": "Kavya hovers over a column, then changes her mind.",
+      "hinglish": "Kavya ek column pe ruki, phir mann badal liya.",
+      "hi": "काव्या एक कॉलम पर रुकी, फिर मन बदल लिया।"
+    },
+    "tags": [
+      "think"
+    ]
+  },
+  {
+    "id": "coffin.share.01",
+    "game": "coffin_drop",
+    "group": "share",
+    "locale": "both",
+    "text": {
+      "en": "I just beat {name} at Coffin Drop 🎃 rematch? {link}",
+      "hinglish": "Abhi {name} ko Coffin Drop mein haraya 🎃 rematch? {link}",
+      "hi": "अभी {name} को कॉफ़िन ड्रॉप में हराया 🎃 रीमैच? {link}"
+    }
+  },
+  {
+    "id": "coffin.share.02",
+    "game": "coffin_drop",
+    "group": "share",
+    "locale": "in",
+    "text": {
+      "en": "{name}, one more round of Coffin Drop? 🎃 {link}",
+      "hinglish": "{name}, Coffin Drop ka ek aur round? 🎃 {link}",
+      "hi": "{name}, कॉफ़िन ड्रॉप का एक और राउंड? 🎃 {link}"
+    }
+  },
+  {
+    "id": "coffin.share.03",
+    "game": "coffin_drop",
+    "group": "share",
+    "locale": "us",
+    "text": {
+      "en": "Four in a row and I'm unbearable now. Your move 👻 {link}",
+      "hinglish": "Four in a row aur ab mujhe jhelna mushkil hai. Tumhari baari 👻 {link}",
+      "hi": "चार एक लाइन में और अब मुझे झेलना मुश्किल है। तुम्हारी बारी 👻 {link}"
+    }
+  },
+  {
+    "id": "coffin.full.01",
+    "game": "coffin_drop",
+    "group": "full",
+    "locale": "both",
+    "text": {
+      "en": "That column is full. Try another.",
+      "hinglish": "Yeh column bhar gaya. Doosra try karo.",
+      "hi": "ये कॉलम भर गया। दूसरा आज़माओ।"
+    }
+  },
+  {
+    "id": "coffin.full.02",
+    "game": "coffin_drop",
+    "group": "full",
+    "locale": "both",
+    "text": {
+      "en": "That stack is all coffins. Pick another column.",
+      "hinglish": "Us column mein coffins bhar gaye. Doosra chuno.",
+      "hi": "उस कॉलम में ताबूत भर गए। दूसरा चुनो।"
+    }
+  },
+  {
+    "id": "coffin.forfeit.01",
+    "game": "coffin_drop",
+    "group": "forfeit",
+    "locale": "both",
+    "text": {
+      "en": "The other side went quiet. You win this one.",
+      "hinglish": "Doosri side chup ho gayi. Yeh round tumhara.",
+      "hi": "दूसरी तरफ़ ख़ामोशी है। ये बाज़ी तुम्हारी।"
+    }
+  },
+  {
+    "id": "coffin.forfeit.02",
+    "game": "coffin_drop",
+    "group": "forfeit",
+    "locale": "both",
+    "text": {
+      "en": "Win by forfeit. Life happens. Rematch anytime.",
+      "hinglish": "Forfeit se jeet. Life hai, hota hai. Rematch kabhi bhi.",
+      "hi": "वॉकओवर से जीत। ज़िंदगी है, होता है। रीमैच कभी भी।"
+    }
+  }
+]

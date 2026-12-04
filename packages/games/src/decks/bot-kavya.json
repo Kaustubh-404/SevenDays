@@ -1,0 +1,1190 @@
+[
+  {
+    "id": "kavya.swls.01.1",
+    "game": "since_we_last_spoke",
+    "group": "set.01",
+    "locale": "both",
+    "text": {
+      "en": "I learned to surf in Goa",
+      "hinglish": "Maine Goa mein surfing seekhi",
+      "hi": "मैंने गोवा में सर्फ़िंग सीखी"
+    }
+  },
+  {
+    "id": "kavya.swls.01.2",
+    "game": "since_we_last_spoke",
+    "group": "set.01",
+    "locale": "both",
+    "text": {
+      "en": "I adopted a one-eyed cat called Pixel",
+      "hinglish": "Maine Pixel naam ki ek-aankh wali billi adopt ki",
+      "hi": "मैंने पिक्सेल नाम की एक आँख वाली बिल्ली गोद ली"
+    }
+  },
+  {
+    "id": "kavya.swls.01.3",
+    "game": "since_we_last_spoke",
+    "group": "set.01",
+    "locale": "both",
+    "text": {
+      "en": "I was on a reality show",
+      "hinglish": "Main ek reality show pe aayi thi",
+      "hi": "मैं एक रियलिटी शो में आई थी"
+    },
+    "tags": [
+      "fib"
+    ]
+  },
+  {
+    "id": "kavya.swls.02.1",
+    "game": "since_we_last_spoke",
+    "group": "set.02",
+    "locale": "in",
+    "text": {
+      "en": "I ran a half marathon",
+      "hinglish": "Maine half marathon daudi",
+      "hi": "मैंने हाफ़ मैराथन दौड़ी"
+    }
+  },
+  {
+    "id": "kavya.swls.02.2",
+    "game": "since_we_last_spoke",
+    "group": "set.02",
+    "locale": "in",
+    "text": {
+      "en": "I met Shah Rukh Khan at an airport",
+      "hinglish": "Main airport pe Shah Rukh Khan se mili",
+      "hi": "मैं एयरपोर्ट पर शाहरुख़ ख़ान से मिली"
+    },
+    "tags": [
+      "fib"
+    ]
+  },
+  {
+    "id": "kavya.swls.02.3",
+    "game": "since_we_last_spoke",
+    "group": "set.02",
+    "locale": "in",
+    "text": {
+      "en": "I can now make filter coffee properly",
+      "hinglish": "Ab main theek se filter coffee bana leti hoon",
+      "hi": "अब मैं ठीक से फ़िल्टर कॉफ़ी बना लेती हूँ"
+    }
+  },
+  {
+    "id": "kavya.swls.03.1",
+    "game": "since_we_last_spoke",
+    "group": "set.03",
+    "locale": "us",
+    "text": {
+      "en": "I moved to Austin for six months",
+      "hinglish": "Main chhe mahine ke liye Austin shift hui",
+      "hi": "मैं छह महीने के लिए ऑस्टिन शिफ़्ट हुई"
+    }
+  },
+  {
+    "id": "kavya.swls.03.2",
+    "game": "since_we_last_spoke",
+    "group": "set.03",
+    "locale": "us",
+    "text": {
+      "en": "I won a pie-eating contest",
+      "hinglish": "Maine pie-eating contest jeeta",
+      "hi": "मैंने पाई खाने का मुक़ाबला जीता"
+    },
+    "tags": [
+      "fib"
+    ]
+  },
+  {
+    "id": "kavya.swls.03.3",
+    "game": "since_we_last_spoke",
+    "group": "set.03",
+    "locale": "us",
+    "text": {
+      "en": "I started a plant shop on Instagram",
+      "hinglish": "Maine Instagram pe plant shop shuru ki",
+      "hi": "मैंने इंस्टाग्राम पर पौधों की दुकान शुरू की"
+    }
+  },
+  {
+    "id": "kavya.swls.04.1",
+    "game": "since_we_last_spoke",
+    "group": "set.04",
+    "locale": "in",
+    "text": {
+      "en": "I finally learned to drive, on a hill road",
+      "hinglish": "Maine finally gaadi chalana seekha, pahadi road pe",
+      "hi": "मैंने आख़िरकार गाड़ी चलाना सीखा, पहाड़ी सड़क पर"
+    }
+  },
+  {
+    "id": "kavya.swls.04.2",
+    "game": "since_we_last_spoke",
+    "group": "set.04",
+    "locale": "in",
+    "text": {
+      "en": "I was on TV as a quiz show contestant",
+      "hinglish": "Main TV pe quiz show contestant bani thi",
+      "hi": "मैं टीवी पर क्विज़ शो की प्रतियोगी बनी थी"
+    },
+    "tags": [
+      "fib"
+    ]
+  },
+  {
+    "id": "kavya.swls.04.3",
+    "game": "since_we_last_spoke",
+    "group": "set.04",
+    "locale": "in",
+    "text": {
+      "en": "I can do twenty push-ups now. Real ones.",
+      "hinglish": "Ab main bees push-ups kar leti hoon. Asli waale.",
+      "hi": "अब मैं बीस पुश-अप कर लेती हूँ। असली वाले।"
+    }
+  },
+  {
+    "id": "kavya.swls.05.1",
+    "game": "since_we_last_spoke",
+    "group": "set.05",
+    "locale": "in",
+    "text": {
+      "en": "I went skydiving in Mysuru",
+      "hinglish": "Maine Mysuru mein skydiving ki",
+      "hi": "मैंने मैसूरु में स्काइडाइविंग की"
+    }
+  },
+  {
+    "id": "kavya.swls.05.2",
+    "game": "since_we_last_spoke",
+    "group": "set.05",
+    "locale": "in",
+    "text": {
+      "en": "I joined a Sunday morning running club",
+      "hinglish": "Maine Sunday subah ka running club join kiya",
+      "hi": "मैंने रविवार सुबह का रनिंग क्लब जॉइन किया"
+    }
+  },
+  {
+    "id": "kavya.swls.05.3",
+    "game": "since_we_last_spoke",
+    "group": "set.05",
+    "locale": "in",
+    "text": {
+      "en": "I opened a tiny momo stall with my cousin",
+      "hinglish": "Maine cousin ke saath chhota sa momo stall khola",
+      "hi": "मैंने कज़िन के साथ एक छोटा-सा मोमो स्टॉल खोला"
+    },
+    "tags": [
+      "fib"
+    ]
+  },
+  {
+    "id": "kavya.swls.06.1",
+    "game": "since_we_last_spoke",
+    "group": "set.06",
+    "locale": "in",
+    "text": {
+      "en": "I took salsa classes for a whole year",
+      "hinglish": "Maine poore ek saal salsa classes li",
+      "hi": "मैंने पूरे एक साल साल्सा क्लास लीं"
+    }
+  },
+  {
+    "id": "kavya.swls.06.2",
+    "game": "since_we_last_spoke",
+    "group": "set.06",
+    "locale": "in",
+    "text": {
+      "en": "I grow tomatoes on my balcony now",
+      "hinglish": "Ab main balcony mein tamatar ugaati hoon",
+      "hi": "अब मैं बालकनी में टमाटर उगाती हूँ"
+    }
+  },
+  {
+    "id": "kavya.swls.06.3",
+    "game": "since_we_last_spoke",
+    "group": "set.06",
+    "locale": "in",
+    "text": {
+      "en": "A famous food blogger reviewed my parathas",
+      "hinglish": "Ek famous food blogger ne mere parathe review kiye",
+      "hi": "एक मशहूर फ़ूड ब्लॉगर ने मेरे पराठों का रिव्यू किया"
+    },
+    "tags": [
+      "fib"
+    ]
+  },
+  {
+    "id": "kavya.swls.07.1",
+    "game": "since_we_last_spoke",
+    "group": "set.07",
+    "locale": "in",
+    "text": {
+      "en": "I cleared my driving test on the third try",
+      "hinglish": "Maine teesri koshish mein driving test clear kiya",
+      "hi": "मैंने तीसरी कोशिश में ड्राइविंग टेस्ट पास किया"
+    }
+  },
+  {
+    "id": "kavya.swls.07.2",
+    "game": "since_we_last_spoke",
+    "group": "set.07",
+    "locale": "in",
+    "text": {
+      "en": "I adopted a parrot that only says my name",
+      "hinglish": "Maine ek tota adopt kiya jo sirf mera naam bolta hai",
+      "hi": "मैंने एक तोता गोद लिया जो सिर्फ़ मेरा नाम बोलता है"
+    },
+    "tags": [
+      "fib"
+    ]
+  },
+  {
+    "id": "kavya.swls.07.3",
+    "game": "since_we_last_spoke",
+    "group": "set.07",
+    "locale": "in",
+    "text": {
+      "en": "I sang at my cousin's sangeet. Badly.",
+      "hinglish": "Maine cousin ke sangeet mein gaana gaaya. Bura.",
+      "hi": "मैंने कज़िन के संगीत में गाना गाया। बुरा।"
+    }
+  },
+  {
+    "id": "kavya.swls.08.1",
+    "game": "since_we_last_spoke",
+    "group": "set.08",
+    "locale": "us",
+    "text": {
+      "en": "I learned to snowboard in Colorado",
+      "hinglish": "Maine Colorado mein snowboarding seekhi",
+      "hi": "मैंने कोलोराडो में स्नोबोर्डिंग सीखी"
+    }
+  },
+  {
+    "id": "kavya.swls.08.2",
+    "game": "since_we_last_spoke",
+    "group": "set.08",
+    "locale": "us",
+    "text": {
+      "en": "I was an extra in a TV show about lawyers",
+      "hinglish": "Main lawyers waale ek TV show mein extra bani thi",
+      "hi": "मैं वकीलों वाले एक टीवी शो में एक्स्ट्रा बनी थी"
+    },
+    "tags": [
+      "fib"
+    ]
+  },
+  {
+    "id": "kavya.swls.08.3",
+    "game": "since_we_last_spoke",
+    "group": "set.08",
+    "locale": "us",
+    "text": {
+      "en": "I fostered three kittens at once",
+      "hinglish": "Maine ek saath teen billi ke bachche paale",
+      "hi": "मैंने एक साथ तीन बिल्ली के बच्चे पाले"
+    }
+  },
+  {
+    "id": "kavya.swls.09.1",
+    "game": "since_we_last_spoke",
+    "group": "set.09",
+    "locale": "us",
+    "text": {
+      "en": "I ran the Chicago marathon. Slowly.",
+      "hinglish": "Maine Chicago marathon daudi. Dheere.",
+      "hi": "मैंने शिकागो मैराथन दौड़ी। धीरे-धीरे।"
+    }
+  },
+  {
+    "id": "kavya.swls.09.2",
+    "game": "since_we_last_spoke",
+    "group": "set.09",
+    "locale": "us",
+    "text": {
+      "en": "I learned to bake sourdough",
+      "hinglish": "Maine sourdough bread banana seekha",
+      "hi": "मैंने सावरडो ब्रेड बनाना सीखा"
+    }
+  },
+  {
+    "id": "kavya.swls.09.3",
+    "game": "since_we_last_spoke",
+    "group": "set.09",
+    "locale": "us",
+    "text": {
+      "en": "I sold a painting to a celebrity",
+      "hinglish": "Maine ek celebrity ko painting bechi",
+      "hi": "मैंने एक सेलिब्रिटी को पेंटिंग बेची"
+    },
+    "tags": [
+      "fib"
+    ]
+  },
+  {
+    "id": "kavya.swls.10.1",
+    "game": "since_we_last_spoke",
+    "group": "set.10",
+    "locale": "us",
+    "text": {
+      "en": "I drove across six states in one week",
+      "hinglish": "Maine ek hafte mein chhe states paar kiye",
+      "hi": "मैंने एक हफ़्ते में छह राज्य पार किए"
+    }
+  },
+  {
+    "id": "kavya.swls.10.2",
+    "game": "since_we_last_spoke",
+    "group": "set.10",
+    "locale": "us",
+    "text": {
+      "en": "I got really into birdwatching",
+      "hinglish": "Mujhe birdwatching ka chaska lag gaya",
+      "hi": "मुझे पक्षी देखने का चस्का लग गया"
+    }
+  },
+  {
+    "id": "kavya.swls.10.3",
+    "game": "since_we_last_spoke",
+    "group": "set.10",
+    "locale": "us",
+    "text": {
+      "en": "I won a karaoke contest at a bowling alley",
+      "hinglish": "Maine bowling alley mein karaoke contest jeeta",
+      "hi": "मैंने बॉलिंग एली में कराओके मुक़ाबला जीता"
+    },
+    "tags": [
+      "fib"
+    ]
+  },
+  {
+    "id": "kavya.swls.11.1",
+    "game": "since_we_last_spoke",
+    "group": "set.11",
+    "locale": "both",
+    "text": {
+      "en": "I got a million views on a cooking video",
+      "hinglish": "Mere cooking video pe million views aaye",
+      "hi": "मेरे कुकिंग वीडियो पर दस लाख व्यूज़ आए"
+    },
+    "tags": [
+      "fib"
+    ]
+  },
+  {
+    "id": "kavya.swls.11.2",
+    "game": "since_we_last_spoke",
+    "group": "set.11",
+    "locale": "both",
+    "text": {
+      "en": "I learned to juggle three oranges",
+      "hinglish": "Maine teen santre juggle karna seekha",
+      "hi": "मैंने तीन संतरे उछालना सीखा"
+    }
+  },
+  {
+    "id": "kavya.swls.11.3",
+    "game": "since_we_last_spoke",
+    "group": "set.11",
+    "locale": "both",
+    "text": {
+      "en": "I switched jobs and I'm happier now",
+      "hinglish": "Maine job badli aur ab zyada khush hoon",
+      "hi": "मैंने नौकरी बदली और अब ज़्यादा ख़ुश हूँ"
+    }
+  },
+  {
+    "id": "kavya.swls.12.1",
+    "game": "since_we_last_spoke",
+    "group": "set.12",
+    "locale": "both",
+    "text": {
+      "en": "I read thirty books last year",
+      "hinglish": "Maine pichhle saal tees kitaabein padhi",
+      "hi": "मैंने पिछले साल तीस किताबें पढ़ीं"
+    }
+  },
+  {
+    "id": "kavya.swls.12.2",
+    "game": "since_we_last_spoke",
+    "group": "set.12",
+    "locale": "both",
+    "text": {
+      "en": "I swam with dolphins on my birthday",
+      "hinglish": "Maine apne birthday pe dolphins ke saath tairaaki ki",
+      "hi": "मैंने अपने जन्मदिन पर डॉल्फ़िन के साथ तैराकी की"
+    },
+    "tags": [
+      "fib"
+    ]
+  },
+  {
+    "id": "kavya.swls.12.3",
+    "game": "since_we_last_spoke",
+    "group": "set.12",
+    "locale": "both",
+    "text": {
+      "en": "I met a famous chef at a food festival",
+      "hinglish": "Main ek food festival mein famous chef se mili",
+      "hi": "मैं एक फ़ूड फ़ेस्टिवल में एक मशहूर शेफ़ से मिली"
+    }
+  },
+  {
+    "id": "kavya.rw.01",
+    "game": "remember_when",
+    "group": "off_answer",
+    "locale": "both",
+    "text": {
+      "en": "The chemistry lab fire, obviously.",
+      "hinglish": "Chemistry lab wali aag, obviously.",
+      "hi": "केमिस्ट्री लैब वाली आग, ज़ाहिर है।"
+    },
+    "tags": [
+      "generic"
+    ]
+  },
+  {
+    "id": "kavya.rw.02",
+    "game": "remember_when",
+    "group": "off_answer",
+    "locale": "both",
+    "text": {
+      "en": "It was raining. It's always raining in my version.",
+      "hinglish": "Baarish ho rahi thi. Meri kahani mein hamesha hoti hai.",
+      "hi": "बारिश हो रही थी। मेरे वाले क़िस्से में हमेशा होती है।"
+    },
+    "tags": [
+      "generic"
+    ]
+  },
+  {
+    "id": "kavya.rw.03",
+    "game": "remember_when",
+    "group": "off_answer",
+    "locale": "both",
+    "text": {
+      "en": "Definitely a Tuesday. Don't argue.",
+      "hinglish": "Pakka Tuesday tha. Behas mat karo.",
+      "hi": "पक्का मंगलवार था। बहस मत करो।"
+    },
+    "tags": [
+      "generic"
+    ]
+  },
+  {
+    "id": "kavya.rw.04",
+    "game": "remember_when",
+    "group": "off_answer",
+    "locale": "both",
+    "text": {
+      "en": "You were wearing that yellow jacket.",
+      "hinglish": "Tumne woh peeli jacket pehni thi.",
+      "hi": "तुमने वो पीली जैकेट पहनी थी।"
+    },
+    "tags": [
+      "generic"
+    ]
+  },
+  {
+    "id": "kavya.rw.05",
+    "game": "remember_when",
+    "group": "off_answer",
+    "locale": "both",
+    "text": {
+      "en": "Somewhere with terrible wifi.",
+      "hinglish": "Kahin jahan wifi bilkul bekaar tha.",
+      "hi": "कहीं जहाँ वाई-फ़ाई बिल्कुल बेकार था।"
+    },
+    "tags": [
+      "generic"
+    ]
+  },
+  {
+    "id": "kavya.rw.06",
+    "game": "remember_when",
+    "group": "off_answer",
+    "locale": "both",
+    "text": {
+      "en": "It was your idea. It's always your idea.",
+      "hinglish": "Tumhara idea tha. Hamesha tumhara hi hota hai.",
+      "hi": "तुम्हारा आइडिया था। हमेशा तुम्हारा ही होता है।"
+    },
+    "tags": [
+      "generic"
+    ]
+  },
+  {
+    "id": "kavya.rw.07",
+    "game": "remember_when",
+    "group": "off_answer",
+    "locale": "both",
+    "text": {
+      "en": "A very confused stray dog was involved.",
+      "hinglish": "Ek bahut confused gali ka kutta bhi shaamil tha.",
+      "hi": "एक बहुत उलझा हुआ गली का कुत्ता भी शामिल था।"
+    },
+    "tags": [
+      "generic"
+    ]
+  },
+  {
+    "id": "kavya.rw.08",
+    "game": "remember_when",
+    "group": "off_answer",
+    "locale": "both",
+    "text": {
+      "en": "Pretty sure there was a karaoke machine.",
+      "hinglish": "Pakka wahan karaoke machine thi.",
+      "hi": "पक्का वहाँ कराओके मशीन थी।"
+    },
+    "tags": [
+      "generic"
+    ]
+  },
+  {
+    "id": "kavya.rw.09",
+    "game": "remember_when",
+    "group": "off_answer",
+    "locale": "both",
+    "text": {
+      "en": "The bus that never came. Classic us.",
+      "hinglish": "Woh bus jo kabhi aayi hi nahi. Classic hum.",
+      "hi": "वो बस जो कभी आई ही नहीं। हम जैसे ही।"
+    },
+    "tags": [
+      "generic"
+    ]
+  },
+  {
+    "id": "kavya.rw.10",
+    "game": "remember_when",
+    "group": "off_answer",
+    "locale": "both",
+    "text": {
+      "en": "Cold pizza at 4 a.m. That's all I remember.",
+      "hinglish": "Subah 4 baje thanda pizza. Bas itna yaad hai.",
+      "hi": "सुबह 4 बजे ठंडा पिज़्ज़ा। बस इतना याद है।"
+    },
+    "tags": [
+      "generic"
+    ]
+  },
+  {
+    "id": "kavya.rw.11",
+    "game": "remember_when",
+    "group": "off_answer",
+    "locale": "both",
+    "text": {
+      "en": "You cried. I was very brave.",
+      "hinglish": "Tum roye the. Main bahut brave thi.",
+      "hi": "तुम रोए थे। मैं बहुत बहादुर थी।"
+    },
+    "tags": [
+      "generic"
+    ]
+  },
+  {
+    "id": "kavya.rw.12",
+    "game": "remember_when",
+    "group": "off_answer",
+    "locale": "both",
+    "text": {
+      "en": "The library. We were not there to study.",
+      "hinglish": "Library. Padhne toh nahi gaye the.",
+      "hi": "लाइब्रेरी। पढ़ने तो नहीं गए थे।"
+    },
+    "tags": [
+      "generic"
+    ]
+  },
+  {
+    "id": "kavya.rw.13",
+    "game": "remember_when",
+    "group": "off_answer",
+    "locale": "both",
+    "text": {
+      "en": "Something with glitter. So much glitter.",
+      "hinglish": "Kuch glitter wala. Bahut saara glitter.",
+      "hi": "कुछ चमकी वाला। ढेर सारी चमकी।"
+    },
+    "tags": [
+      "generic"
+    ]
+  },
+  {
+    "id": "kavya.rw.14",
+    "game": "remember_when",
+    "group": "off_answer",
+    "locale": "both",
+    "text": {
+      "en": "A rooftop. There's always a rooftop.",
+      "hinglish": "Ek chhat. Hamesha ek chhat hoti hai.",
+      "hi": "एक छत। हमेशा एक छत होती है।"
+    },
+    "tags": [
+      "generic"
+    ]
+  },
+  {
+    "id": "kavya.rw.15",
+    "game": "remember_when",
+    "group": "off_answer",
+    "locale": "both",
+    "text": {
+      "en": "In the queue for the wrong exam hall.",
+      "hinglish": "Galat exam hall ki line mein.",
+      "hi": "ग़लत परीक्षा हॉल की लाइन में।"
+    },
+    "tags": [
+      "prompt:rw.warm.01"
+    ]
+  },
+  {
+    "id": "kavya.rw.16",
+    "game": "remember_when",
+    "group": "off_answer",
+    "locale": "in",
+    "text": {
+      "en": "Bread pakoda and one shared cutting chai.",
+      "hinglish": "Bread pakoda aur ek shared cutting chai.",
+      "hi": "ब्रेड पकौड़ा और एक बाँटी हुई कटिंग चाय।"
+    },
+    "tags": [
+      "prompt:rw.warm.02"
+    ]
+  },
+  {
+    "id": "kavya.rw.17",
+    "game": "remember_when",
+    "group": "off_answer",
+    "locale": "us",
+    "text": {
+      "en": "One lemon and somebody else's yogurt.",
+      "hinglish": "Ek nimbu aur kisi aur ka yogurt.",
+      "hi": "एक नींबू और किसी और का दही।"
+    },
+    "tags": [
+      "prompt:rw.warm.03"
+    ]
+  },
+  {
+    "id": "kavya.rw.18",
+    "game": "remember_when",
+    "group": "off_answer",
+    "locale": "in",
+    "text": {
+      "en": "'Pin drop silence!' Every single class.",
+      "hinglish": "'Pin drop silence!' Har ek class mein.",
+      "hi": "'पिन ड्रॉप साइलेंस!' हर एक क्लास में।"
+    },
+    "tags": [
+      "prompt:rw.warm.04"
+    ]
+  },
+  {
+    "id": "kavya.rw.19",
+    "game": "remember_when",
+    "group": "off_answer",
+    "locale": "in",
+    "text": {
+      "en": "A three-hour romance. You cried twice.",
+      "hinglish": "Teen ghante ki romantic film. Tum do baar roye.",
+      "hi": "तीन घंटे की रोमांटिक फ़िल्म। तुम दो बार रोए।"
+    },
+    "tags": [
+      "prompt:rw.spec.01"
+    ]
+  },
+  {
+    "id": "kavya.rw.20",
+    "game": "remember_when",
+    "group": "off_answer",
+    "locale": "us",
+    "text": {
+      "en": "Gas station sushi. You insisted.",
+      "hinglish": "Petrol pump wali sushi. Tumhari zid thi.",
+      "hi": "पेट्रोल पंप वाली सुशी। तुम्हारी ज़िद थी।"
+    },
+    "tags": [
+      "prompt:rw.spec.02"
+    ]
+  },
+  {
+    "id": "kavya.rw.21",
+    "game": "remember_when",
+    "group": "off_answer",
+    "locale": "both",
+    "text": {
+      "en": "Your hoodie. I'm keeping it.",
+      "hinglish": "Tumhari hoodie. Main rakh rahi hoon.",
+      "hi": "तुम्हारी हुडी। मैं रख रही हूँ।"
+    },
+    "tags": [
+      "prompt:rw.spec.03"
+    ]
+  },
+  {
+    "id": "kavya.rw.22",
+    "game": "remember_when",
+    "group": "off_answer",
+    "locale": "in",
+    "text": {
+      "en": "That one old Bollywood track, full volume, on loop.",
+      "hinglish": "Woh ek purana Bollywood gaana, full volume, loop pe.",
+      "hi": "वो एक पुराना बॉलीवुड गाना, पूरी आवाज़ में, लूप पर।"
+    },
+    "tags": [
+      "prompt:rw.spec.04"
+    ]
+  },
+  {
+    "id": "kavya.rw.23",
+    "game": "remember_when",
+    "group": "off_answer",
+    "locale": "both",
+    "text": {
+      "en": "The midnight cake delivery. On a bicycle. In the rain.",
+      "hinglish": "Aadhi raat ko cake delivery. Cycle pe. Baarish mein.",
+      "hi": "आधी रात को केक डिलीवरी। साइकिल पर। बारिश में।"
+    },
+    "tags": [
+      "prompt:rw.chaos.01"
+    ]
+  },
+  {
+    "id": "kavya.rw.24",
+    "game": "remember_when",
+    "group": "off_answer",
+    "locale": "in",
+    "text": {
+      "en": "You put ketchup in it. We don't talk about it.",
+      "hinglish": "Tumne usmein ketchup daala. Us baare mein baat nahi karte.",
+      "hi": "तुमने उसमें केचप डाला। उस बारे में बात नहीं करते।"
+    },
+    "tags": [
+      "prompt:rw.chaos.02"
+    ]
+  },
+  {
+    "id": "kavya.rw.25",
+    "game": "remember_when",
+    "group": "off_answer",
+    "locale": "us",
+    "text": {
+      "en": "We were looking for a waterfall. Found a parking lot.",
+      "hinglish": "Waterfall dhoondh rahe the. Parking lot mila.",
+      "hi": "झरना ढूँढ रहे थे। पार्किंग मिली।"
+    },
+    "tags": [
+      "prompt:rw.chaos.03"
+    ]
+  },
+  {
+    "id": "kavya.rw.26",
+    "game": "remember_when",
+    "group": "off_answer",
+    "locale": "both",
+    "text": {
+      "en": "You. A water balloon. The principal's car.",
+      "hinglish": "Tum. Ek paani ka gubbara. Principal ki gaadi.",
+      "hi": "तुम। एक पानी का गुब्बारा। प्रिंसिपल की गाड़ी।"
+    },
+    "tags": [
+      "prompt:rw.chaos.04"
+    ]
+  },
+  {
+    "id": "kavya.rw.27",
+    "game": "remember_when",
+    "group": "off_answer",
+    "locale": "both",
+    "text": {
+      "en": "The umbrella. Wait, that was someone else.",
+      "hinglish": "Woh chhatri. Ruko, woh koi aur tha.",
+      "hi": "वो छाता। रुको, वो कोई और था।"
+    },
+    "tags": [
+      "prompt:rw.tender.01"
+    ]
+  },
+  {
+    "id": "kavya.rw.28",
+    "game": "remember_when",
+    "group": "off_answer",
+    "locale": "both",
+    "text": {
+      "en": "When you told the bus driver I was your twin.",
+      "hinglish": "Jab tumne bus driver ko bola main tumhari judwaa hoon.",
+      "hi": "जब तुमने बस ड्राइवर से कहा मैं तुम्हारी जुड़वाँ हूँ।"
+    },
+    "tags": [
+      "prompt:rw.tender.02"
+    ]
+  },
+  {
+    "id": "kavya.rw.29",
+    "game": "remember_when",
+    "group": "off_answer",
+    "locale": "both",
+    "text": {
+      "en": "The vending machine that gave two chips for one coin.",
+      "hinglish": "Woh vending machine jo ek sikke mein do chips deti thi.",
+      "hi": "वो मशीन जो एक सिक्के में दो चिप्स देती थी।"
+    },
+    "tags": [
+      "prompt:rw.tender.03"
+    ]
+  },
+  {
+    "id": "kavya.rw.30",
+    "game": "remember_when",
+    "group": "off_answer",
+    "locale": "both",
+    "text": {
+      "en": "Your exact chai order. Three sugars, which is a lot.",
+      "hinglish": "Tumhara exact chai order. Teen chammach cheeni, jo bahut hai.",
+      "hi": "तुम्हारा पक्का चाय ऑर्डर। तीन चम्मच चीनी, जो बहुत है।"
+    },
+    "tags": [
+      "prompt:rw.tender.04"
+    ]
+  },
+  {
+    "id": "kavya.react.swls.01",
+    "game": "since_we_last_spoke",
+    "group": "react_swls",
+    "locale": "both",
+    "text": {
+      "en": "NO WAY you can cook biryani now 😭",
+      "hinglish": "NO WAY tum ab biryani bana lete ho 😭",
+      "hi": "सच में? तुम अब बिरयानी बना लेते हो 😭"
+    },
+    "tags": [
+      "truth"
+    ]
+  },
+  {
+    "id": "kavya.react.swls.02",
+    "game": "since_we_last_spoke",
+    "group": "react_swls",
+    "locale": "both",
+    "text": {
+      "en": "I knew it. Nobody adopts a parrot.",
+      "hinglish": "Mujhe pata tha. Koi tota adopt nahi karta.",
+      "hi": "मुझे पता था। कोई तोता गोद नहीं लेता।"
+    },
+    "tags": [
+      "caught"
+    ]
+  },
+  {
+    "id": "kavya.react.swls.03",
+    "game": "since_we_last_spoke",
+    "group": "react_swls",
+    "locale": "both",
+    "text": {
+      "en": "Wait. That one was TRUE?",
+      "hinglish": "Ruko. Woh wala SACH tha?",
+      "hi": "रुको। वो वाला सच था?"
+    },
+    "tags": [
+      "fooled"
+    ]
+  },
+  {
+    "id": "kavya.react.swls.04",
+    "game": "since_we_last_spoke",
+    "group": "react_swls",
+    "locale": "both",
+    "text": {
+      "en": "You fooled me. I'm impressed and a little hurt.",
+      "hinglish": "Tumne mujhe ullu bana diya. Impressed hoon, thoda hurt bhi.",
+      "hi": "तुमने मुझे बुद्धू बना दिया। प्रभावित हूँ, थोड़ा आहत भी।"
+    },
+    "tags": [
+      "fooled"
+    ]
+  },
+  {
+    "id": "kavya.react.swls.05",
+    "game": "since_we_last_spoke",
+    "group": "react_swls",
+    "locale": "both",
+    "text": {
+      "en": "Tell me more about the second one. Immediately.",
+      "hinglish": "Doosre wale ke baare mein aur batao. Abhi.",
+      "hi": "दूसरे वाले के बारे में और बताओ। अभी।"
+    },
+    "tags": [
+      "truth"
+    ]
+  },
+  {
+    "id": "kavya.react.swls.06",
+    "game": "since_we_last_spoke",
+    "group": "react_swls",
+    "locale": "both",
+    "text": {
+      "en": "3 years and THIS is what you've been up to?",
+      "hinglish": "3 saal aur tum yeh sab kar rahe the?",
+      "hi": "3 साल और तुम ये सब कर रहे थे?"
+    },
+    "tags": [
+      "truth"
+    ]
+  },
+  {
+    "id": "kavya.react.swls.07",
+    "game": "since_we_last_spoke",
+    "group": "react_swls",
+    "locale": "both",
+    "text": {
+      "en": "The tape can't decide. Neither can I.",
+      "hinglish": "Tape decide nahi kar pa raha. Main bhi nahi.",
+      "hi": "टेप तय नहीं कर पा रहा। मैं भी नहीं।"
+    },
+    "tags": [
+      "tie"
+    ]
+  },
+  {
+    "id": "kavya.react.rw.01",
+    "game": "remember_when",
+    "group": "react_rw",
+    "locale": "both",
+    "text": {
+      "en": "That is NOT how it happened.",
+      "hinglish": "Aisa bilkul NAHI hua tha.",
+      "hi": "ऐसा बिल्कुल नहीं हुआ था।"
+    },
+    "tags": [
+      "never"
+    ]
+  },
+  {
+    "id": "kavya.react.rw.02",
+    "game": "remember_when",
+    "group": "react_rw",
+    "locale": "both",
+    "text": {
+      "en": "We remember this very differently, and I'm right.",
+      "hinglish": "Hum dono ko alag yaad hai, aur main sahi hoon.",
+      "hi": "हम दोनों को अलग याद है, और मैं सही हूँ।"
+    },
+    "tags": [
+      "never"
+    ]
+  },
+  {
+    "id": "kavya.react.rw.03",
+    "game": "remember_when",
+    "group": "react_rw",
+    "locale": "both",
+    "text": {
+      "en": "Okay, your version is funnier. Mine is correct.",
+      "hinglish": "Theek hai, tumhara version funny hai. Mera sahi hai.",
+      "hi": "ठीक है, तुम्हारा क़िस्सा मज़ेदार है। मेरा सही है।"
+    },
+    "tags": [
+      "close"
+    ]
+  },
+  {
+    "id": "kavya.react.rw.04",
+    "game": "remember_when",
+    "group": "react_rw",
+    "locale": "both",
+    "text": {
+      "en": "Memory Fight. Let's settle this on a call.",
+      "hinglish": "Memory Fight. Call pe nipatate hain.",
+      "hi": "मेमोरी फ़ाइट। कॉल पर निपटाते हैं।"
+    },
+    "tags": [
+      "never"
+    ]
+  },
+  {
+    "id": "kavya.react.rw.05",
+    "game": "remember_when",
+    "group": "react_rw",
+    "locale": "both",
+    "text": {
+      "en": "Same answer?! We share one brain.",
+      "hinglish": "Same answer?! Hamara ek hi dimaag hai.",
+      "hi": "एक ही जवाब?! हमारा एक ही दिमाग़ है।"
+    },
+    "tags": [
+      "same"
+    ]
+  },
+  {
+    "id": "kavya.react.rw.06",
+    "game": "remember_when",
+    "group": "react_rw",
+    "locale": "both",
+    "text": {
+      "en": "Close enough. The tape will allow it.",
+      "hinglish": "Close enough. Tape maan lega.",
+      "hi": "लगभग सही। टेप मान लेगा।"
+    },
+    "tags": [
+      "close"
+    ]
+  },
+  {
+    "id": "kavya.react.tot.01",
+    "game": "trick_or_treat",
+    "group": "react_tot",
+    "locale": "both",
+    "text": {
+      "en": "Two treats! Kavya's candle glows.",
+      "hinglish": "Do treats! Kavya ki candle chamak uthi.",
+      "hi": "दो ट्रीट! काव्या की मोमबत्ती चमक उठी।"
+    },
+    "tags": [
+      "treat"
+    ]
+  },
+  {
+    "id": "kavya.react.tot.02",
+    "game": "trick_or_treat",
+    "group": "react_tot",
+    "locale": "both",
+    "text": {
+      "en": "See? Trust is fun.",
+      "hinglish": "Dekha? Bharosa mazedaar hai.",
+      "hi": "देखा? भरोसा मज़ेदार है।"
+    },
+    "tags": [
+      "treat"
+    ]
+  },
+  {
+    "id": "kavya.react.tot.03",
+    "game": "trick_or_treat",
+    "group": "react_tot",
+    "locale": "both",
+    "text": {
+      "en": "You tricked me! Noted. Very noted.",
+      "hinglish": "Tumne mujhe trick kiya! Yaad rakhungi. Pakka.",
+      "hi": "तुमने मुझे ट्रिक किया! याद रखूँगी। पक्का।"
+    },
+    "tags": [
+      "tricked"
+    ]
+  },
+  {
+    "id": "kavya.react.tot.04",
+    "game": "trick_or_treat",
+    "group": "react_tot",
+    "locale": "both",
+    "text": {
+      "en": "Rude. Kavya will remember this door.",
+      "hinglish": "Rude. Kavya yeh darwaza yaad rakhegi.",
+      "hi": "बदतमीज़ी। काव्या ये दरवाज़ा याद रखेगी।"
+    },
+    "tags": [
+      "tricked"
+    ]
+  },
+  {
+    "id": "kavya.react.tot.05",
+    "game": "trick_or_treat",
+    "group": "react_tot",
+    "locale": "both",
+    "text": {
+      "en": "Fine. Fresh start. Treat.",
+      "hinglish": "Chalo. Nayi shuruaat. Treat.",
+      "hi": "चलो। नई शुरुआत। ट्रीट।"
+    },
+    "tags": [
+      "forgive"
+    ]
+  },
+  {
+    "id": "kavya.react.tot.06",
+    "game": "trick_or_treat",
+    "group": "react_tot",
+    "locale": "both",
+    "text": {
+      "en": "Kavya forgives you. This once.",
+      "hinglish": "Kavya maaf karti hai. Bas is baar.",
+      "hi": "काव्या माफ़ करती है। बस इस बार।"
+    },
+    "tags": [
+      "forgive"
+    ]
+  },
+  {
+    "id": "kavya.react.track.01",
+    "game": "tracking",
+    "group": "react_track",
+    "locale": "both",
+    "text": {
+      "en": "Going left. Slowly. Ghost speed.",
+      "hinglish": "Left ja rahi hoon. Dheere. Ghost speed.",
+      "hi": "बाएँ जा रही हूँ। धीरे। घोस्ट की रफ़्तार।"
+    },
+    "tags": [
+      "left"
+    ]
+  },
+  {
+    "id": "kavya.react.track.02",
+    "game": "tracking",
+    "group": "react_track",
+    "locale": "both",
+    "text": {
+      "en": "Right? Okay, right.",
+      "hinglish": "Right? Theek hai, right.",
+      "hi": "दाएँ? ठीक है, दाएँ।"
+    },
+    "tags": [
+      "right"
+    ]
+  },
+  {
+    "id": "kavya.react.track.03",
+    "game": "tracking",
+    "group": "react_track",
+    "locale": "both",
+    "text": {
+      "en": "Holding still. Tell me when.",
+      "hinglish": "Ruk gayi. Batana kab.",
+      "hi": "रुक गई। बताना कब।"
+    },
+    "tags": [
+      "hold"
+    ]
+  },
+  {
+    "id": "kavya.react.track.04",
+    "game": "tracking",
+    "group": "react_track",
+    "locale": "both",
+    "text": {
+      "en": "Almost there. I can see a face!",
+      "hinglish": "Bas thoda aur. Ek chehra dikh raha hai!",
+      "hi": "बस थोड़ा और। एक चेहरा दिख रहा है!"
+    },
+    "tags": [
+      "near"
+    ]
+  },
+  {
+    "id": "kavya.react.track.05",
+    "game": "tracking",
+    "group": "react_track",
+    "locale": "both",
+    "text": {
+      "en": "Locked! We're weirdly good at this.",
+      "hinglish": "Lock ho gaya! Hum isme ajeeb tarah se acche hain.",
+      "hi": "लॉक हो गया! हम इसमें अजीब तरह से अच्छे हैं।"
+    },
+    "tags": [
+      "locked"
+    ]
+  }
+]

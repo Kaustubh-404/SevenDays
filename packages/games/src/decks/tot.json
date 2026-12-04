@@ -1,0 +1,330 @@
+[
+  {
+    "id": "tot.door.01",
+    "game": "trick_or_treat",
+    "group": "door",
+    "locale": "both",
+    "text": {
+      "en": "Door 1: a porch with one suspicious candy bowl.",
+      "hinglish": "Door 1: ek porch, ek suspicious candy bowl.",
+      "hi": "दरवाज़ा 1: एक बरामदा, एक शक भरा कैंडी का कटोरा।"
+    },
+    "tags": [
+      "door:1"
+    ]
+  },
+  {
+    "id": "tot.door.02",
+    "game": "trick_or_treat",
+    "group": "door",
+    "locale": "in",
+    "text": {
+      "en": "Door 2: Sharma ji's house. He's watching.",
+      "hinglish": "Door 2: Sharma ji ka ghar. Woh dekh rahe hain.",
+      "hi": "दरवाज़ा 2: शर्मा जी का घर। वो देख रहे हैं।"
+    },
+    "tags": [
+      "door:2"
+    ]
+  },
+  {
+    "id": "tot.door.03",
+    "game": "trick_or_treat",
+    "group": "door",
+    "locale": "us",
+    "text": {
+      "en": "Door 2: the house that gives full-size bars.",
+      "hinglish": "Door 2: woh ghar jo full-size chocolate bar deta hai.",
+      "hi": "दरवाज़ा 2: वो घर जो पूरी चॉकलेट बार देता है।"
+    },
+    "tags": [
+      "door:2"
+    ]
+  },
+  {
+    "id": "tot.door.04",
+    "game": "trick_or_treat",
+    "group": "door",
+    "locale": "both",
+    "text": {
+      "en": "Door 3: the lights are on but nobody's home.",
+      "hinglish": "Door 3: lights on hain par ghar pe koi nahi.",
+      "hi": "दरवाज़ा 3: बत्तियाँ जल रही हैं पर घर पर कोई नहीं।"
+    },
+    "tags": [
+      "door:3"
+    ]
+  },
+  {
+    "id": "tot.door.05",
+    "game": "trick_or_treat",
+    "group": "door",
+    "locale": "both",
+    "text": {
+      "en": "Door 4: a pumpkin with too many teeth.",
+      "hinglish": "Door 4: ek pumpkin jiske bahut zyada daant hain.",
+      "hi": "दरवाज़ा 4: एक कद्दू जिसके बहुत ज़्यादा दाँत हैं।"
+    },
+    "tags": [
+      "door:4"
+    ]
+  },
+  {
+    "id": "tot.door.06",
+    "game": "trick_or_treat",
+    "group": "door",
+    "locale": "both",
+    "text": {
+      "en": "Door 5: the last house. Make it count.",
+      "hinglish": "Door 5: aakhri ghar. Soch samajh ke.",
+      "hi": "दरवाज़ा 5: आख़िरी घर। सोच-समझ के।"
+    },
+    "tags": [
+      "door:5"
+    ]
+  },
+  {
+    "id": "tot.door.07",
+    "game": "trick_or_treat",
+    "group": "door",
+    "locale": "in",
+    "text": {
+      "en": "Door 1: a gate, a sleepy watchman, a very full jar.",
+      "hinglish": "Door 1: ek gate, ek neend mein watchman, ek bhara hua jar.",
+      "hi": "दरवाज़ा 1: एक गेट, एक ऊँघता चौकीदार, एक भरा हुआ डिब्बा।"
+    },
+    "tags": [
+      "door:1"
+    ]
+  },
+  {
+    "id": "tot.door.08",
+    "game": "trick_or_treat",
+    "group": "door",
+    "locale": "us",
+    "text": {
+      "en": "Door 3: a fog machine working overtime.",
+      "hinglish": "Door 3: ek fog machine jo overtime kar rahi hai.",
+      "hi": "दरवाज़ा 3: एक फ़ॉग मशीन जो ओवरटाइम कर रही है।"
+    },
+    "tags": [
+      "door:3"
+    ]
+  },
+  {
+    "id": "tot.door.09",
+    "game": "trick_or_treat",
+    "group": "door",
+    "locale": "both",
+    "text": {
+      "en": "Door 4: a doorbell that plays a spooky tune.",
+      "hinglish": "Door 4: ek doorbell jo spooky dhun bajati hai.",
+      "hi": "दरवाज़ा 4: एक घंटी जो भुतहा धुन बजाती है।"
+    },
+    "tags": [
+      "door:4"
+    ]
+  },
+  {
+    "id": "tot.door.10",
+    "game": "trick_or_treat",
+    "group": "door",
+    "locale": "in",
+    "text": {
+      "en": "Door 5: the last flat. The lift is out, of course.",
+      "hinglish": "Door 5: aakhri flat. Lift band hai, obviously.",
+      "hi": "दरवाज़ा 5: आख़िरी फ़्लैट। लिफ़्ट बंद है, ज़ाहिर है।"
+    },
+    "tags": [
+      "door:5"
+    ]
+  },
+  {
+    "id": "tot.react.01",
+    "game": "trick_or_treat",
+    "group": "betrayal",
+    "locale": "both",
+    "text": {
+      "en": "You were tricked. Classic.",
+      "hinglish": "Tumhe trick kar diya. Classic.",
+      "hi": "तुम्हारे साथ ट्रिक हो गई। क्लासिक।"
+    }
+  },
+  {
+    "id": "tot.react.02",
+    "game": "trick_or_treat",
+    "group": "mutual_treat",
+    "locale": "both",
+    "text": {
+      "en": "Two treats. Wholesome. Suspicious.",
+      "hinglish": "Do treats. Wholesome. Thoda suspicious.",
+      "hi": "दो ट्रीट। प्यारा। थोड़ा संदिग्ध।"
+    }
+  },
+  {
+    "id": "tot.react.03",
+    "game": "trick_or_treat",
+    "group": "mutual_trick",
+    "locale": "in",
+    "text": {
+      "en": "Both tricked. Bas, this friendship is chaos.",
+      "hinglish": "Dono ne trick kiya. Bas, yeh dosti chaos hai.",
+      "hi": "दोनों ने ट्रिक किया। बस, ये दोस्ती अफ़रा-तफ़री है।"
+    }
+  },
+  {
+    "id": "tot.react.04",
+    "game": "trick_or_treat",
+    "group": "mutual_trick",
+    "locale": "us",
+    "text": {
+      "en": "Both tricked. Iconic, honestly.",
+      "hinglish": "Dono ne trick kiya. Iconic, sach mein.",
+      "hi": "दोनों ने ट्रिक किया। सच में, कमाल।"
+    }
+  },
+  {
+    "id": "tot.react.05",
+    "game": "trick_or_treat",
+    "group": "betrayal",
+    "locale": "both",
+    "text": {
+      "en": "Treat met Trick. Awkward silence on the porch.",
+      "hinglish": "Treat ki mulaqat Trick se. Porch pe awkward silence.",
+      "hi": "ट्रीट की मुलाक़ात ट्रिक से। बरामदे पर अजीब ख़ामोशी।"
+    }
+  },
+  {
+    "id": "tot.react.06",
+    "game": "trick_or_treat",
+    "group": "betrayal",
+    "locale": "in",
+    "text": {
+      "en": "A trick for a treat? Yaar, what is this.",
+      "hinglish": "Treat ke badle trick? Yaar, kya scene hai.",
+      "hi": "ट्रीट के बदले ट्रिक? यार, ये क्या सीन है।"
+    }
+  },
+  {
+    "id": "tot.react.07",
+    "game": "trick_or_treat",
+    "group": "mutual_treat",
+    "locale": "both",
+    "text": {
+      "en": "Treat and treat. The candle burns a little brighter.",
+      "hinglish": "Treat aur treat. Candle thodi aur tez jal rahi hai.",
+      "hi": "ट्रीट और ट्रीट। मोमबत्ती थोड़ी और तेज़ जल रही है।"
+    }
+  },
+  {
+    "id": "tot.react.08",
+    "game": "trick_or_treat",
+    "group": "mutual_treat",
+    "locale": "both",
+    "text": {
+      "en": "Both treats. Porch party tonight.",
+      "hinglish": "Dono ka treat. Aaj porch pe party.",
+      "hi": "दोनों का ट्रीट। आज बरामदे पर पार्टी।"
+    }
+  },
+  {
+    "id": "tot.react.09",
+    "game": "trick_or_treat",
+    "group": "mutual_trick",
+    "locale": "both",
+    "text": {
+      "en": "Two tricks. Nobody gets candy. Everybody gets drama.",
+      "hinglish": "Do tricks. Candy kisi ko nahi, drama sabko.",
+      "hi": "दो ट्रिक। कैंडी किसी को नहीं, ड्रामा सबको।"
+    }
+  },
+  {
+    "id": "tot.verdict.01",
+    "game": "trick_or_treat",
+    "group": "verdict",
+    "locale": "both",
+    "text": {
+      "en": "Partners in candy 🍬",
+      "hinglish": "Candy ke partners 🍬",
+      "hi": "कैंडी के साथी 🍬"
+    },
+    "tags": [
+      "partners"
+    ]
+  },
+  {
+    "id": "tot.verdict.02",
+    "game": "trick_or_treat",
+    "group": "verdict",
+    "locale": "both",
+    "text": {
+      "en": "Mostly trustworthy… mostly",
+      "hinglish": "Zyaadatar bharosemand… zyaadatar",
+      "hi": "ज़्यादातर भरोसेमंद… ज़्यादातर"
+    },
+    "tags": [
+      "mostly"
+    ]
+  },
+  {
+    "id": "tot.verdict.03",
+    "game": "trick_or_treat",
+    "group": "verdict",
+    "locale": "both",
+    "text": {
+      "en": "Frenemies 🎃",
+      "hinglish": "Dost bhi, dushman bhi 🎃",
+      "hi": "दोस्त भी, दुश्मन भी 🎃"
+    },
+    "tags": [
+      "frenemies"
+    ]
+  },
+  {
+    "id": "tot.verdict.04",
+    "game": "trick_or_treat",
+    "group": "verdict",
+    "locale": "both",
+    "text": {
+      "en": "Never trust a ghost 👻",
+      "hinglish": "Ghost pe kabhi bharosa mat karna 👻",
+      "hi": "घोस्ट पर कभी भरोसा मत करना 👻"
+    },
+    "tags": [
+      "never"
+    ]
+  },
+  {
+    "id": "tot.share.01",
+    "game": "trick_or_treat",
+    "group": "share",
+    "locale": "both",
+    "text": {
+      "en": "We played Trick or Treat — trust meter {n}% {emoji}. Rematch? {link}",
+      "hinglish": "Trick or Treat khela — trust meter {n}% {emoji}. Rematch? {link}",
+      "hi": "ट्रिक ऑर ट्रीट खेला — भरोसा मीटर {n}% {emoji}। रीमैच? {link}"
+    }
+  },
+  {
+    "id": "tot.share.02",
+    "game": "trick_or_treat",
+    "group": "share",
+    "locale": "in",
+    "text": {
+      "en": "Trust meter {n}%. Bhai, we need to talk. {link}",
+      "hinglish": "Trust meter {n}%. Bhai, baat karni padegi. {link}",
+      "hi": "भरोसा मीटर {n}%। भाई, बात करनी पड़ेगी। {link}"
+    }
+  },
+  {
+    "id": "tot.share.03",
+    "game": "trick_or_treat",
+    "group": "share",
+    "locale": "us",
+    "text": {
+      "en": "Trust meter: {n}%. Explain yourself. Rematch? {link}",
+      "hinglish": "Trust meter: {n}%. Safai do. Rematch? {link}",
+      "hi": "भरोसा मीटर: {n}%। सफ़ाई दो। रीमैच? {link}"
+    }
+  }
+]

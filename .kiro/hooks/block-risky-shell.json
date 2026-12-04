@@ -1,0 +1,13 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Block risky shell commands",
+      "description": "Before any shell command: refuse pushes to hosted Supabase, skipping git hooks, force pushes and reading .env files.",
+      "trigger": "PreToolUse",
+      "matcher": "shell",
+      "action": { "type": "command", "command": "node .kiro/scripts/block-risky-shell.mjs" },
+      "timeout": 5
+    }
+  ]
+}

@@ -1,0 +1,298 @@
+[
+  {
+    "id": "track.light.01",
+    "game": "tracking",
+    "group": "light",
+    "locale": "both",
+    "text": {
+      "en": "What's a food you'd travel back for?",
+      "hinglish": "Kaunsa khana hai jiske liye wapas safar kar loge?",
+      "hi": "कौन-सा खाना है जिसके लिए वापस सफ़र कर लोगे?"
+    }
+  },
+  {
+    "id": "track.light.02",
+    "game": "tracking",
+    "group": "light",
+    "locale": "in",
+    "text": {
+      "en": "Best street food within 1 km of your home right now?",
+      "hinglish": "Abhi ghar ke 1 km ke andar best street food?",
+      "hi": "अभी घर से 1 किमी के अंदर सबसे अच्छा स्ट्रीट फ़ूड?"
+    }
+  },
+  {
+    "id": "track.light.03",
+    "game": "tracking",
+    "group": "light",
+    "locale": "us",
+    "text": {
+      "en": "Best diner order of all time?",
+      "hinglish": "Sabse best diner order, all time?",
+      "hi": "अब तक का सबसे अच्छा डाइनर ऑर्डर?"
+    }
+  },
+  {
+    "id": "track.light.04",
+    "game": "tracking",
+    "group": "light",
+    "locale": "both",
+    "text": {
+      "en": "What's on your phone's lock screen and why?",
+      "hinglish": "Tumhari lock screen pe kya hai, aur kyun?",
+      "hi": "तुम्हारी लॉक स्क्रीन पर क्या है, और क्यों?"
+    }
+  },
+  {
+    "id": "track.light.05",
+    "game": "tracking",
+    "group": "light",
+    "locale": "both",
+    "text": {
+      "en": "What song have you had on repeat lately?",
+      "hinglish": "Aajkal kaunsa gaana repeat pe chal raha hai?",
+      "hi": "आजकल कौन-सा गाना रिपीट पर चल रहा है?"
+    }
+  },
+  {
+    "id": "track.light.06",
+    "game": "tracking",
+    "group": "light",
+    "locale": "in",
+    "text": {
+      "en": "Which mithai would you fight someone for?",
+      "hinglish": "Kaunsi mithai ke liye kisi se bhi lad jaoge?",
+      "hi": "कौन-सी मिठाई के लिए किसी से भी लड़ जाओगे?"
+    }
+  },
+  {
+    "id": "track.light.07",
+    "game": "tracking",
+    "group": "light",
+    "locale": "us",
+    "text": {
+      "en": "Which pizza topping will you defend forever?",
+      "hinglish": "Kaunsi pizza topping ke liye hamesha ladoge?",
+      "hi": "कौन-सी पिज़्ज़ा टॉपिंग के लिए हमेशा लड़ोगे?"
+    }
+  },
+  {
+    "id": "track.light.08",
+    "game": "tracking",
+    "group": "light",
+    "locale": "both",
+    "text": {
+      "en": "What's the best thing you ate this month?",
+      "hinglish": "Is mahine sabse badhiya kya khaya?",
+      "hi": "इस महीने सबसे बढ़िया क्या खाया?"
+    }
+  },
+  {
+    "id": "track.catch.01",
+    "game": "tracking",
+    "group": "catch",
+    "locale": "both",
+    "text": {
+      "en": "Who from back then do you still talk to?",
+      "hinglish": "Us time ke kin logon se ab bhi baat hoti hai?",
+      "hi": "उस समय के किन लोगों से अब भी बात होती है?"
+    }
+  },
+  {
+    "id": "track.catch.02",
+    "game": "tracking",
+    "group": "catch",
+    "locale": "both",
+    "text": {
+      "en": "What changed about you that I'd notice first?",
+      "hinglish": "Tum mein kya badla jo mujhe sabse pehle dikhega?",
+      "hi": "तुम में क्या बदला जो मुझे सबसे पहले दिखेगा?"
+    }
+  },
+  {
+    "id": "track.catch.03",
+    "game": "tracking",
+    "group": "catch",
+    "locale": "in",
+    "text": {
+      "en": "Which relative asks about your \"plans\" the most?",
+      "hinglish": "Kaunse rishtedaar tumhare \"plans\" ke baare mein sabse zyada poochte hain?",
+      "hi": "कौन-से रिश्तेदार तुम्हारे \"प्लान्स\" के बारे में सबसे ज़्यादा पूछते हैं?"
+    }
+  },
+  {
+    "id": "track.catch.04",
+    "game": "tracking",
+    "group": "catch",
+    "locale": "us",
+    "text": {
+      "en": "Where would you live if work didn't matter?",
+      "hinglish": "Agar kaam ka scene na ho, toh kahan rehna chahoge?",
+      "hi": "अगर काम की फ़िक्र न हो, तो कहाँ रहना चाहोगे?"
+    }
+  },
+  {
+    "id": "track.catch.05",
+    "game": "tracking",
+    "group": "catch",
+    "locale": "both",
+    "text": {
+      "en": "What's a new habit you actually kept?",
+      "hinglish": "Kaunsi nayi aadat jo sach mein tik gayi?",
+      "hi": "कौन-सी नई आदत जो सच में टिक गई?"
+    }
+  },
+  {
+    "id": "track.catch.06",
+    "game": "tracking",
+    "group": "catch",
+    "locale": "both",
+    "text": {
+      "en": "What does a normal Tuesday look like for you now?",
+      "hinglish": "Ab tumhara ek normal Tuesday kaisa dikhta hai?",
+      "hi": "अब तुम्हारा एक आम मंगलवार कैसा होता है?"
+    }
+  },
+  {
+    "id": "track.catch.07",
+    "game": "tracking",
+    "group": "catch",
+    "locale": "in",
+    "text": {
+      "en": "What did your family group chat argue about last?",
+      "hinglish": "Family group chat mein last behes kis baat pe hui?",
+      "hi": "फ़ैमिली ग्रुप चैट में आख़िरी बहस किस बात पर हुई?"
+    }
+  },
+  {
+    "id": "track.catch.08",
+    "game": "tracking",
+    "group": "catch",
+    "locale": "us",
+    "text": {
+      "en": "What's the best show you watched this year?",
+      "hinglish": "Is saal ka sabse best show kaunsa dekha?",
+      "hi": "इस साल का सबसे अच्छा शो कौन-सा देखा?"
+    }
+  },
+  {
+    "id": "track.deep.01",
+    "game": "tracking",
+    "group": "deep",
+    "locale": "both",
+    "text": {
+      "en": "What's one thing you wish you'd told me back then?",
+      "hinglish": "Ek baat jo kaash tab mujhe bata dete?",
+      "hi": "एक बात जो काश तब मुझे बता देते?"
+    },
+    "tags": [
+      "deep"
+    ],
+    "optIn": true
+  },
+  {
+    "id": "track.deep.02",
+    "game": "tracking",
+    "group": "deep",
+    "locale": "both",
+    "text": {
+      "en": "When did you last feel really proud of yourself?",
+      "hinglish": "Last kab khud pe sach mein proud feel hua?",
+      "hi": "आख़िरी बार कब ख़ुद पर सच में गर्व हुआ?"
+    },
+    "tags": [
+      "deep"
+    ],
+    "optIn": true
+  },
+  {
+    "id": "track.deep.03",
+    "game": "tracking",
+    "group": "deep",
+    "locale": "both",
+    "text": {
+      "en": "What's something you're quietly working on?",
+      "hinglish": "Kis cheez pe chupchaap kaam kar rahe ho?",
+      "hi": "किस चीज़ पर चुपचाप काम कर रहे हो?"
+    },
+    "tags": [
+      "deep"
+    ],
+    "optIn": true
+  },
+  {
+    "id": "track.deep.04",
+    "game": "tracking",
+    "group": "deep",
+    "locale": "both",
+    "text": {
+      "en": "What would you tell the version of you from when we met?",
+      "hinglish": "Jab hum mile the, us waale khud ko kya kahoge?",
+      "hi": "जब हम मिले थे, उस वाले ख़ुद से क्या कहोगे?"
+    },
+    "tags": [
+      "deep"
+    ],
+    "optIn": true
+  },
+  {
+    "id": "track.deep.05",
+    "game": "tracking",
+    "group": "deep",
+    "locale": "both",
+    "text": {
+      "en": "What's been on your mind lately?",
+      "hinglish": "Aajkal dimaag mein kya chal raha hai?",
+      "hi": "आजकल दिमाग़ में क्या चल रहा है?"
+    },
+    "tags": [
+      "deep"
+    ],
+    "optIn": true
+  },
+  {
+    "id": "track.deep.06",
+    "game": "tracking",
+    "group": "deep",
+    "locale": "both",
+    "text": {
+      "en": "Who's been good to you this year?",
+      "hinglish": "Is saal kaun tumhare saath accha raha?",
+      "hi": "इस साल कौन तुम्हारे साथ अच्छा रहा?"
+    },
+    "tags": [
+      "deep"
+    ],
+    "optIn": true
+  },
+  {
+    "id": "track.deep.07",
+    "game": "tracking",
+    "group": "deep",
+    "locale": "both",
+    "text": {
+      "en": "What small thing made you happy this week?",
+      "hinglish": "Is hafte kis chhoti si baat ne khush kiya?",
+      "hi": "इस हफ़्ते किस छोटी-सी बात ने ख़ुश किया?"
+    },
+    "tags": [
+      "deep"
+    ],
+    "optIn": true
+  },
+  {
+    "id": "track.deep.08",
+    "game": "tracking",
+    "group": "deep",
+    "locale": "both",
+    "text": {
+      "en": "What do you want more of next year?",
+      "hinglish": "Agle saal kya zyada chahiye?",
+      "hi": "अगले साल क्या ज़्यादा चाहिए?"
+    },
+    "tags": [
+      "deep"
+    ],
+    "optIn": true
+  }
+]

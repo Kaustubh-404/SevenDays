@@ -1,0 +1,722 @@
+[
+  {
+    "id": "rw.warm.01",
+    "game": "remember_when",
+    "group": "warm",
+    "locale": "both",
+    "text": {
+      "en": "Where did we first meet?",
+      "hinglish": "Hum pehli baar kahan mile the?",
+      "hi": "हम पहली बार कहाँ मिले थे?"
+    }
+  },
+  {
+    "id": "rw.warm.02",
+    "game": "remember_when",
+    "group": "warm",
+    "locale": "in",
+    "text": {
+      "en": "Our usual canteen order?",
+      "hinglish": "Canteen mein hamara usual order?",
+      "hi": "कैंटीन में हमारा हमेशा वाला ऑर्डर?"
+    }
+  },
+  {
+    "id": "rw.warm.03",
+    "game": "remember_when",
+    "group": "warm",
+    "locale": "us",
+    "text": {
+      "en": "What was always in our dorm fridge?",
+      "hinglish": "Dorm ke fridge mein hamesha kya hota tha?",
+      "hi": "डॉर्म के फ़्रिज में हमेशा क्या होता था?"
+    }
+  },
+  {
+    "id": "rw.warm.04",
+    "game": "remember_when",
+    "group": "warm",
+    "locale": "in",
+    "text": {
+      "en": "Which teacher's catchphrase do you still hear?",
+      "hinglish": "Kaunse teacher ka dialogue ab bhi kaan mein goonjta hai?",
+      "hi": "किस टीचर का तकियाकलाम अब भी कानों में गूँजता है?"
+    }
+  },
+  {
+    "id": "rw.warm.05",
+    "game": "remember_when",
+    "group": "warm",
+    "locale": "both",
+    "text": {
+      "en": "What was our go-to hangout spot?",
+      "hinglish": "Hamara fixed adda kaunsa tha?",
+      "hi": "हमारा पक्का अड्डा कौन-सा था?"
+    }
+  },
+  {
+    "id": "rw.warm.06",
+    "game": "remember_when",
+    "group": "warm",
+    "locale": "us",
+    "text": {
+      "en": "What did we always order at the diner?",
+      "hinglish": "Diner mein hum hamesha kya order karte the?",
+      "hi": "डाइनर में हम हमेशा क्या ऑर्डर करते थे?"
+    }
+  },
+  {
+    "id": "rw.warm.07",
+    "game": "remember_when",
+    "group": "warm",
+    "locale": "both",
+    "text": {
+      "en": "Who was our first friend in common?",
+      "hinglish": "Hamara pehla common dost kaun tha?",
+      "hi": "हमारा पहला साझा दोस्त कौन था?"
+    }
+  },
+  {
+    "id": "rw.warm.08",
+    "game": "remember_when",
+    "group": "warm",
+    "locale": "in",
+    "text": {
+      "en": "Which bus or auto route did we always take?",
+      "hinglish": "Hum hamesha kaunsi bus ya auto pakadte the?",
+      "hi": "हम हमेशा कौन-सी बस या ऑटो पकड़ते थे?"
+    }
+  },
+  {
+    "id": "rw.warm.09",
+    "game": "remember_when",
+    "group": "warm",
+    "locale": "us",
+    "text": {
+      "en": "Which dorm floor did we basically live on?",
+      "hinglish": "Kaunse dorm floor pe hum basically rehte the?",
+      "hi": "किस डॉर्म फ़्लोर पर हम लगभग रहते ही थे?"
+    }
+  },
+  {
+    "id": "rw.warm.10",
+    "game": "remember_when",
+    "group": "warm",
+    "locale": "both",
+    "text": {
+      "en": "What nickname did I give you?",
+      "hinglish": "Maine tumhara kya nickname rakha tha?",
+      "hi": "मैंने तुम्हारा क्या निकनेम रखा था?"
+    }
+  },
+  {
+    "id": "rw.warm.11",
+    "game": "remember_when",
+    "group": "warm",
+    "locale": "in",
+    "text": {
+      "en": "Which chai or juice stall was ours?",
+      "hinglish": "Kaunsi chai ya juice ki tapri hamari thi?",
+      "hi": "कौन-सी चाय या जूस की टपरी हमारी थी?"
+    }
+  },
+  {
+    "id": "rw.warm.12",
+    "game": "remember_when",
+    "group": "warm",
+    "locale": "us",
+    "text": {
+      "en": "What was our Friday night plan, every time?",
+      "hinglish": "Har Friday raat ka hamara plan kya hota tha?",
+      "hi": "हर शुक्रवार रात हमारा प्लान क्या होता था?"
+    }
+  },
+  {
+    "id": "rw.warm.13",
+    "game": "remember_when",
+    "group": "warm",
+    "locale": "both",
+    "text": {
+      "en": "What was I always late for?",
+      "hinglish": "Mujhe hamesha kis cheez mein der hoti thi?",
+      "hi": "मुझे हमेशा किस चीज़ में देर होती थी?"
+    }
+  },
+  {
+    "id": "rw.warm.14",
+    "game": "remember_when",
+    "group": "warm",
+    "locale": "both",
+    "text": {
+      "en": "What did we talk about the most?",
+      "hinglish": "Hum sabse zyada kis baare mein baat karte the?",
+      "hi": "हम सबसे ज़्यादा किस बारे में बात करते थे?"
+    }
+  },
+  {
+    "id": "rw.warm.15",
+    "game": "remember_when",
+    "group": "warm",
+    "locale": "us",
+    "text": {
+      "en": "Which coach made us run extra laps?",
+      "hinglish": "Kaunse coach ne humse extra laps lagwaye?",
+      "hi": "किस कोच ने हमसे एक्स्ट्रा चक्कर लगवाए?"
+    }
+  },
+  {
+    "id": "rw.spec.01",
+    "game": "remember_when",
+    "group": "spec",
+    "locale": "in",
+    "text": {
+      "en": "The movie we bunked class for?",
+      "hinglish": "Woh movie jiske liye class bunk ki?",
+      "hi": "वो फ़िल्म जिसके लिए क्लास बंक की?"
+    }
+  },
+  {
+    "id": "rw.spec.02",
+    "game": "remember_when",
+    "group": "spec",
+    "locale": "us",
+    "text": {
+      "en": "The worst road-trip snack?",
+      "hinglish": "Road trip ka sabse bekaar snack?",
+      "hi": "रोड ट्रिप का सबसे बेकार स्नैक?"
+    }
+  },
+  {
+    "id": "rw.spec.03",
+    "game": "remember_when",
+    "group": "spec",
+    "locale": "both",
+    "text": {
+      "en": "What did I always borrow from you?",
+      "hinglish": "Maine tumse hamesha kya udhaar liya?",
+      "hi": "मैंने तुमसे हमेशा क्या उधार लिया?"
+    }
+  },
+  {
+    "id": "rw.spec.04",
+    "game": "remember_when",
+    "group": "spec",
+    "locale": "in",
+    "text": {
+      "en": "The song we played on repeat on the hostel speaker?",
+      "hinglish": "Hostel speaker pe kaunsa gaana repeat pe chalta tha?",
+      "hi": "हॉस्टल स्पीकर पर कौन-सा गाना रिपीट पर चलता था?"
+    }
+  },
+  {
+    "id": "rw.spec.05",
+    "game": "remember_when",
+    "group": "spec",
+    "locale": "both",
+    "text": {
+      "en": "What was I wearing the day we met?",
+      "hinglish": "Jis din mile, maine kya pehna tha?",
+      "hi": "जिस दिन मिले, मैंने क्या पहना था?"
+    }
+  },
+  {
+    "id": "rw.spec.06",
+    "game": "remember_when",
+    "group": "spec",
+    "locale": "us",
+    "text": {
+      "en": "What did one of us dress up as for Halloween?",
+      "hinglish": "Halloween pe hum mein se kisne kya costume pehna tha?",
+      "hi": "हैलोवीन पर हम में से किसने क्या कॉस्ट्यूम पहना था?"
+    }
+  },
+  {
+    "id": "rw.spec.07",
+    "game": "remember_when",
+    "group": "spec",
+    "locale": "in",
+    "text": {
+      "en": "The cricket match we watched together?",
+      "hinglish": "Woh cricket match jo saath dekha?",
+      "hi": "वो क्रिकेट मैच जो साथ देखा?"
+    }
+  },
+  {
+    "id": "rw.spec.08",
+    "game": "remember_when",
+    "group": "spec",
+    "locale": "both",
+    "text": {
+      "en": "Whose phone was always on 2% battery?",
+      "hinglish": "Kiska phone hamesha 2% pe hota tha?",
+      "hi": "किसका फ़ोन हमेशा 2% पर होता था?"
+    }
+  },
+  {
+    "id": "rw.spec.09",
+    "game": "remember_when",
+    "group": "spec",
+    "locale": "us",
+    "text": {
+      "en": "What went wrong at that school dance?",
+      "hinglish": "Us school dance mein kya gadbad hui thi?",
+      "hi": "उस स्कूल डांस में क्या गड़बड़ हुई थी?"
+    }
+  },
+  {
+    "id": "rw.spec.10",
+    "game": "remember_when",
+    "group": "spec",
+    "locale": "both",
+    "text": {
+      "en": "What was the first gift we gave each other?",
+      "hinglish": "Humne ek doosre ko pehla gift kya diya tha?",
+      "hi": "हमने एक-दूसरे को पहला तोहफ़ा क्या दिया था?"
+    }
+  },
+  {
+    "id": "rw.spec.11",
+    "game": "remember_when",
+    "group": "spec",
+    "locale": "in",
+    "text": {
+      "en": "Which college fest did we never miss?",
+      "hinglish": "Kaunsa college fest hum kabhi miss nahi karte the?",
+      "hi": "कौन-सा कॉलेज फ़ेस्ट हम कभी नहीं छोड़ते थे?"
+    }
+  },
+  {
+    "id": "rw.spec.12",
+    "game": "remember_when",
+    "group": "spec",
+    "locale": "both",
+    "text": {
+      "en": "Which snack did we split the most?",
+      "hinglish": "Kaunsa snack hum sabse zyada share karte the?",
+      "hi": "कौन-सा स्नैक हम सबसे ज़्यादा बाँटते थे?"
+    }
+  },
+  {
+    "id": "rw.spec.13",
+    "game": "remember_when",
+    "group": "spec",
+    "locale": "us",
+    "text": {
+      "en": "Which game did we play until midnight?",
+      "hinglish": "Kaunsa game hum aadhi raat tak khelte the?",
+      "hi": "कौन-सा गेम हम आधी रात तक खेलते थे?"
+    }
+  },
+  {
+    "id": "rw.spec.14",
+    "game": "remember_when",
+    "group": "spec",
+    "locale": "in",
+    "text": {
+      "en": "Which bike or scooter did we ride around on?",
+      "hinglish": "Kis bike ya scooty pe hum ghoomte the?",
+      "hi": "किस बाइक या स्कूटी पर हम घूमते थे?"
+    }
+  },
+  {
+    "id": "rw.spec.15",
+    "game": "remember_when",
+    "group": "spec",
+    "locale": "both",
+    "text": {
+      "en": "What did we get told off for together?",
+      "hinglish": "Humein saath mein kis baat pe daant padi thi?",
+      "hi": "हमें साथ में किस बात पर डाँट पड़ी थी?"
+    }
+  },
+  {
+    "id": "rw.chaos.01",
+    "game": "remember_when",
+    "group": "chaos",
+    "locale": "both",
+    "text": {
+      "en": "Our worst plan that somehow worked?",
+      "hinglish": "Hamara sabse bekaar plan jo phir bhi chal gaya?",
+      "hi": "हमारा सबसे बेकार प्लान जो फिर भी चल गया?"
+    }
+  },
+  {
+    "id": "rw.chaos.02",
+    "game": "remember_when",
+    "group": "chaos",
+    "locale": "in",
+    "text": {
+      "en": "The 2 a.m. Maggi incident: what actually happened?",
+      "hinglish": "Raat 2 baje ka Maggi kaand: asal mein hua kya tha?",
+      "hi": "रात 2 बजे का मैगी कांड: असल में हुआ क्या था?"
+    }
+  },
+  {
+    "id": "rw.chaos.03",
+    "game": "remember_when",
+    "group": "chaos",
+    "locale": "us",
+    "text": {
+      "en": "The time we got lost: where were we even going?",
+      "hinglish": "Jab hum raasta bhatak gaye: ja kahan rahe the?",
+      "hi": "जब हम रास्ता भटक गए: जा कहाँ रहे थे?"
+    }
+  },
+  {
+    "id": "rw.chaos.04",
+    "game": "remember_when",
+    "group": "chaos",
+    "locale": "both",
+    "text": {
+      "en": "Who got us in trouble, and how?",
+      "hinglish": "Humein musibat mein kisne daala, aur kaise?",
+      "hi": "हमें मुसीबत में किसने डाला, और कैसे?"
+    }
+  },
+  {
+    "id": "rw.chaos.05",
+    "game": "remember_when",
+    "group": "chaos",
+    "locale": "both",
+    "text": {
+      "en": "The worst haircut decision: whose was it?",
+      "hinglish": "Sabse bura haircut decision: kiska tha?",
+      "hi": "सबसे बुरा हेयरकट फ़ैसला: किसका था?"
+    }
+  },
+  {
+    "id": "rw.chaos.06",
+    "game": "remember_when",
+    "group": "chaos",
+    "locale": "in",
+    "text": {
+      "en": "The wedding we crashed (or almost did)?",
+      "hinglish": "Woh shaadi jismein bina bulaye ghus gaye (lagbhag)?",
+      "hi": "वो शादी जिसमें बिन बुलाए घुस गए (लगभग)?"
+    }
+  },
+  {
+    "id": "rw.chaos.07",
+    "game": "remember_when",
+    "group": "chaos",
+    "locale": "us",
+    "text": {
+      "en": "The house party that went sideways: why?",
+      "hinglish": "Woh house party jo ulti pad gayi: kyun?",
+      "hi": "वो हाउस पार्टी जो उल्टी पड़ गई: क्यों?"
+    }
+  },
+  {
+    "id": "rw.chaos.08",
+    "game": "remember_when",
+    "group": "chaos",
+    "locale": "both",
+    "text": {
+      "en": "Who fell asleep somewhere ridiculous?",
+      "hinglish": "Kaun kisi ajeeb jagah so gaya tha?",
+      "hi": "कौन किसी अजीब जगह सो गया था?"
+    }
+  },
+  {
+    "id": "rw.chaos.09",
+    "game": "remember_when",
+    "group": "chaos",
+    "locale": "in",
+    "text": {
+      "en": "The train journey that went wrong: what happened?",
+      "hinglish": "Woh train safar jo gadbad ho gaya: hua kya?",
+      "hi": "वो ट्रेन का सफ़र जो गड़बड़ हो गया: हुआ क्या?"
+    }
+  },
+  {
+    "id": "rw.chaos.10",
+    "game": "remember_when",
+    "group": "chaos",
+    "locale": "us",
+    "text": {
+      "en": "The camping trip: who forgot what?",
+      "hinglish": "Camping trip: kaun kya bhool gaya tha?",
+      "hi": "कैंपिंग ट्रिप: कौन क्या भूल गया था?"
+    }
+  },
+  {
+    "id": "rw.chaos.11",
+    "game": "remember_when",
+    "group": "chaos",
+    "locale": "both",
+    "text": {
+      "en": "Which excuse did we use to get out of something?",
+      "hinglish": "Kis bahane se hum kisi cheez se bach nikle?",
+      "hi": "किस बहाने से हम किसी चीज़ से बच निकले?"
+    }
+  },
+  {
+    "id": "rw.chaos.12",
+    "game": "remember_when",
+    "group": "chaos",
+    "locale": "in",
+    "text": {
+      "en": "The exam-night plan that backfired?",
+      "hinglish": "Exam se pehli raat ka plan jo ulta pada?",
+      "hi": "परीक्षा से पहली रात का प्लान जो उल्टा पड़ा?"
+    }
+  },
+  {
+    "id": "rw.chaos.13",
+    "game": "remember_when",
+    "group": "chaos",
+    "locale": "us",
+    "text": {
+      "en": "The car that broke down: whose shortcut was it?",
+      "hinglish": "Gaadi kharaab hui: shortcut kiska idea tha?",
+      "hi": "गाड़ी ख़राब हुई: शॉर्टकट किसका आइडिया था?"
+    }
+  },
+  {
+    "id": "rw.chaos.14",
+    "game": "remember_when",
+    "group": "chaos",
+    "locale": "both",
+    "text": {
+      "en": "Who cried at the silliest thing?",
+      "hinglish": "Sabse chhoti baat pe kaun roya tha?",
+      "hi": "सबसे छोटी बात पर कौन रोया था?"
+    }
+  },
+  {
+    "id": "rw.chaos.15",
+    "game": "remember_when",
+    "group": "chaos",
+    "locale": "both",
+    "text": {
+      "en": "The dare that went too far?",
+      "hinglish": "Woh dare jo hadd se zyada ho gaya?",
+      "hi": "वो चुनौती जो हद से ज़्यादा हो गई?"
+    }
+  },
+  {
+    "id": "rw.tender.01",
+    "game": "remember_when",
+    "group": "tender",
+    "locale": "both",
+    "text": {
+      "en": "Something I never thanked you for",
+      "hinglish": "Kuch jiske liye maine kabhi thank you nahi bola",
+      "hi": "कुछ जिसके लिए मैंने कभी शुक्रिया नहीं कहा"
+    },
+    "tags": [
+      "tender"
+    ],
+    "optIn": true
+  },
+  {
+    "id": "rw.tender.02",
+    "game": "remember_when",
+    "group": "tender",
+    "locale": "both",
+    "text": {
+      "en": "When did you have my back?",
+      "hinglish": "Tumne kab mera saath diya tha?",
+      "hi": "तुमने कब मेरा साथ दिया था?"
+    },
+    "tags": [
+      "tender"
+    ],
+    "optIn": true
+  },
+  {
+    "id": "rw.tender.03",
+    "game": "remember_when",
+    "group": "tender",
+    "locale": "both",
+    "text": {
+      "en": "What do you miss from back then?",
+      "hinglish": "Us waqt ka kya miss karte ho?",
+      "hi": "उस वक़्त का क्या याद आता है?"
+    },
+    "tags": [
+      "tender"
+    ],
+    "optIn": true
+  },
+  {
+    "id": "rw.tender.04",
+    "game": "remember_when",
+    "group": "tender",
+    "locale": "both",
+    "text": {
+      "en": "What's one thing I'd be surprised you remember?",
+      "hinglish": "Aisi kaunsi baat tumhe yaad hai jis pe mujhe hairaani hogi?",
+      "hi": "ऐसी कौन-सी बात तुम्हें याद है जिस पर मुझे हैरानी होगी?"
+    },
+    "tags": [
+      "tender"
+    ],
+    "optIn": true
+  },
+  {
+    "id": "rw.tender.05",
+    "game": "remember_when",
+    "group": "tender",
+    "locale": "both",
+    "text": {
+      "en": "A time you were proud of me?",
+      "hinglish": "Kab tumhe mujh pe garv hua tha?",
+      "hi": "कब तुम्हें मुझ पर गर्व हुआ था?"
+    },
+    "tags": [
+      "tender"
+    ],
+    "optIn": true
+  },
+  {
+    "id": "rw.tender.06",
+    "game": "remember_when",
+    "group": "tender",
+    "locale": "both",
+    "text": {
+      "en": "What did I teach you without knowing?",
+      "hinglish": "Maine anjaane mein tumhe kya sikhaya?",
+      "hi": "मैंने अनजाने में तुम्हें क्या सिखाया?"
+    },
+    "tags": [
+      "tender"
+    ],
+    "optIn": true
+  },
+  {
+    "id": "rw.tender.07",
+    "game": "remember_when",
+    "group": "tender",
+    "locale": "both",
+    "text": {
+      "en": "When did we laugh the hardest?",
+      "hinglish": "Hum sabse zyada kab hanse the?",
+      "hi": "हम सबसे ज़्यादा कब हँसे थे?"
+    },
+    "tags": [
+      "tender"
+    ],
+    "optIn": true
+  },
+  {
+    "id": "rw.tender.08",
+    "game": "remember_when",
+    "group": "tender",
+    "locale": "both",
+    "text": {
+      "en": "A moment you'd rewind and watch again?",
+      "hinglish": "Ek pal jo rewind karke phir dekhna hai?",
+      "hi": "एक पल जिसे रिवाइंड करके फिर देखना है?"
+    },
+    "tags": [
+      "tender"
+    ],
+    "optIn": true
+  },
+  {
+    "id": "rw.tender.09",
+    "game": "remember_when",
+    "group": "tender",
+    "locale": "both",
+    "text": {
+      "en": "What did you think of me at first?",
+      "hinglish": "Shuru mein tumne mere baare mein kya socha tha?",
+      "hi": "शुरू में तुमने मेरे बारे में क्या सोचा था?"
+    },
+    "tags": [
+      "tender"
+    ],
+    "optIn": true
+  },
+  {
+    "id": "rw.tender.10",
+    "game": "remember_when",
+    "group": "tender",
+    "locale": "both",
+    "text": {
+      "en": "When did I make a bad day better?",
+      "hinglish": "Kab maine tumhara bura din theek kar diya?",
+      "hi": "कब मैंने तुम्हारा बुरा दिन ठीक कर दिया?"
+    },
+    "tags": [
+      "tender"
+    ],
+    "optIn": true
+  },
+  {
+    "id": "rw.tender.11",
+    "game": "remember_when",
+    "group": "tender",
+    "locale": "in",
+    "text": {
+      "en": "Whose house felt like a second home?",
+      "hinglish": "Kiska ghar doosra ghar lagta tha?",
+      "hi": "किसका घर दूसरा घर लगता था?"
+    },
+    "tags": [
+      "tender"
+    ],
+    "optIn": true
+  },
+  {
+    "id": "rw.tender.12",
+    "game": "remember_when",
+    "group": "tender",
+    "locale": "us",
+    "text": {
+      "en": "Which drive or walk do you still think about?",
+      "hinglish": "Kaunsi drive ya walk ab bhi yaad aati hai?",
+      "hi": "कौन-सी ड्राइव या सैर अब भी याद आती है?"
+    },
+    "tags": [
+      "tender"
+    ],
+    "optIn": true
+  },
+  {
+    "id": "rw.tender.13",
+    "game": "remember_when",
+    "group": "tender",
+    "locale": "both",
+    "text": {
+      "en": "What do you hope we do next?",
+      "hinglish": "Tum chahte ho hum aage kya karein?",
+      "hi": "तुम चाहते हो हम आगे क्या करें?"
+    },
+    "tags": [
+      "tender"
+    ],
+    "optIn": true
+  },
+  {
+    "id": "rw.tender.14",
+    "game": "remember_when",
+    "group": "tender",
+    "locale": "both",
+    "text": {
+      "en": "Something I said that stuck with you?",
+      "hinglish": "Meri kahi koi baat jo tumhare saath reh gayi?",
+      "hi": "मेरी कही कोई बात जो तुम्हारे साथ रह गई?"
+    },
+    "tags": [
+      "tender"
+    ],
+    "optIn": true
+  },
+  {
+    "id": "rw.tender.15",
+    "game": "remember_when",
+    "group": "tender",
+    "locale": "both",
+    "text": {
+      "en": "Why do you think we clicked?",
+      "hinglish": "Tumhe kya lagta hai, hum itna kyun jam gaye?",
+      "hi": "तुम्हें क्या लगता है, हमारी इतनी क्यों जमी?"
+    },
+    "tags": [
+      "tender"
+    ],
+    "optIn": true
+  }
+]

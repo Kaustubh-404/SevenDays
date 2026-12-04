@@ -1,0 +1,57 @@
+# Repository guards (§19.3). Owner: C. Install once: `pnpm exec lefthook install`.
+# Pre-commit must finish in under 20 s; CI (.github/workflows/ci.yml) repeats every guard, so skipping a hook
+# (`LEFTHOOK=0 git commit …`) never lets a mistake reach main.
+
+pre-commit:
+  parallel: true
+  jobs:
+    # G1: the schema has nowhere to put a ghost's name or number (§15.4 layer 1).
+    - name: G1 migration PII check
+      glob: "supabase/migrations/*.sql"
+      run: node scripts/guards/migration-pii-check.mjs
+
+    # G1: static privacy scan (chokepoint imports, fetch outside lib/api.ts, PII-looking contract fields).
+    - name: G1 privacy scan
+      glob:
+        - "packages/contracts/**"
+        - "packages/privacy/**"
+        - "apps/web/src/**/*.{ts,tsx}"
+      run: node scripts/guards/privacy-scan.mjs
+
+    # G2: banned words, en/hinglish/hi key parity, wa.me and OSD length limits.
+    - name: G2 copy lint
+      glob:
+        - "packages/copy/**"
+        - "packages/games/**/deck*"
+        - "packages/games/src/decks/**"
+        - "**/locales/*.json"
+        - "**/prompts/**"
+      run: node scripts/guards/copy-lint.mjs
+
+    # G3: fast property tier for the staged packages and their dependents.
+    - name: G3 per-module properties
+      glob:
+        - "packages/**/*.{ts,tsx,json}"
+        - "apps/web/src/**/*.{ts,tsx}"
+      run: node scripts/guards/props-gate.mjs
+
+    # G8: secrets (gitleaks when installed, plus the zero-dependency fallback that always runs).
+    - name: G8 secrets scan
+      run: |
+        if command -v gitleaks >/dev/null 2>&1; then gitleaks git --pre-commit --staged --redact --no-banner; fi
+        node scripts/guards/secrets-scan.mjs --staged
+
+commit-msg:
+  jobs:
+    - name: Conventional Commit with requirement IDs
+      run: node scripts/guards/commit-msg.mjs {1}
+
+pre-push:
+  parallel: false
+  jobs:
+    - name: G4 fast property tier (all packages)
+      run: node scripts/guards/props-gate.mjs --all
+      env:
+        FC_TIER: fast
+    - name: G7 traceability check
+      run: node scripts/guards/trace.mjs --check
