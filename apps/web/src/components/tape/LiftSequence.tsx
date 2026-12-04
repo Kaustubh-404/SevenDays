@@ -166,11 +166,11 @@ export function LiftSequence({ play, counter, onChime, onWarm, onDone, tapeLabel
   return (
     <div
       data-lift={f.lifted ? "lifted" : f.warm ? "warm" : f.sent ? "dark" : "idle"}
-      className={`relative isolate flex min-h-[min(68dvh,560px)] w-full flex-col items-center justify-center overflow-hidden rounded-key py-8 ${className ?? ""}`}
+      className={`relative isolate flex min-h-[min(68dvh,560px)] w-full flex-col items-center justify-center py-8 ${className ?? ""}`}
     >
       {/* The cold composition: the TV still playing the tape. It powers off at 0 ms. */}
       <div
-        className={`absolute inset-0 flex items-start justify-center bg-cold-void px-4 pt-4 transition-opacity ease-out ${fade}`}
+        className={`absolute inset-0 flex items-start justify-center rounded-key bg-cold-void px-4 pt-4 transition-opacity ease-out ${fade}`}
         style={{ opacity: calm ? (f.warm ? 0 : 1) : f.warm ? 0 : 1 }}
       >
         <TV ratio={4 / 3} cue={false} poweredOff={f.tvOff} className="w-full max-w-sm">
@@ -195,16 +195,17 @@ export function LiftSequence({ play, counter, onChime, onWarm, onDone, tapeLabel
         />
       </div>
 
-      {/* The warm composition: the warm void and a pool of candlelight, opened from the flame outwards. */}
+      {/* The warm composition: a pool of candlelight on the room's own void, opened from the flame outwards. No box:
+          until the R2 photo lands, the light and the slip carry the frame. */}
       <div
         aria-hidden="true"
-        className={`absolute inset-0 bg-warm-void transition-opacity ease-out ${fade}`}
+        className={`pointer-events-none absolute -inset-x-16 -inset-y-10 transition-opacity ease-out ${fade}`}
         style={{
           opacity: f.warm ? 1 : 0,
           clipPath: calm ? undefined : f.warm ? "circle(150% at 50% 44%)" : "circle(0% at 50% 44%)",
           transition: calm ? undefined : "clip-path 400ms cubic-bezier(0.23, 1, 0.32, 1), opacity 120ms linear",
           backgroundImage:
-            "radial-gradient(60vmax 50vmax at 50% 44%, color-mix(in oklab, var(--flame-core) 20%, transparent), color-mix(in oklab, var(--lantern) 8%, transparent) 45%, transparent 75%)",
+            "radial-gradient(closest-side at 50% 44%, color-mix(in oklab, var(--flame-core) 24%, transparent), color-mix(in oklab, var(--lantern) 9%, transparent) 50%, transparent)",
         }}
       />
       {/* The match flare at the wick (one admitted flash, low luminance). */}
@@ -224,7 +225,7 @@ export function LiftSequence({ play, counter, onChime, onWarm, onDone, tapeLabel
         style={{ opacity: f.lit || f.warm ? 1 : 0 }}
       >
         <div className={`transition-opacity duration-300 ${f.lit ? "opacity-100" : "opacity-0"}`}>
-          <Candle flame={f.lit ? 100 : 0} band="lit" size="lg" decorative />
+          <Candle flame={f.lit ? 100 : 0} band="lit" size="md" decorative />
         </div>
         <div className="relative w-full max-w-[300px]">
           <Cassette
@@ -233,10 +234,11 @@ export function LiftSequence({ play, counter, onChime, onWarm, onDone, tapeLabel
             struck={f.struck}
             writeIn={f.written ? L.rewound : undefined}
             size="md"
+            bare
             className="mx-auto"
           />
           {f.rewound ? (
-            <span ref={rewoundRef} className="absolute -right-2 bottom-3 sm:-right-6">
+            <span ref={rewoundRef} className="absolute -bottom-9 right-1">
               <Stamp ink="red" size="lg" seed="lift-rewound">
                 {L.stamp}
               </Stamp>
@@ -262,7 +264,7 @@ export function LiftSequence({ play, counter, onChime, onWarm, onDone, tapeLabel
                 transitionDelay: calm ? undefined : `${i * 80}ms`,
               }}
             >
-              <Cassette label={"\u00a0"} size="sm" />
+              <Cassette label={"\u00a0"} size="sm" bare />
             </div>
           ))}
         </div>

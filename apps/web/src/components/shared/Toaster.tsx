@@ -20,7 +20,7 @@ export function Toaster({ position = "top-center" }: ToasterProps) {
         duration: 4000,
         style: {
           // A paper slip, not a card: square corners, paper texture, ink text, contact shadow.
-          background: "var(--paper) url(/paper/paper-label.webp) 0 0 / 256px 256px",
+          background: "var(--paper) url(/paper/paper-label.webp) 0 0 / var(--paper-tile) var(--paper-tile)",
           backgroundBlendMode: "multiply",
           color: "var(--ink)",
           border: "0",

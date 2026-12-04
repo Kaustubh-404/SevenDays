@@ -41,12 +41,15 @@ export interface CassetteProps {
   /** Insert position for H1. Default "out". */
   state?: CassetteState | undefined;
   size?: keyof typeof SIZE | undefined;
+  /** Only the label slip, no tape body: used where the V1 photo would sit alone in a dark frame (the lift) until the
+   * capture lands. The slip carries the frame. */
+  bare?: boolean | undefined;
   /** Overlay slot (Candle, Stamp), positioned by the caller inside the tape's box. */
   children?: ReactNode;
   className?: string | undefined;
 }
 
-export function Cassette({ label, subLabel, struck = false, writeIn, state = "out", size = "md", children, className }: CassetteProps) {
+export function Cassette({ label, subLabel, struck = false, writeIn, state = "out", size = "md", bare = false, children, className }: CassetteProps) {
   const strike = useRef<SVGPathElement>(null);
   const write = useRef<HTMLSpanElement>(null);
   const prevStruck = useRef(struck);
@@ -83,10 +86,14 @@ export function Cassette({ label, subLabel, struck = false, writeIn, state = "ou
       className={`relative transition-transform duration-[180ms] ease-out calm:transition-none ${SIZE[size]} ${className ?? ""}`}
       style={{ transform: `translateY(${CASSETTE_TRAVEL[state]}px)` }}
     >
-      <Placeholder id="V1" ratio={1.6} className="w-full shadow-object" />
+      {bare ? null : <Placeholder id="V1" ratio={1.6} className="w-full shadow-object" />}
       {/* the label sticker: real paper, real text */}
       <div
-        className="paper absolute left-[10%] right-[10%] top-[12%] flex min-h-[34%] flex-col justify-center gap-0.5 px-3 py-1 shadow-[0_1px_0_rgb(0_0_0/0.35)]"
+        className={
+          bare
+            ? "paper relative flex min-h-16 -rotate-1 flex-col justify-center gap-0.5 px-4 py-3"
+            : "paper absolute left-[10%] right-[10%] top-[12%] flex min-h-[34%] flex-col justify-center gap-0.5 px-3 py-1 shadow-[0_1px_0_rgb(0_0_0/0.35)]"
+        }
       >
         <span className="block truncate font-hand text-hand leading-tight text-ink">{label}</span>
         {subLabel != null ? (

@@ -5,7 +5,7 @@
 // carries {friend}, never "Riya"), that the Demo Ghost game makes no room requests, and that demo data stays out of
 // the public counts.
 //
-// FR-DEMO-003 (as changed by spec decision #63): one SCREENER COPY sticker per demo object (the demo tape on every
+// FR-DEMO-003 (as changed by spec decision #63, then #83): one SCREENER COPY sticker per screen (the stage header on every
 // chapter; the demo Haunt's shelf, wall and summon) instead of per-element DEMO badges, and DEMO GHOST · bot next to
 // every Kavya label (in /demo and in the Kavya arcade room). FR-DEMO-006: the whole path still completes with the
 // drafting endpoint unreachable (OFFLINE DRAFTS, spec decision #64) and no Realtime connection possible (the Spread
@@ -404,14 +404,11 @@ test.describe("FR-DEMO-003 every bot and demo element is badged", () => {
       if (beat === "haunt") {
         const peek = page.getByTestId("haunt-peek");
         await expect(peek).toBeVisible();
-        // the demo Haunt's three objects: the shelf, the wall, the summon, one sticker each
-        const objects = peek.locator("[data-demo-object]");
-        await expect(objects).toHaveCount(3);
-        for (const obj of await objects.all()) {
-          const sticker = obj.getByTestId("screener-copy");
-          await expect(sticker, (await obj.getAttribute("data-demo-object")) ?? "").toHaveCount(1);
-          await expect(sticker).toBeVisible();
-        }
+        // one SCREENER COPY per screen (team feedback, 4 Dec): the stage header's stamp covers the whole demo Haunt
+        // (its shelf, wall and summon); none inside the peek
+        await expect(peek.locator("[data-demo-object]")).toHaveCount(3);
+        await expect(peek.getByTestId("screener-copy")).toHaveCount(0);
+        await expect(page.getByTestId("screener-copy").filter({ visible: true })).toHaveCount(1);
         const rows = peek.locator('section[aria-labelledby="demo-bonds-title"] li');
         await expect(rows).toHaveCount(5);
         // Kavya's row carries the bot text word for word (no stray punctuation, no CSS upper-casing of "bot")

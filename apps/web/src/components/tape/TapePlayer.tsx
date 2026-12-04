@@ -91,6 +91,11 @@ export interface TapePlayerProps {
   onSkip?: () => void;
   /** Switches and keys printed on the VCR panel (Language, Calm). */
   deck?: ReactNode;
+  /** VCR panel readouts: the rental term (a still "7D 00H 00M", nothing counts down before you accept) and the
+   * copy LEDs (passes made, 0 of 3 on a fresh tape). Accessible text in the viewer's language. */
+  vcrClockLabel?: string;
+  vcrCopiesTitle?: string;
+  vcrCopiesLabel?: string;
   /** Handwritten title on the cassette label. */
   cassetteLabel?: ReactNode;
   /** Printed line on the cassette label ("CURSED · 7 DAYS"). */
@@ -125,6 +130,9 @@ export function TapePlayer({
   onEnded,
   onSkip,
   deck,
+  vcrClockLabel = "7 days on the rental, from when you accept",
+  vcrCopiesTitle = "COPIES",
+  vcrCopiesLabel = "Copies passed: 0 of 3",
   cassetteLabel = "for you",
   cassetteSubLabel = "CURSED · 7 DAYS",
   passedPre = "⟫⟫ PASSED",
@@ -447,7 +455,14 @@ export function TapePlayer({
             className="mx-auto max-w-[200px]"
           />
         </div>
-        <VCRPanel className="relative z-[1] -mt-px">
+        <VCRPanel
+          className="relative z-[1] -mt-px"
+          clock={{ d: 7, h: 0, m: 0 }}
+          clockLabel={vcrClockLabel}
+          copies={0}
+          copiesTitle={vcrCopiesTitle}
+          copiesLabel={vcrCopiesLabel}
+        >
           <span className="inline-flex items-center gap-2">
             <span
               aria-hidden="true"

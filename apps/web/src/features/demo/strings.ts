@@ -25,6 +25,10 @@ type K =
   | "watch_spread"
   | "watch_haunt"
   | "watch_for"
+  | "specs_title"
+  | "spec_name"
+  | "spec_ai"
+  | "spec_count"
   | "sleeve_title"
   | "sleeve_credits"
   | "chapter_of"
@@ -141,6 +145,10 @@ export const demoStrings: FeatureStrings<K> = {
       "Real, anonymous counts. Your demo candle sits on its own reel and is never counted.",
     watch_haunt: "Candles dim when friends go quiet, and a game or a plan lights them again.",
     watch_for: "Watch for",
+    specs_title: "Technical specifications",
+    spec_name: "Your ghost's name: this browser only",
+    spec_ai: "The AI sees: a blank, never the name",
+    spec_count: "Demo tapes counted: never",
     sleeve_title: "In this screener",
     sleeve_credits: "Demo tapes are never counted. The bot always says DEMO GHOST · bot.",
     chapter_of: "Chapter {n} of 8",
@@ -257,6 +265,10 @@ export const demoStrings: FeatureStrings<K> = {
     watch_haunt:
       "Dost chup ho jaayein toh candles dheemi padti hain, ek game ya plan se phir jal uthti hain.",
     watch_for: "Dhyaan de",
+    specs_title: "Technical specifications",
+    spec_name: "Tumhare ghost ka naam: sirf is browser mein",
+    spec_ai: "AI ko dikhta hai: ek khaali jagah, naam kabhi nahi",
+    spec_count: "Demo tapes ki ginti: kabhi nahi",
     sleeve_title: "Is screener mein",
     sleeve_credits: "Demo tapes kabhi count nahi hoti. Bot hamesha DEMO GHOST · bot likhta hai.",
     chapter_of: "Chapter {n} / 8",
@@ -371,6 +383,10 @@ export const demoStrings: FeatureStrings<K> = {
     watch_spread: "असली, गुमनाम गिनती। आपकी डेमो मोमबत्ती अलग रील पर है और कभी गिनी नहीं जाती।",
     watch_haunt: "दोस्त चुप हों तो मोमबत्तियाँ धीमी पड़ती हैं, एक खेल या प्लान से फिर जल उठती हैं।",
     watch_for: "इस पर ध्यान दें",
+    specs_title: "तकनीकी जानकारी",
+    spec_name: "तुम्हारे घोस्ट का नाम: सिर्फ़ इस ब्राउज़र में",
+    spec_ai: "AI को दिखता है: एक खाली जगह, नाम कभी नहीं",
+    spec_count: "डेमो टेप की गिनती: कभी नहीं",
     sleeve_title: "इस स्क्रीनर में",
     sleeve_credits: "डेमो टेप कभी गिने नहीं जाते। बॉट हमेशा DEMO GHOST · bot लिखता है।",
     chapter_of: "अध्याय {n} / 8",

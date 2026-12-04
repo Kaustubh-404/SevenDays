@@ -479,7 +479,7 @@
     border-radius: var(--rounded-paper);
     background-color: var(--paper);
     background-image: url("/paper/paper-label.webp");
-    background-size: 256px 256px;
+    background-size: var(--paper-tile) var(--paper-tile);
     background-blend-mode: multiply;
     box-shadow: var(--shadow-object);
   }
@@ -489,7 +489,7 @@
   .paper-kraft {
     background-color: var(--kraft);
     background-image: url("/paper/paper-kraft.webp");
-    background-size: 192px 192px;
+    background-size: var(--paper-tile) var(--paper-tile);
   }
   .receipt {
     background-color: color-mix(in oklab, var(--paper) 70%, white);
@@ -519,7 +519,7 @@
       url("/paper/paper-card.webp");
     background-size:
       100% 28px,
-      256px 256px;
+      var(--paper-tile) var(--paper-tile);
   }
 
   /* ── VCR keys (brief §3 Buttons) ─────────────────────────────────────────────────────────────────── */
@@ -693,7 +693,7 @@
     flex-direction: column;
     background-color: var(--paper);
     background-image: url("/paper/paper-card.webp");
-    background-size: 256px 256px;
+    background-size: var(--paper-tile) var(--paper-tile);
     background-blend-mode: multiply;
     color: var(--ink);
     padding: 10px 10px 0;

@@ -1,6 +1,6 @@
 "use client";
-// /demo chapter 8 (§17.3, FR-DEMO-004, ui-brief §6 /haunt /wall /summons, spec decision #63): a read-only peek at a
-// demo Haunt. Three demo objects, each with ONE SCREENER COPY sticker instead of per-element DEMO badges:
+// /demo chapter 8 (§17.3, FR-DEMO-004, ui-brief §6 /haunt /wall /summons, spec decisions #63, #83): a read-only peek at a
+// demo Haunt, covered by the ONE SCREENER COPY stamp in the stage header (one per screen). Three demo objects:
 // - the shelf: five LitRows in all four candle bands (the flame is the status; no numbers on screen), Kavya's spine
 //   carrying "DEMO GHOST · bot" word for word;
 // - the wall: a StringLine of six Polaroids (grey P1-demo-1…6 placeholders until the captures land);
@@ -11,24 +11,21 @@ import { LitRow } from "@/features/haunt/LitRow";
 import { Placeholder, Polaroid, Poster, StringLine, TicketStub } from "@/components/objects";
 import { useT, useFeatureT } from "@/lib/i18n";
 import { DEMO_BONDS, DEMO_POLAROIDS, DEMO_SUMMON } from "./fixtures";
-import { BotLabel, Screener } from "./ui";
+import { BotLabel } from "./ui";
 import { demoStrings } from "./strings";
 
 function PeekTitle({
   id,
   children,
-  seed,
 }: {
   id: string;
   children: React.ReactNode;
-  seed: string;
 }) {
   return (
     <div className="flex flex-wrap items-center justify-between gap-2">
       <h3 id={id} className="text-xl text-bone">
         {children}
       </h3>
-      <Screener seed={seed} />
     </div>
   );
 }
@@ -54,7 +51,7 @@ export function HauntPeek() {
         className="flex flex-col gap-2"
         data-demo-object="shelf"
       >
-        <PeekTitle id="demo-bonds-title" seed="shelf">
+        <PeekTitle id="demo-bonds-title">
           {ft("bonds_title")}
         </PeekTitle>
         <ul className="flex flex-col gap-1">
@@ -78,7 +75,7 @@ export function HauntPeek() {
         className="flex flex-col gap-4"
         data-demo-object="wall"
       >
-        <PeekTitle id="demo-wall-title" seed="wall">
+        <PeekTitle id="demo-wall-title">
           {ft("wall_title")}
         </PeekTitle>
         <StringLine perString={3}>
@@ -112,7 +109,7 @@ export function HauntPeek() {
         className="flex flex-col gap-4"
         data-demo-object="summon"
       >
-        <PeekTitle id="demo-summon-title" seed="summon">
+        <PeekTitle id="demo-summon-title">
           {ft("summon_title")}
         </PeekTitle>
         <Poster

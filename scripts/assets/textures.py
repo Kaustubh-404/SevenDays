@@ -48,12 +48,15 @@ def main():
     g = ImageOps.autocontrast(highpass(g, 6), cutoff=1)
     save(tileable(g), os.path.join(PUB, "fx/grain.webp"), 60, 19)
 
-    for name, out, size in (("Paper003_Color.jpg", "paper-label.webp", 512), ("Paper006_Color.jpg", "paper-kraft.webp", 384),
-                             ("CardboardSet001_Color.jpg", "paper-card.webp", 512)):
+    # Paper: fibre detail only (a small high-pass radius drops the big crumple shapes that read as marble), at very
+    # low contrast around a light base, multiplied over --paper / --kraft in CSS and shown at a large tile size
+    # (--paper-tile) so it reads as plain paper at arm's length.
+    for name, out, size, radius, amount in (("Paper003_Color.jpg", "paper-label.webp", 512, 5, 0.07),
+                                             ("Paper006_Color.jpg", "paper-kraft.webp", 384, 4, 0.10),
+                                             ("CardboardSet001_Color.jpg", "paper-card.webp", 512, 5, 0.06)):
         p = Image.open(os.path.join(src, name)).convert("L").resize((size, size), Image.LANCZOS)
-        # keep only the fibre detail around a light base so CSS can tint it with multiply
-        p = ImageOps.autocontrast(highpass(p, 24), cutoff=1)
-        p = Image.eval(p, lambda v: int(228 + (v - 128) * 0.16))
+        p = ImageOps.autocontrast(highpass(p, radius), cutoff=1)
+        p = Image.eval(p, lambda v, a=amount: int(236 + (v - 128) * a))
         save(tileable(p), os.path.join(PUB, "paper", out), 70, 60)
 
     t = Image.open(os.path.join(src, "Tape005_Color.jpg")).convert("RGB").resize((512, 512), Image.LANCZOS)

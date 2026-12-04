@@ -68,6 +68,9 @@ export function ColdOpen({ onDone }: { onDone: () => void }) {
         data-testid="demo-tape"
       >
         <TapePlayer
+          vcrClockLabel={ct("vcr_clock_sr", { d: 7, h: 0, m: 0 })}
+          vcrCopiesTitle={ct("vcr_copies")}
+          vcrCopiesLabel={ct("vcr_copies_sr", { n: 0 })}
           counter={1}
           captions={captions}
           insertLabel={t("CP-TAPE-01")}

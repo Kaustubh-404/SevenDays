@@ -334,7 +334,7 @@ export function GhostLanding({ token, state, priorResponse }: Props) {
               className="absolute inset-0 rounded-full"
               style={{
                 backgroundImage: "url(/paper/paper-label.webp)",
-                backgroundSize: "256px 256px",
+                backgroundSize: "var(--paper-tile) var(--paper-tile)",
                 opacity: showLit ? 0.09 : 0,
                 mixBlendMode: "overlay",
                 maskImage: "radial-gradient(closest-side, black, transparent)",

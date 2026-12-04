@@ -218,6 +218,9 @@ export function TapeLanding({ token, live, depth }: Props) {
 
   const player = (
     <TapePlayer
+      vcrClockLabel={ft("vcr_clock_sr", { d: 7, h: 0, m: 0 })}
+      vcrCopiesTitle={ft("vcr_copies")}
+      vcrCopiesLabel={ft("vcr_copies_sr", { n: 0 })}
       counter={counter}
       fromName={fromName ?? undefined}
       captions={captions}

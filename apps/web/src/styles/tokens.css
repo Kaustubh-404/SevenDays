@@ -149,6 +149,7 @@
   --vhs-band-sweep: 5s;
   --vhs-head-switch-height: 4%;
   --grain-alpha: 0.06; /* warm voids, 5–8% */
+  --paper-tile: 768px; /* paper texture tile: large, so it reads as plain paper, not marble */
 }
 
 /* World mixing: custom properties resolve where they are declared, so the derived colours are redeclared on every

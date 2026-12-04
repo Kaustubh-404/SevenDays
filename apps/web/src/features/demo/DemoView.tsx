@@ -575,6 +575,20 @@ export function DemoView() {
                 <p className="text-base leading-6 text-ink">{ft(WATCH[beat])}</p>
               </SleevePanel>
             )}
+            {/* the sleeve's "technical specifications" box: the privacy promise, so the kraft below the chapters
+                carries something worth reading instead of standing empty */}
+            {beat === "haunt" ? null : (
+              <SleevePanel heading={ft("specs_title")}>
+                <ul className="flex flex-col gap-1 text-sm leading-5 text-ink">
+                  {(["spec_name", "spec_ai", "spec_count"] as const).map((k) => (
+                    <li key={k} className="flex items-start gap-2">
+                      <Icon name={k === "spec_name" ? "lock" : k === "spec_ai" ? "shield" : "check"} className="mt-0.5 size-4 shrink-0 text-ink-soft" />
+                      {ft(k)}
+                    </li>
+                  ))}
+                </ul>
+              </SleevePanel>
+            )}
           </Sleeve>
 
           {beat === "haunt" ? <EndCard ctaRef={ctaRef} /> : null}
